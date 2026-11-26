@@ -1,0 +1,57 @@
+/* Caderno de perguntas (prefixo .cd-) */
+.cd{padding:14px;background:#f4ead9;color:#2b1a3a;font:15px/1.5 "Comic Sans MS","Comic Neue","Chalkboard SE",cursive}
+.cd-capa{--capa:#ff9ccf;display:grid;gap:10px;justify-items:center;padding:34px 22px;border-radius:6px 14px 14px 6px;background:radial-gradient(circle at 20% 20%,#ffffff55 0 2px,transparent 3px) 0 0/22px 22px,linear-gradient(135deg,var(--capa),color-mix(in srgb,var(--capa) 70%,#3b0a2c));box-shadow:inset 10px 0 0 #00000022,0 8px 16px #0003;color:#2b1a3a;text-align:center}
+.cd-capa b{display:block;padding:6px 14px;border-radius:6px;background:#fffdf6;font-size:19px;box-shadow:0 2px 4px #0002}
+.cd-capa p{max-width:380px;margin:0;padding:8px 10px;border-radius:6px;background:#fffdf6dd}
+.cd-capa small{padding:3px 8px;border-radius:999px;background:#fffdf6cc;font-size:11.5px}
+.cd-adesivos{font-size:24px;letter-spacing:6px}
+.cd-folha{position:relative;display:grid;grid-template-columns:26px 1fr;filter:drop-shadow(0 6px 10px #0002)}
+.cd-espiral{display:grid;align-content:space-around;padding:12px 0;background:#e9dcc6;border-radius:6px 0 0 6px}
+.cd-espiral i{display:block;width:30px;height:10px;margin-left:6px;border:3px solid #9a9aa8;border-radius:10px;background:#f4ead9}
+.cd-papel{display:grid;gap:10px;padding:14px 16px 12px 22px;border-radius:0 8px 8px 0;background:repeating-linear-gradient(#fffef8 0 29px,#b8d4f0 29px 30px);border-left:2px solid #f39bb6;min-height:330px}
+.cd-topo{display:flex;justify-content:space-between;color:#a4086b;font-size:12px}
+.cd-q{display:block;margin:0;color:#a4086b;font-weight:700;font-size:17px}
+.cd-resp,.cd-linha{width:100%;box-sizing:border-box;margin:0;padding:2px 4px;border:0;background:transparent;color:#1f3c8a;font:17px/30px "Comic Sans MS","Comic Neue",cursive;resize:vertical;outline:none}
+.cd-resp{min-height:150px}
+.cd-linha{border-bottom:2px dashed #c98fb3}
+.cd-resp:focus,.cd-linha:focus{background:#fff8}
+.cd-desenho{width:100%;max-width:420px;height:auto;border:2px dashed #c98fb3;border-radius:6px;background:#fffef8;touch-action:none;cursor:crosshair}
+.cd-pinceis{display:flex;flex-wrap:wrap;gap:4px}
+.cd-pinceis button{padding:2px 8px;border:1px solid #c98fb3;border-radius:999px;background:#fff;font:12px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.cd-pinceis button[aria-pressed="true"]{border-color:#fb0790;background:#ffd1ea}
+.cd-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:12px Tahoma,sans-serif}
+.cd-pontos{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.cd-pontos i{width:8px;height:8px;border-radius:50%;background:#e3cfe0}
+.cd-pontos i.is-feito{background:#f7a8d0}
+.cd-pontos i.is-on{background:#fb0790;transform:scale(1.3)}
+.cd .sc-msg{font:700 12px Tahoma,sans-serif}
+/* leitura na Central */
+.cd-lido{padding:8px 10px;border:1px solid #f3c6df;border-radius:8px;background:#fff}
+.cd-lido.is-novo{border-color:#fb0790;background:#fff0f8}
+.cd-lido summary{cursor:pointer}
+.cd-lido dl{display:grid;gap:2px;margin:8px 0}
+.cd-lido dt{color:#a4086b;font-weight:700;font-size:12px}
+.cd-lido dd{margin:0 0 4px;font:14px "Comic Sans MS",cursive;color:#1f3c8a;white-space:pre-wrap}
+.cd-img{max-width:100%;border:1px dashed #c98fb3;border-radius:6px}
+.cd-ass{font:italic 15px "Comic Sans MS",cursive;color:#3b0a2c}
+.cd .sc-b2{padding:5px 10px;border:1px solid #c98fb3;border-radius:4px;background:#fff;color:#a4086b;font:700 12px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+/* capa scrapbook */
+.cd-scrap{position:relative;display:grid;place-content:center;justify-items:center;gap:10px;min-height:400px;padding:40px 20px;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#ff8fcf,#f562b6 60%,#ec4fa8);box-shadow:inset 0 0 0 1px #ffffff33,0 8px 18px #0003;text-align:center}
+.cd-deco{position:absolute;inset:0;pointer-events:none}
+.cd-deco>span{position:absolute;transform:rotate(var(--r,0deg))}
+.cd-estrela{width:var(--t);height:var(--t);background:#ffe95c;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(1px 2px 0 #0002)}
+.cd-strass{width:var(--t);height:var(--t);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,transparent 30%),conic-gradient(from 20deg,var(--c),color-mix(in srgb,var(--c) 50%,#fff),var(--c),color-mix(in srgb,var(--c) 60%,#000),var(--c),color-mix(in srgb,var(--c) 40%,#fff),var(--c));box-shadow:0 1px 3px #0005,inset 0 0 0 1px #fff8}
+.cd-coracao{font:900 34px/1 Arial,sans-serif;color:#a24bd6;opacity:.75}
+.cd-figurinha{font-size:34px;line-height:1;filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1px 2px 2px #0004)}
+.cd-rabisco{position:absolute;left:25%;bottom:21%;width:50%;height:18px}
+.cd-rabisco path,.cd-espiral-desenho path{fill:none;stroke:#3a5bd6;stroke-width:4;stroke-linecap:round}
+.cd-espiral-desenho{position:absolute;right:24%;top:13%;width:34px;height:34px}
+.cd-titulo{position:relative;display:grid;gap:8px;margin:0}
+.cd-linha-letras{display:flex;justify-content:center;gap:4px}
+.cd-linha-letras b{display:inline-grid;place-items:center;min-width:30px;padding:4px 3px 2px;background:#ffd6e6;color:transparent;-webkit-background-clip:text;background-clip:text;font:900 46px/1 "Arial Black","Arial Rounded MT Bold",Arial,sans-serif;transform:rotate(var(--r)) translateY(var(--y));text-shadow:none;-webkit-text-stroke:0;filter:drop-shadow(1px 2px 0 #c2397f55)}
+.cd-linha-letras b{color:#ffd6e6;background:none}
+.cd-esp{width:16px}
+.cd-sub{position:relative;margin:0;padding:3px 12px;border-radius:4px;background:#fffdf6;color:#c2186f;font:700 16px "Comic Sans MS","Comic Neue",cursive;transform:rotate(-2deg);box-shadow:1px 2px 0 #0002}
+.cd .cd-abrir{position:relative;padding:8px 20px;border:2px dashed #fff;border-radius:999px;background:#ffffff33;color:#fff;font:700 15px "Comic Sans MS","Comic Neue",cursive;box-shadow:none;cursor:pointer}
+.cd .cd-abrir:hover,.cd .cd-abrir:focus-visible{background:#ffffff55;outline:none}
+@media (max-width:520px){.cd-linha-letras b{min-width:20px;font-size:30px}}

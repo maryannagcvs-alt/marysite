@@ -1,0 +1,28 @@
+# Segredos e dados locais: nunca vão para o GitHub
+.env
+.env.*
+data/
+node_modules/
+dist/
+
+# Acrescentado na preparação para a Oracle Cloud (25/11/2026)
+# dados de desenvolvimento: banco com dados reais, uploads, chave das integrações, contas de teste
+data-dev/
+data-*/
+*.db
+*.db-wal
+*.db-shm
+backups/
+# pacotes de backup/migração gerados pelos scripts
+*.tar.gz
+ma-ry-dados-*
+# cópia antiga com a chave do GIPHY escrita no arquivo
+paginas/api/giphy-config.json
+# produção (o modelo fica em deploy/producao.env.exemplo)
+producao.env
+rclone.conf
+*.pem
+*.key
+*.ppk
+id_ed25519*
+id_rsa*

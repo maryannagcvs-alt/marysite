@@ -1,0 +1,14 @@
+/* MA RY City dentro de uma janela do MA RY OS (Área do Cliente). A cidade roda num iframe para manter o visual próprio. */
+.client-os .xp-city-window{width:min(1280px,calc(100vw - 24px));height:min(820px,calc(100dvh - 72px))}
+.client-os .xp-city-window .xp-window-content{padding:0!important;height:calc(100% - 39px)!important;max-height:none!important;overflow:hidden;background:#2e1032}
+.client-os .xp-city-window .xp-city-frame{display:block;width:100%;height:100%;border:0;background:#2e1032}
+.xp-city-ico{object-fit:contain;transform:scale(1.35);transform-origin:center 60%;filter:drop-shadow(0 2px 2px #0006)}
+/* logo do jogo na barra de título da janela e no botão da barra de tarefas */
+.xp-city-bar-ico{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin:-3px 6px 0 0;filter:drop-shadow(0 1px 1px #0006)}
+[data-xp-task="cidade"]::before{content:'';display:inline-block;width:20px;height:20px;margin:0 5px -5px 0;background:url("/assets/city/mary-city-icone.png") center/contain no-repeat}
+/* barra de tarefas: os botões das janelas encolhem para caber, sem barra de rolagem */
+.client-os #xp-task-windows{overflow:hidden!important;min-width:0;flex:1 1 auto;gap:4px}
+.client-os #xp-task-windows>[data-xp-task]{flex:0 1 160px;min-width:44px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;align-items:center;justify-content:flex-start}
+[data-xp-task="cidade"]::before{flex:none;margin:0 5px 0 0}
+.client-os #xp-task-windows>[data-xp-task]{display:block;text-align:left}
+[data-xp-task="cidade"]::before{display:inline-block;vertical-align:middle;margin:-3px 5px 0 0}

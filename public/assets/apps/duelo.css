@@ -1,0 +1,348 @@
+/* Duelo de Algoritmos (prefixo .du-) — rosa neon e roxo, paleta oficial #FEFFC7 #FB0790 #B03D9F */
+.du-corpo{background:#1c0722;padding:0!important;container-type:inline-size}
+.du{--cr:#feffc7;--pk:#fb0790;--pp:#b03d9f;--fundo:#2a0b30;--neon:0 0 6px #fb0790,0 0 16px #fb079088;display:grid;grid-template-columns:150px minmax(0,1fr);min-height:640px;color:var(--cr);font:13px/1.35 Tahoma,Verdana,sans-serif}
+.du button{font:inherit;color:inherit;cursor:pointer}
+.du button:disabled{cursor:not-allowed;opacity:.4}
+.du .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* menu lateral */
+.du-menu{display:flex;flex-direction:column;gap:6px;padding:12px 10px;background:linear-gradient(180deg,#4a0f45,#2a0830);border-right:2px solid var(--pk);box-shadow:inset -6px 0 16px #fb079033}
+.du-logo{display:grid;justify-items:center;margin-bottom:8px;text-align:center;line-height:1}
+.du-logo b{font:900 26px "Arial Black",Arial,sans-serif;color:#fff;text-shadow:var(--neon)}
+.du-logo i{font:italic 700 22px Georgia,serif;color:var(--pk);text-shadow:0 0 8px #fb079088}
+.du-logo span{font-size:20px}
+.du-menu button{width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #fb079055;border-radius:10px;background:#ffffff0d;text-align:left;font-weight:700}
+.du-menu button:hover{background:#fb079033}
+.du-menu button.is-on{background:linear-gradient(90deg,#ffb3dc,#ff7cc0);color:#3b0a2c;border-color:#fff;box-shadow:var(--neon)}
+.du-menu-fundo{margin-top:auto;border:2px solid var(--pk)!important}
+.du-main{position:relative;min-width:0;padding:12px}
+/* títulos */
+.du-titulo{margin:0;text-align:center;font:italic 900 30px/0.95 "Arial Black",Arial,sans-serif;color:#ff9ad3;transform:skew(-6deg);text-shadow:0 0 2px #fff,0 0 10px var(--pk),0 3px 0 #7a0a55;letter-spacing:-1px}
+.du-titulo span{display:block;font-size:34px;color:#fff}
+.du-titulo small{display:inline-block;margin-top:6px;padding:3px 12px;border:2px solid var(--pk);border-radius:6px;background:#3b0a2c;color:var(--cr);font:900 11px Tahoma,sans-serif;letter-spacing:1px;text-shadow:none;transform:rotate(-3deg)}
+/* tela do duelo */
+.du-duelo{display:grid;grid-template-columns:150px minmax(0,1fr) 190px;grid-template-areas:"topo topo topo" "mary mesa lado" "missao mao fundo";gap:10px}
+.du-topo{grid-area:topo;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.du-jog{display:flex;align-items:center;gap:8px;padding:6px 10px;border:2px solid var(--pk);border-radius:14px;background:#3b0a2ccc;box-shadow:var(--neon)}
+.du-jog.is-ia{justify-self:end;border-color:#ffe07a;box-shadow:0 0 6px #ffe07a,0 0 14px #ffe07a66;text-align:right}
+.du-jog img{width:48px;height:48px;border-radius:50%;border:2px solid var(--pk);background:#ffd1ea;object-fit:cover}
+.du-jog b{display:block;font-size:15px}
+.du-jog strong{font-size:17px}
+.du-hp{display:block;width:170px;height:9px;margin-top:3px;border-radius:9px;background:#ffffff22;overflow:hidden}
+.du-hp u{display:block;height:100%;background:linear-gradient(90deg,#fb0790,#ffb3dc);transition:width .4s}
+.du-jog.is-ia .du-hp u{margin-left:auto;background:linear-gradient(90deg,#ffe07a,var(--cr))}
+.du-jog.is-dano{animation:du-treme .45s}
+@keyframes du-treme{20%{transform:translateX(-5px);background:#fb079077}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+/* MA RY e robô */
+.du-mary{grid-area:mary;position:relative;align-self:end;text-align:center}
+.du-mary img{width:100%;max-height:330px;object-fit:contain;filter:drop-shadow(0 0 10px #fb079088)}
+.du-coroa{position:absolute;left:50%;top:-6px;z-index:2;font-size:28px;transform:translateX(-30%) rotate(8deg);filter:drop-shadow(0 0 6px #ffe07a)}
+.du-bot{position:relative;width:110px;height:84px;margin:auto;border-radius:22px;background:linear-gradient(#f3eaf4,#bfaec4);border:3px solid #fff;box-shadow:0 0 12px #fb079088}
+.du-bot i{position:absolute;inset:12px 12px 14px;border-radius:14px;background:#1a0620}
+.du-bot i::before,.du-bot i::after{content:"";position:absolute;top:40%;width:24%;height:22%;background:var(--pk);box-shadow:0 0 8px var(--pk);border-radius:2px 2px 50% 50%}
+.du-bot i::before{left:20%;transform:rotate(14deg)}.du-bot i::after{right:20%;transform:rotate(-14deg)}
+.du-bot b{position:absolute;inset:30% -12px auto;height:34%;border-left:9px solid var(--pk);border-right:9px solid var(--pk);border-radius:6px}
+.du-bot-mini{width:52px;height:42px;border-radius:12px;border-width:2px;margin:0}
+.du-bot-mini i{inset:6px 6px 7px;border-radius:7px}
+.du-bot-mini b{display:none}
+.du-robo{position:relative;padding-top:18px}
+.du-robo .du-coroa{top:-4px;transform:translateX(-50%) rotate(-6deg);font-size:24px}
+.du-placa{margin:4px auto 0;padding:4px 8px;border:1px solid #ffffff55;border-radius:8px;background:#1a0620;text-align:center;width:fit-content}
+.du-placa b{display:block}.du-placa small{font-size:10px;opacity:.8}
+/* mesa */
+.du-mesa{grid-area:mesa;position:relative;display:grid;gap:8px;align-content:start;padding:10px;border:2px solid #ff7cc0;border-radius:18px;background:linear-gradient(180deg,#6b1a5ccc,#3b0a2ccc);box-shadow:inset 0 0 30px #fb079055,var(--neon)}
+.du-mao-ia{display:flex;justify-content:center;gap:6px;min-height:72px}
+.du-mao-ia .du-verso{width:52px;height:72px}
+.du-fileira{display:flex;gap:8px;align-items:center}
+.du-slots{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.du-slot{min-height:148px;display:flex;border:2px solid #ff7cc099;border-radius:10px;background:#ffffff0a}
+.du-slot.is-vazio{border-style:dashed;background:#fb079012}
+.du-feed{text-align:center;color:#ffe07a;font-weight:900;letter-spacing:2px;font-size:11px;border-block:1px solid #ffe07a55;padding:3px}
+.du-pilha{position:relative;width:56px;flex:none;text-align:center}
+.du-pilha small{display:block;margin-top:2px;font-weight:700}
+.du-verso{display:grid;place-items:center;width:56px;height:78px;border:2px solid #ff7cc0;border-radius:7px;background:repeating-linear-gradient(45deg,#3b0a2c 0 6px,#5a1048 6px 12px);box-shadow:0 0 6px #fb079088}
+.du-verso span{font:900 italic 22px Georgia,serif;color:var(--pk);text-shadow:0 0 6px var(--pk)}
+.du-verso.is-pilha{box-shadow:3px 3px 0 #2a0830,6px 6px 0 #ff7cc0aa,0 0 8px #fb079088}
+.du-aviso{position:absolute;left:50%;top:44%;z-index:4;max-width:80%;padding:8px 14px;border-radius:12px;background:#feffc7;color:#3b0a2c;font-weight:700;text-align:center;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+.du-aviso.is-on{animation:du-aviso 2.4s}
+@keyframes du-aviso{8%,80%{opacity:1}100%{opacity:0}}
+.du-modal{position:absolute;inset:18% 12%;z-index:5;display:grid;align-content:center;justify-items:center;gap:8px;padding:18px;border:3px solid var(--pk);border-radius:18px;background:#2a0830f2;text-align:center;box-shadow:var(--neon)}
+.du-modal h3{margin:0;font:900 24px "Arial Black",Arial,sans-serif;color:#fff;text-shadow:var(--neon)}
+/* lateral direita */
+.du-lado{grid-area:lado;display:grid;gap:8px;align-content:start}
+.du-turno{display:grid;gap:4px;padding:8px;border:2px solid var(--pk);border-radius:12px;background:#3b0a2ccc;text-align:center;box-shadow:var(--neon)}
+.du-turno span{font-weight:900;font-size:16px}
+.du-turno b{padding:4px;border-radius:8px;background:#fff7a8;color:#3b0a2c;font-size:16px}
+.du-turno b.is-ia{background:#b03d9f;color:#fff}
+.du-turno small{font-size:11px}
+.du-acoes{display:grid;gap:6px}
+.du-acao{padding:8px 10px;border:2px solid #ff7cc0;border-radius:10px;background:#3b0a2c;font-weight:900;text-align:left;box-shadow:0 0 6px #fb079055}
+.du-acao:hover:not(:disabled){background:#7a0a55}
+.du-acao.is-forte{background:linear-gradient(90deg,#efff7a,#feffc7);color:#3b0a2c;border-color:#fff;box-shadow:0 0 10px #efff7a}
+.du-mini-acoes{display:flex;gap:4px}
+.du-mini-acoes button{flex:1;padding:4px;border:1px solid #ff7cc077;border-radius:8px;background:#ffffff0d;font-size:11px}
+.du-log{max-height:150px;overflow:auto;padding:6px;border-radius:8px;background:#1a0620cc;font-size:11px}
+.du-log p{margin:0 0 4px;padding-bottom:3px;border-bottom:1px solid #ffffff14}
+.du-log p:first-child{color:#fff7a8}
+/* missão, mão e fundo */
+.du-missao{grid-area:missao;align-self:start;padding:10px 10px 12px;border-radius:4px;background:var(--cr);color:#3b0a2c;transform:rotate(-4deg);box-shadow:4px 6px 0 #00000055;font-family:"Comic Sans MS","Segoe Print",cursive}
+.du-missao h4{margin:0 0 6px;color:var(--pk);font-size:14px}
+.du-missao ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:11px}
+.du-missao li{display:flex;gap:6px;align-items:flex-start}
+.du-missao li i{flex:none;width:14px;height:14px;border:2px solid #3b0a2c;border-radius:2px;font-style:normal;font-size:11px;line-height:11px;text-align:center;color:var(--pk)}
+.du-missao li.is-ok{text-decoration:line-through;opacity:.75}
+.du-mao{grid-area:mao;display:flex;gap:6px;justify-content:center;align-items:flex-end;padding:14px 4px 4px;overflow-x:auto}
+.du-mao .du-carta{flex:0 0 112px;min-height:168px}
+.du-fundo-lugar{grid-area:fundo}
+.du-fundos{padding:8px;border:2px solid var(--pk);border-radius:12px;background:#3b0a2ccc;box-shadow:var(--neon)}
+.du-fundos h4{margin:0 0 6px;text-align:center}
+.du-fundos-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.du-fundos-grade button{aspect-ratio:4/3;border:2px solid #ffffff55;border-radius:7px;padding:0}
+.du-fundos-grade button.is-on{border-color:#fff;box-shadow:0 0 0 2px var(--pk)}
+.du-fundos.is-grande{max-width:560px}
+.du-fundos.is-grande .du-fundos-grade button{display:grid;align-items:end;font-weight:700;text-shadow:0 1px 3px #000}
+.du-enviar{width:100%;margin-top:6px;padding:5px;border:1px dashed #ff7cc0;border-radius:8px;background:transparent}
+/* páginas */
+.du-pagina{display:grid;gap:12px;max-width:900px;margin:auto;padding:14px;border:2px solid #ff7cc0;border-radius:18px;background:#2a0830dd;box-shadow:var(--neon)}
+.du-h{margin:0;font:900 20px "Arial Black",Arial,sans-serif;color:#fff}
+.du-h small{font:12px Tahoma,sans-serif;color:#ffb3dc}
+.du-pagina h3{margin:0;color:#ffb3dc}
+.du-mini{margin:0;font-size:11px;color:#ffc9e6}
+.du-fala{display:flex;gap:10px;align-items:center}
+.du-fala img{width:72px;height:72px;flex:none;border-radius:50%;border:3px solid var(--pk);background:#ffd1ea;object-fit:cover}
+.du-fala p{margin:0;padding:10px 14px;border-radius:14px 14px 14px 4px;background:var(--cr);color:#3b0a2c}
+.du-regras{margin:0;padding-left:20px;display:grid;gap:6px}
+.du-linha-btn{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.du-btn{padding:8px 16px;border:2px solid #ff7cc0;border-radius:999px;background:#3b0a2c;font-weight:900}
+.du-btn.is-forte{background:linear-gradient(#ff5fae,#d40d7c);border-color:#fff;box-shadow:var(--neon);color:#fff}
+.du-deck-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.du-deck-lista{max-height:380px;overflow:auto;display:grid;gap:3px;padding-right:4px}
+.du-deck-item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 6px;border-radius:7px;background:#ffffff0d}
+.du-deck-item small{display:block;opacity:.75;font-size:10px}
+.du-deck-item button{width:26px;height:26px;flex:none;border:1px solid #ff7cc0;border-radius:50%;background:#7a0a55;font-weight:900}
+.du-filtros{display:flex;flex-wrap:wrap;gap:5px}
+.du-filtros button{padding:4px 10px;border:1px solid #ff7cc0;border-radius:999px;background:transparent}
+.du-filtros button.is-on{background:var(--pk);color:#fff}
+.du-colecao{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.du-colecao .du-carta{min-height:170px}
+.du-niveis{display:grid;gap:10px}
+.du-nivel{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px;border:2px solid var(--pk);border-radius:14px;background:#3b0a2c}
+.du-nivel.is-fechado{opacity:.55;filter:grayscale(.5)}
+.du-nivel p{margin:2px 0 0}.du-nivel small{font-weight:400;color:#ffb3dc}
+.du-ok{color:#7ee2a8;font-weight:900}
+.du-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.du-stats div{display:grid;padding:10px;border-radius:12px;background:#3b0a2c;border:1px solid #ff7cc077;text-align:center}
+.du-stats b{font-size:22px;color:#fff;text-shadow:var(--neon)}
+.du-barras{display:grid;gap:6px}
+.du-barras div{display:grid;grid-template-columns:100px 1fr 44px;gap:8px;align-items:center}
+.du-barras i{height:10px;border-radius:9px;background:#ffffff22;overflow:hidden}
+.du-barras u{display:block;height:100%;background:linear-gradient(90deg,var(--pp),var(--pk))}
+.du-opcao{display:flex;gap:8px;align-items:center;font-weight:700}
+/* telas menores (a janela encolhe junto com a tela) */
+@container (max-width:1000px){
+  .du-duelo{grid-template-columns:minmax(0,1fr) 180px;grid-template-areas:"topo topo" "mesa lado" "mao mao" "missao fundo"}
+  .du-mary{display:none}
+  .du-missao{transform:none}
+}
+@container (max-width:720px){
+  .du{grid-template-columns:1fr}
+  .du-menu{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:2px solid var(--pk)}
+  .du-logo{display:none}
+  .du-menu button{padding:5px 8px;font-size:11px}
+  .du-menu-fundo{margin-top:0}
+  .du-duelo{grid-template-columns:1fr;grid-template-areas:"topo" "mesa" "lado" "mao" "missao" "fundo"}
+  .du-topo{grid-template-columns:1fr 1fr}.du-topo .du-titulo{display:none}
+  .du-hp{width:100%}
+  .du-robo{display:none}
+  .du-slot{min-height:112px}
+  .du-carta.is-campo .du-c-arte{height:30px;font-size:20px}
+  .du-carta.is-campo .du-c-stats{flex-direction:column}
+  .du-deck-cols{grid-template-columns:1fr}
+  .du-modal{inset:8% 4%}
+}
+@media (prefers-reduced-motion:reduce){.du *{animation:none!important;transition:none!important}}
+.du-c-novo{position:absolute;left:4px;bottom:22px;font-size:13px;filter:drop-shadow(0 0 3px #000)}
+/* cartas — arte grande, moldura dourada dupla e fundo temático por tipo */
+.du-carta{position:relative;display:flex;flex-direction:column;gap:4px;width:100%;padding:6px;border:3px solid #ffd36b;border-radius:12px;background:linear-gradient(165deg,#d01d8c,#5a1048);box-shadow:inset 0 0 0 2px #7a0a55,inset 0 0 0 3px #feffc799,0 4px 12px #0007,0 0 10px #fb079066;color:#fff;user-select:none;overflow:hidden}
+.du-carta.t-strategy{background:linear-gradient(165deg,#c04fb0,#3f1a6a)}
+.du-carta.t-equip{background:linear-gradient(165deg,#ef7aa8,#8a2f6c)}
+.du-carta.t-action{background:linear-gradient(165deg,#ff6a7a,#b0124f)}
+.du-carta.t-trap{background:linear-gradient(165deg,#7a5a9a,#24153a)}
+.du-c-nome{position:relative;z-index:1;min-height:30px;padding:3px 26px 3px 6px;border-radius:7px;background:linear-gradient(90deg,#3b0a2cdd,#3b0a2c55);font:900 11px/1.15 Tahoma,sans-serif;color:var(--cr);text-shadow:0 1px 0 #000}
+.du-c-custo{position:absolute;right:5px;top:5px;z-index:2;display:grid;place-items:center;min-width:22px;height:22px;border:2px solid #ffd36b;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8ccc,#7a0a55);font-size:10px;font-weight:900;box-shadow:0 0 6px #ffd36b88}
+.du-c-arte{position:relative;display:grid;place-items:center;height:92px;border:2px solid #feffc7aa;border-radius:8px;overflow:hidden;font-size:58px;line-height:1;
+  background:radial-gradient(circle at 50% 55%,#fff6 0,#fff0 45%),repeating-conic-gradient(from 0deg at 50% 60%,#ff5fae 0 10deg,#c2128a 10deg 20deg)}
+.du-c-arte::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#fff5 0,#fff0 35%);pointer-events:none}
+.du-carta.t-strategy .du-c-arte{background:radial-gradient(circle at 25% 30%,#fff 0 1px,#0000 2px),radial-gradient(circle at 70% 20%,#feffc7 0 1.5px,#0000 2.5px),radial-gradient(circle at 80% 75%,#fff 0 1px,#0000 2px),radial-gradient(circle at 15% 80%,#ffb3dc 0 1.5px,#0000 2.5px),radial-gradient(circle at 50% 60%,#b03d9f 0,#2a0f55 75%)}
+.du-carta.t-equip .du-c-arte{background:radial-gradient(ellipse at 50% 0,#feffc7 0,#feffc700 60%),linear-gradient(180deg,#ffd1ea,#e0598f)}
+.du-carta.t-action .du-c-arte{background:radial-gradient(circle at 50% 60%,#feffc7 0,#ffb36b 22%,#fb0790 55%,#7a0a55 100%)}
+.du-carta.t-trap .du-c-arte{background:repeating-linear-gradient(0deg,#ffffff10 0 2px,#0000 2px 5px),linear-gradient(135deg,#3b2a5a,#120a22);}
+.du-c-arte span{display:block;filter:drop-shadow(0 3px 0 #3b0a2c) drop-shadow(0 0 8px #feffc7aa);transition:transform .2s}
+.du-carta[data-acao]:hover .du-c-arte span,.du-carta.is-sel .du-c-arte span{transform:scale(1.12) rotate(-6deg)}
+.du-c-estrelas{text-align:center;color:#ffe07a;font-size:12px;letter-spacing:1px;text-shadow:0 0 4px #ffb300}
+.du-c-estrelas i{font-style:normal;opacity:.3}
+.du-c-stats{display:flex;justify-content:space-between;gap:2px;padding:3px 5px;border:1px solid #ffd36b88;border-radius:6px;background:#3b0a2c;font-size:10px;font-weight:900}
+.du-c-stats span:first-child{color:#ff9ad3}.du-c-stats span:last-child{color:#9fe3ff}
+.du-c-stats.is-bonus{border-color:#ffe07a;box-shadow:0 0 8px #ffe07a}
+.du-c-efeito{flex:1;padding:3px 5px;border-radius:6px;background:#feffc7e6;color:#3b0a2c;font-size:10px;line-height:1.2;font-weight:700}
+.du-c-tipo{margin:0 -6px -6px;padding:4px 3px;background:linear-gradient(90deg,#ffd36b,#feffc7,#ffd36b);color:#7a0a55;font-weight:900;font-size:10px;text-align:center;letter-spacing:1px}
+.du-carta.is-lenda{border-color:#fff4a8;box-shadow:inset 0 0 0 2px #7a0a55,0 0 16px #ffe07a}
+.du-carta.is-lenda::before{content:"";position:absolute;inset:-40%;z-index:3;background:linear-gradient(115deg,#0000 40%,#fff6 48%,#9fe3ff55 52%,#0000 60%);animation:du-holo 3.5s linear infinite;pointer-events:none}
+@keyframes du-holo{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+/* no campo */
+.du-slot{min-height:176px}
+.du-carta.is-campo{padding:4px;gap:3px}
+.du-carta.is-campo .du-c-nome{min-height:26px;font-size:10px;padding-right:22px}
+.du-carta.is-campo .du-c-arte{height:68px;font-size:44px}
+.du-carta.is-campo .du-c-custo{min-width:18px;height:18px;font-size:9px}
+/* mão em leque */
+.du-mao{gap:0!important;padding:22px 4px 6px!important}
+.du-mao .du-carta{flex:0 0 138px!important;min-height:214px!important;margin:0 -6px;transform:rotate(var(--r,0deg)) translateY(var(--y,0px));transform-origin:50% 120%}
+.du-mao .du-carta .du-c-arte{height:104px;font-size:66px}
+.du-carta[data-acao]{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.du-carta[data-acao]:hover,.du-carta[data-acao]:focus-visible{z-index:5;outline:none;box-shadow:inset 0 0 0 2px #7a0a55,0 0 18px #fb0790}
+.du-mao .du-carta[data-acao]:hover,.du-mao .du-carta[data-acao]:focus-visible{transform:rotate(0) translateY(-10px) scale(1.05)}
+.du-carta.is-sel,.du-mao .du-carta.is-sel{z-index:6;transform:rotate(0) translateY(-18px) scale(1.07)!important;border-color:#fff;box-shadow:0 0 0 3px #ffe07a,0 0 22px #ffe07a}
+.du-carta.is-alvo{border-color:#fff;box-shadow:0 0 0 3px #7ee2ff,0 0 16px #7ee2ff}
+.du-colecao{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important}
+.du-colecao .du-carta{min-height:220px}
+.du-colecao .du-c-arte{height:104px;font-size:66px}
+@container (max-width:720px){
+  .du-mao .du-carta{flex-basis:112px!important;min-height:180px!important}
+  .du-mao .du-carta .du-c-arte{height:72px;font-size:46px}
+  .du-carta.is-campo .du-c-arte{height:40px;font-size:26px}
+  .du-slot{min-height:128px}
+}
+@container (max-width:720px){.du-carta.is-campo .du-c-custo{display:none}.du-carta.is-campo .du-c-nome{padding-right:4px;font-size:9px}.du{min-height:0}}
+/* ===== Tela do duelo sem rolagem (24/11): tudo cabe na altura da janela; a mão é compacta e a carta escolhida aparece grande na lateral ===== */
+.du-win{height:calc(100dvh - 60px)}
+.du-corpo{overflow:hidden!important;display:flex;flex-direction:column}
+.du{flex:1;height:100%;min-height:0!important;grid-template-rows:minmax(0,1fr)}
+.du-menu{overflow-y:auto;min-height:0;gap:4px;padding:10px 8px}
+.du-menu button{padding:6px 8px}
+.du-main{overflow:auto;min-height:0;padding:10px}
+.du[data-vista="duelo"] .du-main{overflow:hidden}
+.du[data-vista="duelo"] .du-vista{height:100%}
+.du-duelo{height:100%;min-height:0;grid-template-columns:clamp(110px,13%,170px) minmax(0,1fr) clamp(180px,19%,230px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"topo topo topo" "esq mesa lado" "esq mao lado";gap:8px}
+.du-topo .du-titulo{font-size:20px}.du-topo .du-titulo span{font-size:24px}.du-topo .du-titulo small{margin-top:3px;font-size:10px}
+.du-jog{padding:4px 10px}.du-jog img{width:40px;height:40px}
+.du-esq{grid-area:esq;display:flex;flex-direction:column;gap:10px;min-height:0}
+.du-esq .du-missao{flex:none;transform:rotate(-3deg);padding:8px}
+.du-esq .du-missao ul{font-size:10.5px}
+.du-mary{grid-area:auto;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.du-mary img{width:100%;height:100%;max-height:100%;object-fit:contain;object-position:bottom}
+.du-mary .du-coroa{top:auto;bottom:calc(100% - 26px)}
+/* mesa */
+.du-mesa{min-height:0;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;padding:8px}
+.du-mao-ia{min-height:0;height:clamp(28px,5.5vh,50px)}
+.du-mao-ia .du-verso{width:auto;height:100%;aspect-ratio:5/7}
+.du-mao-ia .du-verso span{font-size:clamp(12px,2.4vh,20px)}
+.du-fileira{min-height:0;height:100%}
+.du-slots{height:100%;min-height:0}
+.du-slot{min-height:0!important;height:100%;container-type:size}
+.du-pilha .du-verso{width:clamp(34px,4vw,52px);height:auto;aspect-ratio:5/7}
+.du-carta.is-campo{height:100%;min-height:0}
+.du-carta.is-campo .du-c-arte{flex:1;height:auto!important;min-height:0;font-size:clamp(14px,26cqh,46px)!important}
+.du-carta.is-campo .du-c-nome{min-height:0;font-size:clamp(8px,6.5cqh,11px);padding:2px 20px 2px 4px}
+.du-carta.is-campo .du-c-estrelas{font-size:clamp(7px,6cqh,11px)}
+.du-carta.is-campo .du-c-stats{flex-direction:row!important;flex-wrap:wrap;justify-content:space-around;font-size:clamp(8px,6.5cqh,10px);padding:2px 3px}
+@container (max-height:120px){.du-carta.is-campo .du-c-estrelas{display:none}}
+/* mão compacta */
+.du-mao{grid-area:mao;height:clamp(96px,17vh,150px);display:flex;gap:6px!important;justify-content:center;align-items:stretch;padding:4px 2px!important;overflow:visible}
+.du-mao .du-carta.is-mini{flex:0 1 clamp(70px,9vw,108px)!important;min-height:0!important;height:100%;margin:0;padding:4px;transform:none}
+.du-carta.is-mini .du-c-nome{min-height:0;padding:2px 18px 2px 4px;font-size:clamp(8px,1.4vh,10px)}
+.du-carta.is-mini .du-c-custo{min-width:17px;height:17px;font-size:9px;right:3px;top:3px}
+.du-mao .du-carta.is-mini .du-c-arte{flex:1;height:auto;min-height:0;font-size:clamp(20px,4.5vh,44px)}
+.du-carta.is-mini .du-c-efeito,.du-carta.is-mini .du-c-estrelas{display:none}
+.du-carta.is-mini .du-c-stats{font-size:9px;padding:1px 3px}
+.du-carta.is-mini .du-c-tipo{margin:0 -4px -4px;padding:2px;font-size:8px;letter-spacing:0}
+.du-mao .du-carta.is-mini[data-acao]:hover,.du-mao .du-carta.is-mini[data-acao]:focus-visible{transform:translateY(-6px)}
+.du-mao .du-carta.is-mini.is-sel{transform:translateY(-10px)!important}
+.du-carta.is-sem-energia{filter:grayscale(.55) brightness(.8)}
+/* lateral: turno, carta escolhida grande e botões */
+.du-lado{min-height:0;display:flex;flex-direction:column;gap:6px}
+.du-turno{padding:6px;gap:3px}.du-turno span{font-size:14px}.du-turno span small{font-size:10px;font-weight:400;opacity:.8}.du-turno b{font-size:14px;padding:3px}
+.du-escolhida{flex:1;min-height:0;display:flex;justify-content:center}
+.du-carta.is-grande{height:100%;max-width:210px;min-height:0;cursor:default}
+.du-carta.is-grande .du-c-arte{flex:1;height:auto;min-height:0;font-size:clamp(34px,8vh,84px)}
+.du-carta.is-grande .du-c-efeito{flex:none;font-size:11px}
+.du-escolhida-vazia{flex:1;display:grid;place-content:center;gap:4px;padding:10px;border:2px dashed #ff7cc088;border-radius:12px;text-align:center;font-size:12px;color:#ffc9e6}
+.du-escolhida-vazia span{font-size:40px;opacity:.6}.du-escolhida-vazia p{margin:0}
+.du-acoes{gap:5px}.du-acao{padding:7px 10px}
+.du-log{flex:none;max-height:clamp(46px,12vh,120px);overflow:hidden}
+/* janela média: a bonequinha encolhe, mas tudo continua na tela */
+@container (max-width:1000px){
+  .du-duelo{grid-template-columns:105px minmax(0,1fr) 175px;grid-template-areas:"topo topo topo" "esq mesa lado" "esq mao lado"}
+  .du-mary{display:flex}
+  .du-esq .du-missao{transform:none}
+}
+/* celular: aí sim a tela rola, porque não cabe */
+@container (max-width:720px){
+  .du-corpo,.du-win .du-corpo{overflow:auto!important}
+  .du{height:auto}
+  .du[data-vista="duelo"] .du-main{overflow:visible}
+  .du[data-vista="duelo"] .du-vista{height:auto}
+  .du-duelo{height:auto;grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"topo" "mesa" "mao" "lado" "esq"}
+  .du-mesa{grid-template-rows:auto 130px auto 130px}
+  .du-mao{height:130px;justify-content:flex-start;overflow-x:auto}
+  .du-mao .du-carta.is-mini{flex:0 0 92px!important}
+  .du-escolhida{height:230px;flex:none}
+  .du-mary{display:none}
+}
+@media (max-width:760px){.du-win .du-corpo{overflow:auto!important;display:block}}
+.du-mary .du-coroa{display:none}
+@container (max-width:720px){.du-menu button{width:auto;flex:1 1 auto}}
+/* ===== Nunca rolar a tela do duelo, em nenhum tamanho (pedido da fundadora) ===== */
+@media (max-width:760px){.du-win .du-corpo{overflow:hidden!important;display:flex}}
+@media (max-height:700px){.du-logo{display:none}.du-menu{gap:3px;padding:6px}.du-menu button{padding:4px 8px}}
+@media (max-height:560px){.du-esq .du-missao{display:none}.du-log{display:none}}
+@container (max-width:720px){
+  .du{height:100%;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .du[data-vista="duelo"] .du-main{overflow:hidden;padding:6px}
+  .du[data-vista="duelo"] .du-vista{height:100%}
+  /* menu: só os ícones, numa linha */
+  .du-menu{flex-direction:row;flex-wrap:nowrap;gap:3px;padding:4px;overflow:hidden}
+  .du-menu button{flex:1 1 0;min-width:0;width:auto;justify-content:center;padding:6px 0;font-size:0;gap:0}
+  .du-menu button span{font-size:16px}
+  .du-duelo{height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"topo" "mesa" "lado" "mao";gap:6px}
+  .du-topo{grid-template-columns:1fr 1fr;gap:6px}
+  .du-jog{padding:3px 6px;gap:5px}.du-jog img,.du-jog .du-bot-mini{width:30px;height:30px}.du-jog b{font-size:12px}.du-jog strong{font-size:13px}.du-jog span{font-size:11px}
+  .du-esq{display:none}
+  .du-mesa{grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr);padding:5px;gap:4px}
+  .du-mao-ia{height:26px}
+  .du-feed{font-size:9px;padding:1px}
+  .du-pilha{width:30px}.du-pilha .du-verso{width:30px}.du-pilha small{font-size:9px}
+  .du-slots{gap:3px}
+  .du-carta.is-campo .du-c-stats span{font-size:clamp(7px,7cqh,9px)}
+  /* lateral vira uma barra: turno + jogar + finalizar */
+  .du-lado{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;align-items:stretch}
+  .du-turno{padding:3px;gap:1px}.du-turno span{font-size:11px}.du-turno span small{display:none}.du-turno b{font-size:11px;padding:2px}.du-turno small{font-size:9px}
+  .du-escolhida,.du-mini-acoes,.du-log{display:none}
+  .du-acoes{display:contents}
+  .du-acao{padding:4px;font-size:12px;text-align:center}
+  /* mão: as cartas encolhem para caber todas, sem rolar */
+  .du-mao{height:clamp(84px,15vh,120px);justify-content:center;overflow:visible;gap:3px!important}
+  .du-mao .du-carta.is-mini{flex:1 1 0!important;min-width:0;max-width:92px}
+  .du-carta.is-mini .du-c-nome{font-size:8px;padding:1px 2px;min-height:0}
+  .du-carta.is-mini .du-c-custo{display:none}
+  .du-carta.is-mini .du-c-stats{font-size:7.5px;flex-direction:column;align-items:center}
+  .du-carta.is-mini .du-c-tipo{font-size:7px}
+  .du-modal{inset:6% 3%}
+}
+/* cartas do campo sempre em formato de carta (não esticam em tela grande) */
+.du-slot{justify-content:center;align-items:center}
+.du-carta.is-campo{width:auto;max-width:100%;height:100%;aspect-ratio:5/7}
+.du-slot{container-type:size}
+/* telas altas: mão e textos maiores */
+@media (min-height:880px){
+  .du-mao{height:clamp(150px,19vh,210px)}
+  .du-mao .du-carta.is-mini{flex-basis:clamp(108px,8vw,150px)!important}
+  .du-carta.is-mini .du-c-nome{font-size:11px}
+  .du-carta.is-mini .du-c-stats{font-size:11px}
+  .du-carta.is-mini .du-c-tipo{font-size:10px}
+  .du-mao .du-carta.is-mini .du-c-arte{font-size:clamp(40px,5vh,60px)}
+  .du-carta.is-campo .du-c-nome{font-size:clamp(9px,5.5cqh,13px)}
+  .du-carta.is-campo .du-c-stats{font-size:clamp(9px,5.5cqh,12px)}
+  .du-turno span,.du-turno b{font-size:16px}.du-acao{font-size:14px;padding:9px 12px}.du-log{font-size:12px}
+  .du-esq .du-missao ul{font-size:12px}
+}
+@container (max-width:720px){.du-carta.is-campo{aspect-ratio:auto;width:100%}}

@@ -1,0 +1,78 @@
+/* Jogos de palavras da MA RY: Stop (adedonha) e Forca dos anos 90 e 00. Prefixos .pl- .sp- .fc- (nada global) */
+.pl{padding:12px;background:linear-gradient(#fff5fb,#ffe3f1);color:#3b0a2c;font:13px/1.4 Tahoma,Verdana,sans-serif}
+.pl-btn{padding:8px 18px;border:2px solid #fff;border-radius:999px;background:linear-gradient(#ff5fae,#d40d7c);color:#fff;font:900 14px Tahoma,sans-serif;box-shadow:0 3px 0 #a4086b,0 0 0 2px #fb0790;cursor:pointer}
+.pl-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #a4086b,0 0 0 2px #fb0790}
+.pl-btn:focus-visible,.pl-btn-2:focus-visible{outline:3px solid #b03d9f;outline-offset:3px}
+.pl-btn-2{padding:7px 14px;border:2px solid #fb0790;border-radius:999px;background:#fff;color:#a4086b;font:700 13px Tahoma,sans-serif;cursor:pointer}
+/* capas no estilo caderno/scrapbook */
+.pl-capa{position:relative;display:grid;justify-items:center;gap:8px;padding:22px 16px 18px;border-radius:14px;text-align:center;background:radial-gradient(circle at 20% 15%,#fff 0 3px,transparent 4px) 0 0/26px 26px,radial-gradient(circle at 70% 60%,#ffffffaa 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(135deg,#ff9ccf,#fb0790 60%,#b03d9f);color:#fff;box-shadow:inset 0 0 0 4px #ffffff66,0 6px 16px #a4086b55;overflow:hidden}
+.pl-capa::before{content:"";position:absolute;left:-30px;top:18px;width:140px;height:26px;background:repeating-linear-gradient(90deg,#feffc7cc 0 10px,#fff3a6cc 10px 20px);transform:rotate(-24deg);box-shadow:0 2px 4px #0002}
+.pl-capa h3{margin:0;font:900 44px/0.95 "Arial Black",Impact,sans-serif;letter-spacing:1px;text-shadow:3px 3px 0 #a4086b,0 0 18px #fff8}
+.pl-capa h3 span{font:italic 700 20px "Comic Sans MS","Chalkboard SE",cursive;letter-spacing:0;color:#feffc7;text-shadow:2px 2px 0 #a4086b}
+.pl-capa p{margin:0;max-width:380px;font-weight:700;text-shadow:0 1px 2px #0004}
+.pl-capa small{opacity:.9}
+.pl-capa .pl-btn{border-color:#feffc7;background:linear-gradient(#feffc7,#ffd84d);color:#a4086b;box-shadow:0 3px 0 #b08a00}
+.pl-capa-selo{position:absolute;right:14px;top:14px;padding:4px 10px;border:2px dashed #fff;border-radius:8px;background:#b03d9f;font:900 11px "Courier New",monospace;text-transform:uppercase;transform:rotate(8deg)}
+.pl-fim{display:grid;gap:4px;justify-items:center;margin:10px 0;padding:10px;border:2px solid #f3a6cf;border-radius:12px;background:#fff;text-align:center}
+.pl-fim b{font-size:16px;color:#a4086b}
+.pl-fim.is-ok{border-color:#3fae3a;background:#f2fff0}
+.pl-fim.is-erro{border-color:#e0204a;background:#fff4f5}
+/* Stop */
+.sp-mao{display:inline-block;margin-right:6px;font-size:38px;animation:sp-acena 1.6s ease-in-out infinite;transform-origin:70% 90%}
+@keyframes sp-acena{50%{transform:rotate(-14deg)}}
+.sp-capa-cats{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:4px 0;padding:0;list-style:none}
+.sp-capa-cats li{padding:3px 9px;border-radius:6px;background:#fff;color:#a4086b;font:700 11.5px Tahoma,sans-serif;box-shadow:0 2px 0 #a4086b55;transform:rotate(-2deg)}
+.sp-capa-cats li:nth-child(even){transform:rotate(2deg);background:#feffc7}
+.sp-regras{max-width:400px;color:#fff;font-size:12px;text-align:left}
+.sp-regras summary{cursor:pointer;font-weight:700}
+.sp-sorteio{display:grid;justify-items:center;gap:6px;padding:40px 0}
+.sp-roleta{display:grid;place-items:center;width:110px;height:110px;border-radius:22px;background:linear-gradient(#ff5fae,#d40d7c);color:#fff;font:900 70px "Arial Black",sans-serif;box-shadow:0 6px 0 #a4086b}
+.sp-topo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sp-letra{display:grid;place-items:center;width:58px;height:58px;border-radius:14px;background:linear-gradient(#ff5fae,#d40d7c);color:#fff;font:900 36px "Arial Black",sans-serif;box-shadow:0 4px 0 #a4086b}
+.sp-tempo{flex:1;font:900 22px "Courier New",monospace;color:#7a1450}
+.sp-tempo.is-pouco{color:#e0204a;animation:sp-pisca 1s steps(2) infinite}
+@keyframes sp-pisca{50%{opacity:.4}}
+.sp-placar{flex:1;font-size:16px;color:#7a1450}
+.sp-stop{padding:10px 16px;border:3px solid #fff;border-radius:50%;background:#e0204a;color:#fff;font:900 14px "Arial Black",sans-serif;box-shadow:0 4px 0 #8a0a1a,0 0 0 2px #e0204a;cursor:pointer}
+.sp-stop:active{transform:translateY(3px);box-shadow:0 1px 0 #8a0a1a,0 0 0 2px #e0204a}
+.sp-folha{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sp-folha label{display:grid;gap:2px;padding:6px 8px;border-radius:8px;background:#fff;box-shadow:0 1px 3px #a4086b22;font:700 11.5px Tahoma,sans-serif;color:#a4086b}
+.sp-folha input{padding:5px 7px;border:1px solid #f3a6cf;border-radius:6px;font:14px Tahoma,sans-serif;color:#3b0a2c;text-transform:capitalize}
+.sp-folha input:focus{outline:2px solid #fb0790;border-color:#fb0790}
+.sp-dica{margin:8px 0 0;color:#7a1450;font-size:11.5px}
+.sp-tabela-wrap{overflow:auto}
+.sp-tabela{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;font-size:12.5px}
+.sp-tabela th,.sp-tabela td{padding:5px 7px;border-bottom:1px solid #f6d6e7;text-align:left;vertical-align:top}
+.sp-tabela thead th{background:#ffe3f1;color:#a4086b}
+.sp-tabela td small{display:block;color:#9a5a85;font-size:10.5px}
+.sp-pts{font-weight:900;color:#a4086b;text-align:center!important}
+.sp-acoes{display:flex;gap:8px;justify-content:center;margin-top:10px}
+/* Forca */
+.fc-capa-boneca{width:120px;height:120px;background:#fff8;border-radius:14px;padding:4px}
+.fc-topo{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;font-size:12px;color:#7a1450}
+.fc-cat{padding:2px 10px;border-radius:999px;background:#fb0790;color:#fff;font-weight:700}
+.fc-meio{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center}
+.fc-forca{width:130px;height:130px;padding:4px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px #f3a6cf}
+.fc-dica{margin:0 0 6px;padding:8px 10px;border-radius:10px;background:#feffc7;border:1px dashed #d9b400;font-weight:700}
+.fc-erros{margin:0;letter-spacing:2px}
+.fc-palavra{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 6px;margin:14px 0}
+.fc-letra{display:grid;place-items:end center;width:24px;height:32px;border-bottom:3px solid #a4086b;font:900 22px "Courier New",monospace;color:#3b0a2c}
+.fc-letra.is-revelada{color:#e0204a}
+.fc-esp{width:14px}
+.fc-sim{font:900 22px "Courier New",monospace}
+.fc-teclado{display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:4px}
+.fc-teclado button{height:34px;border:1px solid #f3a6cf;border-radius:7px;background:#fff;color:#a4086b;font:900 14px Tahoma,sans-serif;cursor:pointer;box-shadow:0 2px 0 #f3a6cf;touch-action:manipulation}
+.fc-teclado button:hover:not(:disabled){background:#ffe3f1}
+.fc-teclado button:focus-visible{outline:2px solid #b03d9f}
+.fc-teclado button.is-certa{background:#e8ffe6;border-color:#3fae3a;color:#2f7a2a}
+.fc-teclado button.is-errada{background:#f3e6ec;color:#b9a3b0;text-decoration:line-through}
+@media (max-width:520px){.sp-folha{grid-template-columns:1fr}.fc-meio{grid-template-columns:1fr;justify-items:center}.pl-capa h3{font-size:36px}}
+@media (prefers-reduced-motion:reduce){.sp-mao,.sp-tempo.is-pouco{animation:none}}
+
+.fc-temas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pl-fim .pl-btn-2{margin-top:2px}
+/* Capa do Stop legível também no painel (cliente/administradora): lá a regra ".client-os details" virava um cartão branco enorme */
+.pl-capa p,.client-os .pl-capa p{padding:6px 12px;border-radius:10px;background:#a4086bcc;color:#fff!important;text-shadow:none}
+.sp-regras,.client-os .pl-capa .sp-regras{max-width:400px;margin:0;padding:6px 12px!important;border:2px dashed #feffc7!important;border-radius:10px!important;background:#a4086bcc!important;color:#fff!important;box-shadow:none!important;font-size:12px}
+.sp-regras summary,.client-os .pl-capa .sp-regras summary{color:#feffc7!important;background:none!important}
+.sp-regras p,.client-os .pl-capa .sp-regras p{margin:6px 0 0;padding:0;background:none;font-weight:400}

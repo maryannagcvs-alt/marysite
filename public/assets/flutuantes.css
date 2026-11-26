@@ -1,0 +1,47 @@
+/* ===== Botões flutuantes: Nany + WhatsApp ===== */
+.mary-float{position:fixed;z-index:40;left:14px;bottom:14px;display:grid;justify-items:start;gap:10px;font-family:Tahoma,Verdana,sans-serif}
+.wa-float{display:flex;align-items:center;gap:8px;height:54px;padding:0 18px 0 10px;border-radius:999px;background:linear-gradient(#ff5fae,#fb0790 55%,#d4067a);border:2px solid #fff;color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 16px #a4086b55;transition:transform .15s}
+.wa-float svg{width:36px;height:36px}
+.wa-float:hover,.wa-float:focus-visible{transform:translateY(-2px);outline:none;box-shadow:0 8px 20px #a4086b77}
+.wa-float:focus-visible{outline:3px solid #feffc7;outline-offset:2px}
+.nena-open{display:flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 4px;border-radius:999px;background:#fff;border:2px solid #fb0790;color:#a4086b;font:700 13px Tahoma,Verdana,sans-serif;cursor:pointer;box-shadow:0 5px 14px #a4086b33}
+.nena-open img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #ffd1ea}
+.nena-open:hover,.nena-open:focus-visible{background:#fff0f8}
+.nena-open:focus-visible{outline:3px solid #fb0790;outline-offset:2px}
+
+
+@media print{.mary-float{display:none}}
+/* Recado depois do logoff */
+.mary-bye{position:fixed;z-index:45;top:88px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;border-radius:999px;background:#fff;border:2px solid #fb0790;color:#5b2254;font:700 14px Tahoma,Verdana,sans-serif;box-shadow:0 8px 20px #a4086b44;animation:mary-bye-in .4s ease}
+.mary-bye a{color:#c8005f}
+.mary-bye button{width:26px;height:26px;flex:none;border-radius:50%;border:0;background:#fb0790;color:#fff;font:700 14px/1 Tahoma,sans-serif;cursor:pointer}
+@keyframes mary-bye-in{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.mary-bye{animation:none}}
+
+/* Janela de mensageiro da Nena */
+.msn-window{width:min(360px,calc(100vw - 28px));height:min(540px,calc(100dvh - 170px));display:flex;flex-direction:column;border:1px solid #8f2b79;border-radius:10px 10px 6px 6px;background:#fff;box-shadow:0 14px 34px #6b1c5455;overflow:hidden}
+.msn-window[hidden]{display:none}
+.msn-bar{display:flex;align-items:center;gap:7px;height:32px;padding:0 5px 0 7px;background:linear-gradient(#ffffff66,transparent 50%),linear-gradient(90deg,#fb0790,#b03d9f);color:#fff;text-shadow:1px 1px #6b1c54}
+.msn-bar img{width:20px;height:20px;border-radius:4px;background:#fff}
+.msn-bar strong{flex:1;font-size:12.5px}
+.msn-btn{width:22px;height:22px;padding:0;border:1px solid #fff;border-radius:4px;background:linear-gradient(#ffffff55,transparent 50%),#d4067a;color:#fff;font:700 12px/1 Tahoma,sans-serif;cursor:pointer}
+.msn-close{background:linear-gradient(#ffffff55,transparent 50%),#d8452a}
+.msn-menu{display:flex;gap:12px;padding:3px 10px;background:#fdf3f9;border-bottom:1px solid #f0c3dd;color:#8a4b72;font-size:11.5px}
+.msn-body{flex:1;min-height:0}
+.nena-open img{background:#fff}
+@media (max-width:760px){
+  .mary-float{left:10px;bottom:10px;gap:8px}
+  .nena-open span,.wa-float span{display:none}
+  .wa-float{width:52px;height:52px;padding:0;justify-content:center}
+  .nena-open{height:52px;padding:0 4px}
+  .nena-open img{width:42px;height:42px}
+  .msn-window{position:fixed;left:8px;right:8px;bottom:76px;width:auto;height:min(560px,calc(100dvh - 96px))}
+}
+
+/* Avatar da Nena inteiro dentro do círculo */
+.nena-open img{object-fit:contain;background:#fff}
+
+/* janela da Nena no site maior para caber o layout, e na cor escolhida */
+@media (min-width:761px){.msn-window{width:min(560px,calc(100vw - 28px));height:min(600px,calc(100dvh - 120px));border-color:color-mix(in srgb,var(--msn-cor) 70%,#000)}}
+.msn-bar{background:linear-gradient(#ffffff66,transparent 50%),linear-gradient(90deg,var(--msn-cor),color-mix(in srgb,var(--msn-cor) 70%,#6a1fa0))}
+.msn-menu{background:color-mix(in srgb,var(--msn-cor) 10%,#fff)}

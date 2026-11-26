@@ -1,0 +1,45 @@
+/* MA RY OS · janela "Minha conta" (prefixo .ct-, nada global) */
+.pub-xp .ct-menu-item{display:flex;align-items:center;gap:6px;margin-right:10px;padding:4px 8px;border:0;border-radius:3px;background:transparent;color:#fff;font:700 12px Tahoma,Verdana,sans-serif;box-shadow:none;cursor:pointer}
+.pub-xp .ct-menu-item:hover{background:#ffffff2e}
+.pub-xp .ct-janela{width:min(380px,calc(100vw - 16px))}
+.pub-xp .ct-corpo{display:grid;gap:10px;max-height:calc(100dvh - 120px);overflow:auto;padding:12px;background:#fff7fc;color:#3b0a2c;font:12px Tahoma,Verdana,sans-serif}
+.ct-corpo .ct-intro{margin:0;line-height:1.45}
+.ct-corpo .ct-abas{display:flex;gap:4px;border-bottom:2px solid #e4148a}
+.ct-corpo .ct-abas button{padding:5px 14px;border:1px solid #f3c6df;border-bottom:0;border-radius:6px 6px 0 0;background:#fde7f3;color:#8f2b79;font:700 12px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.ct-corpo .ct-abas button.is-on{background:#e4148a;border-color:#e4148a;color:#fff}
+.ct-corpo .ct-form{display:grid;gap:8px}
+.ct-corpo .ct-form[hidden]{display:none}
+.ct-corpo .ct-form label{display:grid;gap:3px;font-weight:700}
+.ct-corpo .ct-form input:not([type=checkbox]){height:28px;padding:0 6px;border:1px solid #c98fb3;border-radius:3px;background:#fff;font:12px Tahoma,sans-serif}
+.ct-corpo .ct-form .ct-check{display:flex;align-items:center;gap:6px;font-weight:400}
+.ct-corpo .ct-form .ct-check input{width:auto;margin:0}
+.ct-corpo .ct-btn{display:inline-block;justify-self:start;padding:6px 14px;border:1px solid #a4086b;border-radius:4px;background:linear-gradient(#ff5fae,#d40d7c);color:#fff;font:700 12px Tahoma,sans-serif;text-decoration:none;cursor:pointer}
+.ct-corpo .ct-btn:disabled{opacity:.6}
+.ct-corpo .ct-perigo{background:linear-gradient(#ff8a73,#c0182f);border-color:#7f1d0c}
+.ct-corpo .ct-link{padding:0;border:0;background:none;color:#a4086b;text-decoration:underline;font:12px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.ct-corpo .ct-erro{margin:0;color:#b00020;font-weight:700}
+.ct-corpo .ct-erro:empty{display:none}
+.ct-corpo .ct-topo{display:grid;gap:2px}
+.ct-corpo .ct-topo strong{font-size:15px}
+.ct-corpo .ct-topo a{color:#a4086b;font-weight:700}
+.ct-corpo .ct-acoes{display:flex;align-items:center;gap:14px}
+.ct-corpo .ct-sec h3{margin:0 0 6px;font-size:13px;color:#a4086b;text-transform:lowercase}
+.ct-corpo .ct-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.ct-corpo .ct-grade li{display:grid;justify-items:center;gap:2px;padding:6px 4px;border:1px solid #f3c6df;border-radius:8px;background:#fff;text-align:center;opacity:.55}
+.ct-corpo .ct-grade li.is-obtida{opacity:1;border-color:#e4148a;background:#fff0f8}
+.ct-corpo .ct-grade .ct-ico{font-size:22px}
+.ct-corpo .ct-grade small{font-size:10px;line-height:1.2}
+.ct-corpo .ct-itens{margin:0;padding-left:18px}
+.ct-corpo .ct-vazio{margin:0;color:#7a4a68}
+.ct-corpo .ct-missao{padding:8px;border:1px dashed #e4148a;border-radius:8px;background:#fff}
+.ct-corpo .ct-missao p{margin:2px 0 4px}
+.ct-corpo .ct-missao ol{margin:0;padding-left:4px;list-style:none}
+.ct-corpo .ct-missao li.is-feito{color:#14804a;font-weight:700}
+.ct-corpo .ct-excluir{padding:8px;border:1px solid #c0182f;border-radius:8px;background:#fff1f1}
+.ct-corpo .ct-excluir p{margin:0}
+.pub-xp .pub-win.ct-janela{width:min(380px,calc(100vw - 16px))!important}
+.ct-corpo .ct-form label{margin:0;padding:0}
+.ct-corpo .ct-form label input:not([type=checkbox]){margin:0;width:100%;box-sizing:border-box}
+.ct-corpo .ct-form .ct-check a{margin:0 3px}
+.ct-corpo .ct-usar{margin-left:6px;padding:1px 8px;border:1px solid #c98fb3;border-radius:10px;background:#fff;color:#a4086b;font:11px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.ct-corpo .ct-usar[aria-pressed="true"]{background:#e4148a;border-color:#e4148a;color:#fff}

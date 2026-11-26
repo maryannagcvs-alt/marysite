@@ -1,0 +1,35 @@
+/* Caça aos Diamantes e Labirinto Viral (prefixos .av- e .lb-) */
+.av,.lb{display:grid;gap:8px;padding:10px;background:#2b0a22;color:#fff;font:13px/1.45 Tahoma,Verdana,sans-serif;grid-auto-rows:max-content}
+.av-menu{display:grid;gap:12px;justify-items:center;text-align:center}
+.av-menu h3{margin:0;color:#ffd84d;font:900 22px "Arial Black",Arial,sans-serif;text-shadow:0 0 10px #fb0790}
+.av-herois{display:flex;gap:10px}
+.av-herois button{display:grid;justify-items:center;gap:4px;padding:8px 14px;border:3px solid #ffffff33;border-radius:14px;background:#ffffff12;color:#fff;font:700 13px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.av-herois button[aria-checked="true"]{border-color:#ffd84d;background:#fb079033}
+.av-herois img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff}
+.av-fases{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;width:100%}
+.av-fase{--cor:#fb0790;display:grid;justify-items:center;gap:2px;padding:10px;border:2px solid var(--cor);border-radius:12px;background:#ffffff10;color:#fff;font:12px Tahoma,sans-serif;box-shadow:0 4px 0 var(--cor);cursor:pointer}
+.av-fase span{font-size:26px}
+.av-fase:disabled{opacity:.4;box-shadow:none;cursor:default}
+.av-teclas,.lb-teclas{margin:0;color:#ffd1ea;font-size:12px}
+.av kbd,.lb kbd{display:inline-block;min-width:18px;margin:0 2px;padding:1px 5px;border:1px solid #ffd1ea88;border-bottom-width:3px;border-radius:5px;background:#ffffff14;font:700 11px Tahoma,sans-serif;text-align:center}
+.av-herois button:focus-visible,.av-fase:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.av-jogo,.lb-jogo{position:relative}
+.av-jogo canvas,.lb-jogo canvas{display:block;width:100%;height:auto;border-radius:10px;background:#000;image-rendering:auto;outline:none;touch-action:none}
+.av-jogo canvas:focus-visible,.lb-jogo canvas:focus-visible{box-shadow:0 0 0 3px #ffd84d}
+.av-overlay,.lb-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:10px;background:#14062bcc;border-radius:10px;overflow:auto}
+.av-overlay[hidden],.lb-overlay[hidden]{display:none}
+.av-painel{display:grid;gap:8px;width:min(520px,100%);max-height:100%;overflow:auto;padding:12px;border-radius:12px;background:#fff7fc;color:#3b0a2c}
+.av-pausa,.av-fim{justify-items:center;text-align:center}
+.av-pausa h3,.av-fim h3{margin:0;color:#a4086b}
+.av-stats{margin:0;font-size:15px;font-weight:700}
+.av-toque,.lb-toque{display:none;justify-content:space-between;gap:8px}
+.av-toque button,.lb-toque button{width:62px;height:52px;padding:0;border:2px solid #ffd1ea66;border-radius:14px;background:#ffffff18;color:#fff;font:900 22px Tahoma,sans-serif;box-shadow:none;touch-action:none;user-select:none}
+.av-toque .av-pulo{margin-left:auto;background:#fb079066}
+.av-toque .av-e{background:#ffd84d44}
+@media (pointer:coarse),(max-width:620px){.av-toque,.lb-toque{display:flex}}
+.av-herois img.av-cabeca{object-fit:contain;background:#ffd1ea}
+/* Caça aos Diamantes v2: 12 fases (Corrida + Missões por cliente) e dica do Coração de Fã */
+.av-dica{margin:0;max-width:560px;color:#ffd1ea;font-size:12px}
+.av-painel .av-dica{color:#7a2a5e}
+.av-fase.is-feita{background:#ffffff22}
+.av-fase small{opacity:.9}

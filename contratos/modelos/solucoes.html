@@ -1,0 +1,53 @@
+<h1>CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE DESENVOLVIMENTO DE SOLUÇÕES DIGITAIS</h1>
+
+<p>Pelo presente instrumento particular, de um lado <strong>{{contratada.nome}}</strong>, inscrita no {{contratada.documento}}, com endereço em {{contratada.endereco}}, e-mail {{contratada.email}}, doravante denominada <strong>CONTRATADA</strong> (MA RY); e, de outro lado, <strong>{{contratante.nome}}</strong>, inscrito(a) no {{contratante.documento}}, com endereço em {{contratante.endereco}}, e-mail {{contratante.email}}, telefone {{contratante.telefone}}{{contratante.representacao}}, doravante denominado(a) <strong>CONTRATANTE</strong>, têm entre si justo e contratado o seguinte:</p>
+
+<h2>Cláusula 1ª — Objeto e escopo</h2>
+<p>1.1. A CONTRATADA desenvolverá para o(a) CONTRATANTE a solução digital descrita abaixo (site, sistema, software ou automação), conforme funcionalidades e etapas listadas:</p>
+{{contrato.escopo}}
+<p>1.2. Não estão incluídos, salvo contratação adicional por escrito:</p>
+{{contrato.nao_incluso}}
+<p>1.3. Qualquer mudança de escopo (novas funcionalidades, integrações ou telas) será orçada e formalizada por escrito antes da execução, podendo alterar prazo e valor.</p>
+
+<h2>Cláusula 2ª — Prazo, etapas e aceite</h2>
+<p>2.1. O prazo estimado de entrega é de {{contrato.prazo_entrega}}, contado do recebimento do briefing completo, dos materiais e dos acessos necessários.</p>
+<p>2.2. Cada etapa será disponibilizada na Área do Cliente da MA RY para testes. O(A) CONTRATANTE terá {{contrato.prazo_aprovacao_dias}} dias úteis para aprovar ou apontar falhas por escrito, com até {{contrato.revisoes}} rodada(s) de ajuste por etapa dentro do escopo.</p>
+<p>2.3. Atrasos no envio de materiais, acessos ou aprovações pelo(a) CONTRATANTE prorrogam o prazo pelo mesmo período.</p>
+
+<h2>Cláusula 3ª — Preço e pagamento</h2>
+<p>3.1. Pelo desenvolvimento, o(a) CONTRATANTE pagará o valor total de <strong>{{contrato.valor}}</strong> ({{contrato.valor_extenso}}), nas seguintes condições: {{contrato.condicoes_pagamento}}, por {{contrato.forma_pagamento}}.</p>
+<p>3.2. Em caso de atraso, incidirão multa de 2% (dois por cento), juros de 1% (um por cento) ao mês e correção monetária pelo IPCA. Após 15 (quinze) dias de atraso, a CONTRATADA poderá suspender o desenvolvimento mediante aviso por escrito.</p>
+<p>3.3. Custos de domínio, hospedagem, licenças, APIs e serviços de terceiros não estão incluídos e são de responsabilidade do(a) CONTRATANTE, salvo previsão no escopo.</p>
+
+<h2>Cláusula 4ª — Garantia e suporte</h2>
+<p>4.1. A CONTRATADA corrigirá, sem custo, falhas de funcionamento da solução entregue reportadas por escrito em até {{contrato.garantia_dias}} dias após o aceite final.</p>
+<p>4.2. A garantia não cobre mudanças de escopo, uso indevido, alterações feitas por terceiros ou falhas de serviços de terceiros (hospedagem, plataformas, APIs).</p>
+<p>4.3. Manutenção, atualizações e suporte após a garantia serão objeto de contrato ou orçamento à parte.</p>
+
+<h2>Cláusula 5ª — Propriedade intelectual</h2>
+<p>5.1. Após o pagamento integral, a CONTRATADA cede ao(à) CONTRATANTE o direito de uso da solução entregue, para as finalidades previstas neste contrato (Leis 9.609/1998 e 9.610/1998).</p>
+<p>5.2. Bibliotecas, componentes, modelos e ferramentas próprias ou de uso geral da CONTRATADA, bem como componentes de terceiros, permanecem de seus titulares e seguem as respectivas licenças. A entrega do código-fonte, quando prevista no escopo, ocorrerá após o pagamento integral.</p>
+<p>5.3. A CONTRATADA poderá exibir a solução em seu portfólio, salvo oposição por escrito do(a) CONTRATANTE ou informações confidenciais.</p>
+
+<h2>Cláusula 6ª — Proteção de dados e confidencialidade</h2>
+<p>6.1. As partes tratarão dados pessoais conforme a Lei 13.709/2018 (LGPD). Quando a solução tratar dados de clientes do(a) CONTRATANTE, este será o controlador e a CONTRATADA atuará como operadora, apenas para as finalidades deste contrato, com medidas de segurança e sigilo, comunicando incidentes em até 2 (dois) dias úteis da ciência.</p>
+<p>6.2. Acessos a sistemas e contas serão concedidos por usuários e permissões próprios; a CONTRATADA não armazenará senhas pessoais do(a) CONTRATANTE.</p>
+<p>6.3. As partes manterão em sigilo as informações não públicas recebidas, durante a vigência e por 2 (dois) anos após o término.</p>
+
+<h2>Cláusula 7ª — Rescisão</h2>
+<p>7.1. Qualquer das partes poderá rescindir este contrato por escrito, com aviso prévio de {{contrato.aviso_previo_dias}} dias, sendo devidos os valores das etapas executadas até a data do encerramento.</p>
+<p>7.2. A rescisão poderá ser imediata em caso de descumprimento grave não corrigido em 5 (cinco) dias úteis após notificação.</p>
+
+<h2>Cláusula 8ª — Disposições gerais</h2>
+<p>8.1. Não há vínculo empregatício, societário ou de exclusividade entre as partes.</p>
+<p>8.2. As comunicações oficiais serão feitas por e-mail e pela Área do Cliente da MA RY.</p>
+<p>8.3. Alterações deste contrato só valem por escrito, assinadas pelas partes.</p>
+<p>8.4. As partes reconhecem a validade da assinatura eletrônica deste instrumento, inclusive pela plataforma gov.br (Lei 14.063/2020 e MP 2.200-2/2001).</p>
+<p>8.5. Fica eleito o foro da comarca de {{contrato.foro}}, ressalvado o direito do consumidor de demandar em seu domicílio.</p>
+
+<p class="contrato-data">{{contrato.cidade}}, {{contrato.data}}.</p>
+
+<div class="assinaturas">
+  <div><span class="linha"></span><strong>{{contratada.nome}}</strong><small>CONTRATADA</small></div>
+  <div><span class="linha"></span><strong>{{contratante.nome}}</strong><small>CONTRATANTE</small></div>
+</div>

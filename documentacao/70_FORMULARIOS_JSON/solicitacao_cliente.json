@@ -1,0 +1,46 @@
+{
+  "id": "solicitacao_cliente",
+  "label": "Solicitacao Cliente",
+  "version": "1.0",
+  "audience": "cliente",
+  "requires_authentication": true,
+  "fields": [
+    {
+      "key": "projeto_id",
+      "label": "Projeto",
+      "type": "reference",
+      "required": true
+    },
+    {
+      "key": "tipo",
+      "label": "Tipo de solicitação",
+      "type": "select",
+      "required": true,
+      "options": [
+        "Dúvida",
+        "Arquivo/informação",
+        "Alteração",
+        "Nova demanda",
+        "Outro"
+      ]
+    },
+    {
+      "key": "descricao",
+      "label": "Descreva o pedido",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "anexos",
+      "label": "Arquivos anexos",
+      "type": "files",
+      "required": false
+    }
+  ],
+  "submit": {
+    "action": "create_or_update_record",
+    "record_type": "solicitacao_cliente",
+    "requires_permission": true,
+    "audit": true
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "_como_editar": "Conquistas, itens e missões do MA RY OS. Para criar uma nova, copie um bloco e mude os campos. 'evento' tem de estar na lista 'eventos'. 'vezes' conta referências diferentes (ex.: 3 comunidades diferentes). Missões: todos os 'passos' feitos = recompensa. Datas no formato AAAA-MM-DD (deixe vazio para missão permanente).",
+  "eventos": {
+    "arte_criada": {
+      "nome": "Criou uma arte no Paint"
+    },
+    "meme_publicado": {
+      "nome": "Publicou um meme"
+    },
+    "desafio_participou": {
+      "nome": "Participou de um desafio criativo"
+    },
+    "museu_descoberta": {
+      "nome": "Fez uma descoberta no museu"
+    },
+    "easter_egg": {
+      "nome": "Encontrou um segredo"
+    },
+    "arquivo_secreto": {
+      "nome": "Abriu um arquivo secreto",
+      "unico": true
+    },
+    "missao_concluida": {
+      "nome": "Concluiu uma missão"
+    },
+    "comunidade_visitada": {
+      "nome": "Visitou uma comunidade",
+      "unico": true
+    },
+    "bichinho_chocou": {
+      "nome": "O ovo do bichinho chocou",
+      "unico": true
+    },
+    "bichinho_adulto": {
+      "nome": "O bichinho virou adulto",
+      "unico": true
+    },
+    "quiz_feito": {
+      "nome": "Fez o quiz de personalidade de marca"
+    },
+    "diagnostico_feito": {
+      "nome": "Fez o diagnóstico de marca"
+    },
+    "identidade_feita": {
+      "nome": "Criou um estudo de identidade"
+    },
+    "briefing_enviado": {
+      "nome": "Enviou um briefing pelo Briefing.exe"
+    },
+    "foto_cabine": {
+      "nome": "Tirou uma foto na cabine"
+    },
+    "flogao_post": {
+      "nome": "Publicou no Burn Book"
+    },
+    "presente_enviado": {
+      "nome": "Enviou um presente"
+    },
+    "caderno_preenchido": {
+      "nome": "Escreveu no caderno de perguntas"
+    },
+    "milhao_vitoria": {
+      "nome": "Ganhou o Milhão de Lembranças"
+    },
+    "milhao_jogou": {
+      "nome": "Jogou o Milhão de Lembranças"
+    },
+    "agencia_fase": {
+      "nome": "Concluiu uma fase da Agência MA RY"
+    },
+    "agencia_completa": {
+      "nome": "Zerou a Agência MA RY"
+    },
+    "agencia_labirinto": {
+      "nome": "Limpou um Labirinto Viral"
+    },
+    "anos00_jogou": {
+      "nome": "Jogou o Gabaritei os Anos 00"
+    },
+    "anos00_gabarito": {
+      "nome": "Gabaritou os Anos 00"
+    }
+  },
+  "itens": {
+    "figurinha-pincel": {
+      "nome": "Figurinha: pincel brilhante",
+      "tipo": "figurinha",
+      "icone": "🖌️"
+    },
+    "figurinha-disquete": {
+      "nome": "Figurinha: disquete com coração",
+      "tipo": "figurinha",
+      "icone": "💾"
+    },
+    "figurinha-cd": {
+      "nome": "Figurinha: CD da amizade",
+      "tipo": "figurinha",
+      "icone": "💿"
+    },
+    "figurinha-lupa": {
+      "nome": "Figurinha: lupa de arqueologia digital",
+      "tipo": "figurinha",
+      "icone": "🔎"
+    },
+    "acessorio-bone": {
+      "nome": "Boné de aba reta",
+      "tipo": "acessorio-bichinho",
+      "icone": "🧢"
+    },
+    "acessorio-asas": {
+      "nome": "Asinhas de 2005",
+      "tipo": "acessorio-bichinho",
+      "icone": "🪽"
+    },
+    "acessorio-fone": {
+      "nome": "Fone de ouvido de MP3",
+      "tipo": "acessorio-bichinho",
+      "icone": "🎧"
+    },
+    "fundo-estrelinhas": {
+      "nome": "Fundo de estrelinhas",
+      "tipo": "fundo",
+      "icone": "✨"
+    },
+    "figurinha-modem": {
+      "nome": "Figurinha: modem cantando",
+      "tipo": "figurinha",
+      "icone": "📞"
+    },
+    "figurinha-camera": {
+      "nome": "Figurinha: câmera de fotolog",
+      "tipo": "figurinha",
+      "icone": "📸"
+    },
+    "figurinha-estrela": {
+      "nome": "Figurinha: estrelinha de marca",
+      "tipo": "figurinha",
+      "icone": "🌟"
+    },
+    "figurinha-caderno": {
+      "nome": "Figurinha: caderno com cadeado",
+      "tipo": "figurinha",
+      "icone": "📔"
+    },
+    "figurinha-trofeu": {
+      "nome": "Figurinha: troféu de 1 milhão",
+      "tipo": "figurinha",
+      "icone": "🏆"
+    },
+    "figurinha-celular": {
+      "nome": "Figurinha: celular viral",
+      "tipo": "figurinha",
+      "icone": "📱"
+    }
+  },
+  "conquistas": [
+    {
+      "id": "primeira-arte",
+      "nome": "Picasso do Paint",
+      "descricao": "Criou a primeira arte no Paint MA RY.",
+      "icone": "🎨",
+      "evento": "arte_criada",
+      "vezes": 1,
+      "item": "figurinha-pincel"
+    },
+    {
+      "id": "primeiro-meme",
+      "nome": "Fábrica de memes",
+      "descricao": "Salvou o primeiro meme no Criador de memes.",
+      "icone": "😂",
+      "evento": "meme_publicado",
+      "vezes": 1
+    },
+    {
+      "id": "primeiro-desafio",
+      "nome": "Topei o desafio",
+      "descricao": "Participou do primeiro desafio criativo de uma comunidade.",
+      "icone": "🏁",
+      "evento": "desafio_participou",
+      "vezes": 1,
+      "item": "figurinha-cd"
+    },
+    {
+      "id": "primeira-descoberta",
+      "nome": "Arqueologia digital",
+      "descricao": "Fez a primeira descoberta no Museu da Internet Antiga.",
+      "icone": "🏛️",
+      "evento": "museu_descoberta",
+      "vezes": 1,
+      "item": "figurinha-lupa"
+    },
+    {
+      "id": "primeiro-segredo",
+      "nome": "Curiosidade nível hacker",
+      "descricao": "Encontrou o primeiro segredo escondido no site da MA RY.",
+      "icone": "🕵️",
+      "evento": "easter_egg",
+      "vezes": 1,
+      "item": "figurinha-disquete"
+    },
+    {
+      "id": "turista-de-comunidade",
+      "nome": "Turista de comunidade",
+      "descricao": "Visitou 3 comunidades diferentes.",
+      "icone": "👥",
+      "evento": "comunidade_visitada",
+      "vezes": 3
+    },
+    {
+      "id": "ovo-chocado",
+      "nome": "Choquei!",
+      "descricao": "O ovo do bichinho virtual chocou.",
+      "icone": "🥚",
+      "evento": "bichinho_chocou",
+      "vezes": 1
+    },
+    {
+      "id": "bichinho-adulto",
+      "nome": "Criei um adulto funcional",
+      "descricao": "O bichinho virtual chegou à fase adulta.",
+      "icone": "🐣",
+      "evento": "bichinho_adulto",
+      "vezes": 1,
+      "item": "acessorio-bone"
+    },
+    {
+      "id": "missao-cumprida",
+      "nome": "Missão dada é missão cumprida",
+      "descricao": "Concluiu a primeira missão.",
+      "icone": "🎖️",
+      "evento": "missao_concluida",
+      "vezes": 1
+    },
+    {
+      "id": "agente-2005",
+      "nome": "Agente da Internet de 2005",
+      "descricao": "Salvou a Internet de 2005.",
+      "icone": "💾",
+      "secreta": true
+    },
+    {
+      "id": "museu-completo",
+      "nome": "Guardiã(o) da memória",
+      "descricao": "Descobriu 40 objetos do Museu da Internet Antiga.",
+      "icone": "🏛️",
+      "evento": "museu_descoberta",
+      "vezes": 40,
+      "item": "acessorio-fone"
+    },
+    {
+      "id": "guia-do-museu",
+      "nome": "Guia oficial do museu",
+      "descricao": "Fez a turnê: um objeto de cada sala.",
+      "icone": "🗺️",
+      "secreta": true
+    },
+    {
+      "id": "marca-com-personalidade",
+      "nome": "Marca com personalidade",
+      "descricao": "Fez o quiz de personalidade de marca.",
+      "icone": "🧭",
+      "evento": "quiz_feito",
+      "vezes": 1,
+      "item": "figurinha-estrela"
+    },
+    {
+      "id": "raio-x",
+      "nome": "Raio-X da marca",
+      "descricao": "Fez o diagnóstico de marca.",
+      "icone": "🩺",
+      "evento": "diagnostico_feito",
+      "vezes": 1
+    },
+    {
+      "id": "cara-nova",
+      "nome": "Cara nova",
+      "descricao": "Criou um estudo de identidade expressa.",
+      "icone": "🎨",
+      "evento": "identidade_feita",
+      "vezes": 1
+    },
+    {
+      "id": "briefing-enviado",
+      "nome": "Briefing.exe executado",
+      "descricao": "Enviou um briefing para a MA RY.",
+      "icone": "📋",
+      "evento": "briefing_enviado",
+      "vezes": 1
+    },
+    {
+      "id": "sorria",
+      "nome": "Sorria, você está no fotolog",
+      "descricao": "Tirou a primeira foto na cabine de webcam.",
+      "icone": "📸",
+      "evento": "foto_cabine",
+      "vezes": 1,
+      "item": "figurinha-camera"
+    },
+    {
+      "id": "flogueira",
+      "nome": "Foto do dia",
+      "descricao": "Publicou a primeira foto no Burn Book.",
+      "icone": "🖼️",
+      "evento": "flogao_post",
+      "vezes": 1
+    },
+    {
+      "id": "presenteou",
+      "nome": "Quem dá, recebe",
+      "descricao": "Enviou o primeiro presente para alguém.",
+      "icone": "🎁",
+      "evento": "presente_enviado",
+      "vezes": 1
+    },
+    {
+      "id": "caderno",
+      "nome": "Escrevi no caderno",
+      "descricao": "Respondeu o caderno de perguntas da Mary.",
+      "icone": "📔",
+      "evento": "caderno_preenchido",
+      "vezes": 1,
+      "item": "figurinha-caderno"
+    },
+    {
+      "id": "milhao-jogou",
+      "nome": "Vem pro jogo!",
+      "descricao": "Jogou o Milhão de Lembranças.",
+      "icone": "🎤",
+      "evento": "milhao_jogou",
+      "vezes": 1
+    },
+    {
+      "id": "milionario",
+      "nome": "Milionária(o) de lembranças",
+      "descricao": "Acertou as 16 perguntas do Milhão de Lembranças.",
+      "icone": "💰",
+      "evento": "milhao_vitoria",
+      "vezes": 1,
+      "item": "figurinha-trofeu"
+    },
+    {
+      "id": "primeiro-cliente",
+      "nome": "Primeiro cliente feliz",
+      "descricao": "Concluiu a primeira fase da Agência MA RY.",
+      "icone": "🧁",
+      "evento": "agencia_fase",
+      "vezes": 1
+    },
+    {
+      "id": "meio-caminho",
+      "nome": "Agência em alta",
+      "descricao": "Concluiu 3 fases da Agência MA RY.",
+      "icone": "📈",
+      "evento": "agencia_fase",
+      "vezes": 3
+    },
+    {
+      "id": "lenda-do-feed",
+      "nome": "Lenda do feed",
+      "descricao": "Concluiu todas as fases da Agência MA RY.",
+      "icone": "👑",
+      "evento": "agencia_completa",
+      "vezes": 1,
+      "item": "figurinha-celular"
+    },
+    {
+      "id": "labirinto",
+      "nome": "Sem tempo para haters",
+      "descricao": "Pegou todas as curtidas de um Labirinto Viral.",
+      "icone": "👾",
+      "evento": "agencia_labirinto",
+      "vezes": 1
+    },
+    {
+      "id": "gabaritou-00",
+      "nome": "Gabaritei os anos 00",
+      "descricao": "Viveu as 30 coisas dos anos 2000.",
+      "icone": "💾",
+      "evento": "anos00_gabarito",
+      "vezes": 1
+    }
+  ],
+  "missoes": [
+    {
+      "id": "salve-internet-2005",
+      "nome": "Operação: Salve a Internet de 2005",
+      "descricao": "Explore o museu, crie uma arte, visite uma comunidade e abra o arquivo secreto.",
+      "inicio": "",
+      "fim": "",
+      "passos": [
+        {
+          "evento": "museu_descoberta",
+          "texto": "Faça uma descoberta no museu"
+        },
+        {
+          "evento": "arte_criada",
+          "texto": "Crie uma arte no Paint"
+        },
+        {
+          "evento": "comunidade_visitada",
+          "texto": "Visite uma comunidade"
+        },
+        {
+          "evento": "arquivo_secreto",
+          "texto": "Abra o arquivo secreto"
+        }
+      ],
+      "conquista": "agente-2005",
+      "item": "acessorio-asas"
+    },
+    {
+      "id": "turne-do-museu",
+      "nome": "Turnê pelo museu",
+      "descricao": "Descubra um objeto em cada sala do Museu da Internet Antiga.",
+      "inicio": "",
+      "fim": "",
+      "passos": [
+        {
+          "evento": "museu_descoberta",
+          "ref": "modem",
+          "texto": "Sala 1: o modem"
+        },
+        {
+          "evento": "museu_descoberta",
+          "ref": "disquete",
+          "texto": "Sala 2: o disquete"
+        },
+        {
+          "evento": "museu_descoberta",
+          "ref": "ficha",
+          "texto": "Sala 3: a ficha da lan"
+        },
+        {
+          "evento": "museu_descoberta",
+          "ref": "status",
+          "texto": "Sala 4: a frase de status"
+        },
+        {
+          "evento": "museu_descoberta",
+          "ref": "fotolog",
+          "texto": "Sala 5: a foto do dia"
+        },
+        {
+          "evento": "museu_descoberta",
+          "ref": "tijolao",
+          "texto": "Sala 6: o celular indestrutível"
+        },
+        {
+          "evento": "museu_descoberta",
+          "ref": "papel-parede",
+          "texto": "Sala 7: o papel de parede"
+        }
+      ],
+      "conquista": "guia-do-museu",
+      "item": "figurinha-modem"
+    }
+  ]
+}

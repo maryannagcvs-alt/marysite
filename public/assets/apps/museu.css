@@ -1,0 +1,47 @@
+/* Museu da Internet Antiga (prefixo .mu-) */
+.mu{display:grid;gap:8px;padding:10px;background:#fff7fc;color:#3b0a2c}
+.mu-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.mu-cont{padding:2px 8px;border-radius:999px;background:#ffd1ea;color:#a4086b;font-weight:700;font-size:11px}
+.mu-salas{display:flex;flex-wrap:wrap;gap:4px}
+.mu-salas button{width:30px;height:26px;padding:0;border:1px solid #c98fb3;border-radius:4px;background:#fff;color:#a4086b;font:700 12px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.mu-salas button.is-on{background:#e4148a;border-color:#e4148a;color:#fff}
+.mu-sala{--mu-cor:#e4148a;padding:10px;border:2px solid var(--mu-cor);border-radius:10px;background:linear-gradient(color-mix(in srgb,var(--mu-cor) 10%,#fff),#fff)}
+.mu-sala h3{margin:0 0 4px;color:var(--mu-cor);font-size:15px}
+.mu-intro{margin:0 0 8px;line-height:1.45}
+.mu-vitrine{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;padding:10px;border-radius:8px;background:repeating-linear-gradient(90deg,#fff 0 18px,#fdf3f9 18px 36px);box-shadow:inset 0 0 0 1px #f3c6df}
+.mu-obj{display:grid;justify-items:center;gap:4px;padding:10px 6px;border:1px solid #f3c6df;border-radius:8px;background:#fff;color:#3b0a2c;font:12px Tahoma,sans-serif;box-shadow:0 2px 4px #69275922;cursor:pointer;transition:transform .12s}
+.mu-obj:hover,.mu-obj:focus-visible{transform:translateY(-2px);border-color:var(--mu-cor)}
+.mu-obj.is-visto{border-color:var(--mu-cor);background:color-mix(in srgb,var(--mu-cor) 8%,#fff)}
+.mu-obj.is-visto::after{content:"✔ descoberto";font-size:10px;color:var(--mu-cor);font-weight:700}
+.mu-ico{font-size:34px;line-height:1}
+.mu-lupa{position:absolute;right:4px;bottom:2px;width:20px;height:20px;padding:0;border:0;background:none;font-size:12px;opacity:.28;box-shadow:none;cursor:pointer}
+.mu-lupa:hover,.mu-lupa:focus-visible{opacity:1}
+.mu-ficha{min-height:84px;margin-top:8px;padding:10px;border-left:4px solid var(--mu-cor);border-radius:0 8px 8px 0;background:#fff}
+.mu-ficha h4{margin:0 0 4px;font-size:13px}
+.mu-ficha p{margin:0;line-height:1.5}
+.mu-dica{color:#7a4a68}
+.mu-pista{margin-top:6px!important;color:#a4086b;font-weight:700}
+.mu-link{display:inline-block;margin-top:6px;color:#a4086b;font-weight:700}
+.mu-pe{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mu-pe small{color:#7a4a68;font-size:10px}
+.mu-treme{animation:mu-treme .5s}
+@keyframes mu-treme{20%{transform:translate(-6px,2px)}40%{transform:translate(6px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(4px,-1px)}}
+
+.mu-busca{display:flex;gap:6px}
+.mu-busca input{flex:1;min-width:0;margin:0;padding:6px 8px;border:1px solid #c98fb3;border-radius:4px;font:12.5px Tahoma,sans-serif}
+.mu-achados{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mu-achados:empty{display:none}
+.mu-achados small{width:100%;color:#7a4a68}
+.mu-achado{padding:3px 10px;border:1px solid #f3c6df;border-radius:999px;background:#fff;color:#3b0a2c;font:12px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.mu-google{display:inline-block;margin-top:8px;padding:4px 10px;border:1px solid #4285f4;border-radius:999px;background:#fff;color:#1a56c6;font:700 11.5px Tahoma,sans-serif;text-decoration:none}
+.mu-google:hover{background:#eef4ff}
+.mu-btn{padding:0;border:0;background:none;font:700 12px Tahoma,sans-serif;text-decoration:underline;cursor:pointer;box-shadow:none;margin-right:10px}
+.mu-salas button{width:28px}
+.mu-fotos{display:flex;gap:8px;overflow-x:auto;margin:6px 0}
+.mu-fotos img{height:150px;width:auto;max-width:100%;border:6px solid #fff;border-bottom-width:18px;border-radius:2px;box-shadow:0 3px 8px #0003;transform:rotate(-1.5deg)}
+.mu-fotos img:nth-child(even){transform:rotate(1.5deg)}
+.mu-arte svg{display:block;width:96px;height:72px}
+.mu-ico.mu-arte{font-size:0}
+.mu-arte-grande{float:right;width:min(220px,45%);margin:0 0 6px 10px}
+.mu-arte-grande svg{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 3px 8px #69275922}
+.mu-ficha::after{content:"";display:block;clear:both}

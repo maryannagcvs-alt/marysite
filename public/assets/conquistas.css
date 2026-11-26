@@ -1,0 +1,13 @@
+/* MA RY OS · aviso "Conquista desbloqueada" (balão no estilo XP, sem som). Tudo com prefixo .cq- */
+.cq-avisos{position:fixed;right:16px;bottom:124px;z-index:250000;display:grid;gap:8px;width:min(300px,calc(100vw - 32px));pointer-events:none}
+.cq-aviso{position:relative;display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:10px 30px 10px 10px;border:1px solid #8f2b79;border-radius:9px;background:linear-gradient(#fff,#ffe6f3);box-shadow:0 8px 20px #69275955;color:#3b0a2c;font:12px Tahoma,Verdana,sans-serif;pointer-events:auto;animation:cq-sobe .35s ease-out}
+.cq-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff,#ffd1ea 60%,#f48cc4);font-size:24px}
+.cq-aviso small{display:block;color:#c0136f;font-weight:700;text-transform:uppercase;letter-spacing:.4px;font-size:10px}
+.cq-aviso strong{display:block;font-size:14px;margin:1px 0 2px}
+.cq-aviso p{margin:0;line-height:1.35}
+.cq-aviso .cq-ganhou{margin-top:4px;color:#7a1458;font-weight:700}
+.cq-x{position:absolute;top:4px;right:4px;width:22px;min-width:22px;height:22px;padding:0;border:0;border-radius:4px;background:transparent;color:#8f2b79;font:700 15px/1 Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.cq-x:hover{background:#f9d3e8}
+.cq-saindo{opacity:0;transform:translateY(8px);transition:.3s}
+@keyframes cq-sobe{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.cq-aviso{animation:none}.cq-saindo{transition:none}}

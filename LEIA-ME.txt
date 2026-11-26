@@ -1,0 +1,4 @@
+Copia do site MA RY capturada em 2026-11-21.
+paginas/ = HTML renderizado de cada pagina (CSS e JS embutidos).
+arquivos/ = imagens e CSS com o mesmo caminho do site.
+Nao inclui: codigo do servidor, banco de dados, login de clientes.

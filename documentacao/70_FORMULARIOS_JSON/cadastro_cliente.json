@@ -1,0 +1,57 @@
+{
+  "id": "cadastro_cliente",
+  "label": "Cadastro Cliente",
+  "version": "1.0",
+  "audience": "cliente",
+  "requires_authentication": true,
+  "fields": [
+    {
+      "key": "nome_cliente",
+      "label": "Nome/razão social",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "cpf_cnpj",
+      "label": "CPF/CNPJ (somente quando necessário)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "key": "representante",
+      "label": "Responsável pelo contrato",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "email",
+      "label": "E-mail principal",
+      "type": "email",
+      "required": true
+    },
+    {
+      "key": "telefone",
+      "label": "Telefone comercial",
+      "type": "tel",
+      "required": false
+    },
+    {
+      "key": "responsavel_aprovacao",
+      "label": "Responsável pela aprovação",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "servico",
+      "label": "Serviço contratado",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "submit": {
+    "action": "create_or_update_record",
+    "record_type": "cadastro_cliente",
+    "requires_permission": true,
+    "audit": true
+  }
+}

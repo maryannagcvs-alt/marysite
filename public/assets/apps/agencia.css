@@ -1,0 +1,55 @@
+/* Agência MA RY: Missão Viral (prefixo .ag-) */
+.ag{display:grid;gap:10px;padding:12px;background:linear-gradient(#fff7fc,#ffe9f5);color:#3b0a2c;font:13px/1.45 Tahoma,Verdana,sans-serif}
+.ag-topo{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:6px 10px;border-radius:10px;background:#3b0a2c;color:#fff;font-size:12px}
+.ag-topo b{color:#ffd1ea}
+.ag-fala{display:flex;gap:8px;align-items:flex-start}
+.ag-fala img{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid #fb0790;background:#fff;object-fit:cover}
+.ag-fala p{margin:0;padding:8px 10px;border-radius:4px 12px 12px 12px;background:#fff;border:1px solid #f3c6df;box-shadow:0 2px 4px #69275914}
+.ag-nany img{border-color:#8a4fd1}
+.ag-nany p{border-color:#d7c7f5}
+.ag-mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.ag-fase{--cor:#fb0790;display:grid;justify-items:center;gap:2px;padding:12px 8px;border:2px solid var(--cor);border-radius:14px;background:#fff;color:#3b0a2c;font:12px Tahoma,sans-serif;box-shadow:0 4px 0 var(--cor);cursor:pointer;transition:transform .12s}
+.ag-fase:hover:not(:disabled){transform:translateY(-3px)}
+.ag-fase.is-trancada{opacity:.5;box-shadow:none;cursor:default}
+.ag-fase-ico{font-size:30px}
+.ag-estrelas{color:#d4a106;font-weight:700}
+.ag-tit{--cor:#fb0790;margin:0;color:var(--cor)}
+.ag-missoes{display:grid;gap:6px}
+.ag-missao{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:10px;border:1px solid #f3c6df;border-radius:10px;background:#fff;color:#3b0a2c;text-align:left;font:13px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.ag-missao span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffd1ea;font-weight:700}
+.ag-missao.is-trancada{opacity:.5;cursor:default}
+.ag-missao-tela{--cor:#fb0790;display:grid;gap:8px}
+.ag-sub{margin:0;color:#7a4a68;font-size:12px}
+.ag-perg{margin:0;padding:10px 12px;border-left:4px solid var(--cor);border-radius:0 10px 10px 0;background:#fff;font-weight:700;font-size:14px}
+.ag-ops{display:grid;gap:6px}
+.ag-op{padding:10px 12px;border:2px solid #f3c6df;border-radius:10px;background:#fff;color:#3b0a2c;text-align:left;font:13px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.ag-op:hover:not(:disabled){border-color:var(--cor)}
+.ag-op:disabled{cursor:default}
+.ag-chip[aria-pressed="true"]{border-color:var(--cor);background:#fff0f8}
+.ag-op.is-otima,.ag-ordem li.is-otima{border-color:#14a37f;background:#e8fff3}
+.ag-op.is-boa{border-color:#d4a106;background:#fffbe6}
+.ag-op.is-fraca,.ag-ordem li.is-fraca{border-color:#c0182f;background:#fff1f1}
+.ag-op.is-neutra{opacity:.55}
+.ag-conta{margin:0;color:#7a4a68;font-size:12px}
+.ag-ordem{display:grid;gap:4px;margin:0;padding-left:22px}
+.ag-ordem:empty{display:none}
+.ag-ordem li{padding:6px 8px;border:2px solid #f3c6df;border-radius:8px;background:#fff}
+.ag-estrelao{font-size:30px;color:#d4a106;text-align:center;letter-spacing:4px}
+.ag-estrelao.is-zero{color:#c9b3c0}
+.ag-acoes{display:flex;flex-wrap:wrap;gap:6px}
+.ag .ag-btn{justify-self:start;padding:8px 16px;border:0;border-radius:999px;background:linear-gradient(#ff5fae,#d40d7c);color:#fff;font:700 13px Tahoma,sans-serif;box-shadow:0 3px 0 #a4086b;cursor:pointer}
+.ag .ag-btn:disabled{opacity:.5;cursor:default}
+.ag .ag-btn2{justify-self:start;padding:7px 14px;border:1px solid #c98fb3;border-radius:999px;background:#fff;color:#a4086b;font:700 12px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.ag-dia{animation:ag-pulsa 1.8s ease-in-out infinite}
+@keyframes ag-pulsa{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.ag-dia{animation:none}.ag-fase{transition:none}}
+/* menu inicial e teclado */
+.ag-hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.ag-hub-bt{display:grid;justify-items:center;gap:4px;padding:16px 10px;border:2px solid #fb0790;border-radius:16px;background:#fff;color:#3b0a2c;font:13px Tahoma,sans-serif;box-shadow:0 5px 0 #d40d7c;cursor:pointer;transition:transform .12s}
+.ag-hub-bt span{font-size:38px}
+.ag-hub-bt b{font-size:15px;color:#a4086b}
+.ag-hub-bt small{color:#7a4a68}
+.ag-hub-bt:hover,.ag-hub-bt:focus-visible{transform:translateY(-3px);outline:3px solid #ffd84d;outline-offset:2px}
+.ag-op kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-right:6px;padding:0 4px;border:1px solid #c98fb3;border-bottom-width:3px;border-radius:5px;background:#fff7fc;color:#a4086b;font:700 11px Tahoma,sans-serif}
+.ag-op:focus-visible,.ag-fase:focus-visible,.ag-missao:focus-visible,.ag .ag-btn:focus-visible,.ag .ag-btn2:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ag-hub-bt{transition:none}}

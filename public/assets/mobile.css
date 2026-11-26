@@ -1,0 +1,90 @@
+/* ===== Ajustes para celular e telas pequenas ===== */
+html{-webkit-text-size-adjust:100%}
+img,video{max-width:100%}
+
+@media (max-width:760px){
+  html,body{overflow-x:hidden}
+  /* No celular a página rola normalmente (sem a "tela travada" do computador) */
+  body.public-page{height:auto!important;min-height:100dvh;overflow:visible!important;display:block!important}
+  body.public-page>.classic-home,body.public-page>.community-page,body.public-page>main{overflow:visible!important;flex:none!important;min-height:0;height:auto}
+
+  /* Cabeçalho: logo em cima, menu em duas linhas centralizadas */
+  header .nav-inner{display:flex!important;flex-direction:column;align-items:center;gap:6px;width:auto!important;max-width:100%;padding:8px 10px!important}
+  header .wordmark img{height:32px;width:auto}
+  header nav{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;max-width:100%}
+  header nav a:not(.button){font-size:.82rem;padding:.2rem .35rem;white-space:nowrap}
+  header nav .button{font-size:.8rem;padding:.35rem .8rem;white-space:nowrap}
+
+  /* Perfil: tudo em uma coluna, na ordem perfil → conteúdo → comunidades */
+  .classic-home{display:flex!important;flex-direction:column;gap:10px;width:auto!important;margin:10px 10px 110px!important;padding:0}
+  .classic-home>*,.community-page>*,.classic-home .profile-center>*{min-width:0;max-width:100%}
+  .classic-home .classic-sidebar{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:2px 12px;padding:.7rem!important;overflow:visible!important}
+  .classic-home .classic-sidebar .profile-avatar{grid-row:1/4;width:84px!important;height:84px!important;border-radius:6px;object-fit:cover}
+  .classic-home .classic-sidebar .profile-name{margin:0!important;font-size:1.05rem}
+  .classic-home .classic-sidebar p{margin:0!important}
+  .classic-home .classic-sidebar .classic-side-nav{display:none}
+  .classic-home .profile-center{display:block!important;height:auto!important;overflow:visible!important;min-height:0}
+  .classic-home .home-tabs{display:flex!important;flex-wrap:wrap!important;overflow:visible;gap:4px;margin:0 0 6px!important;padding:6px 0 0;background:#f7dce9;scrollbar-width:none}
+  .classic-home .home-tabs::-webkit-scrollbar{display:none}
+  .classic-home .home-tabs a{flex:none;font-size:.85rem!important;padding:.4rem .75rem!important}
+  .classic-home .profile-center>.card{overflow:visible!important;padding:.8rem!important}
+  .classic-home .profile-center>.card.is-active{display:block}
+  .classic-home .home-sidebar{display:grid!important;grid-template-columns:1fr;gap:10px;overflow:visible!important}
+  .classic-home .classic-profile h1{font-size:1.5rem}
+  .classic-facts>div{display:block!important;padding:.5rem .2rem}
+  .classic-facts dt{text-align:left!important;font-size:.8rem;color:#8d1c70;margin-bottom:.1rem}
+  .classic-facts dd{margin:0!important}
+  .home-mural-grid{grid-template-columns:1fr!important}
+  .classic-home .communities{grid-template-columns:1fr 1fr!important;gap:8px}
+  .classic-home .community-image{height:90px}
+  .classic-home .sleepy-community .community-image,.classic-home .portfolio-community .community-image{height:150px}
+  .classic-home .album-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .scrap-form .row,.giphy-picker .row{flex-wrap:wrap}
+  .giphy-picker input{min-width:0;flex:1 1 140px}
+  .profile-status{font-size:.88rem}
+  .classic-mini-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+  /* Páginas de comunidade e álbuns */
+  .community-page{display:flex!important;flex-direction:column;gap:10px;width:auto!important;margin:10px 10px 110px!important}
+  .community-page .community-aside{overflow:visible!important}
+  .community-page .community-aside .community-image{max-height:220px;overflow:hidden}
+  .community-heading{flex-direction:column;align-items:stretch!important}
+  .community-gallery{grid-template-columns:1fr 1fr!important}
+  .mini-grid{grid-template-columns:1fr!important}
+
+  /* Burn Book, música e outras páginas simples */
+  .burn-book,.music-admin{width:auto!important;margin:10px 10px 110px!important}
+
+  /* Login da Área do Cliente */
+  .login-shell{grid-template-columns:1fr!important;width:auto!important;margin:12px!important;min-height:0!important}
+  .login-story{padding:1.2rem!important}
+  .login-story .login-logo{width:min(220px,70%)!important}
+
+  /* Rodapé com espaço para os botões flutuantes */
+  .site-footer{padding:.6rem 4.5rem .6rem 4.5rem!important;font-size:.72rem!important;line-height:1.3}
+
+  /* Mini Player menor, à direita, sem cobrir os botões da esquerda */
+  #mini-player.mp{right:8px!important;bottom:8px!important;max-width:calc(100vw - 150px)}
+  #mini-player.mp:not([data-minimized="true"]){max-width:none;width:calc(100vw - 16px)!important;bottom:72px!important}
+}
+
+/* ===== Área do Cliente (XP) no celular ===== */
+@media (max-width:760px){
+  .client-os .xp-desktop-icons{top:auto;bottom:58px;left:0;right:0;width:auto;display:flex!important;flex-wrap:wrap;justify-content:center;gap:2px;padding:4px;overflow:visible;background:#0003}
+  .client-os .xp-shortcut{touch-action:none;-webkit-user-select:none;user-select:none}
+  .client-os .xp-shortcut{width:74px!important;flex:none}
+  .client-os .xp-shortcut .xp-desk-ico{width:36px;height:36px}
+  .client-os .xp-shortcut>span{font-size:10.5px!important}
+  .xp-desktop-brand{top:10px;right:10px;left:10px;justify-items:center}
+  .xp-desktop-brand img{width:150px!important}
+  .xp-desktop-brand span{font-size:.95rem!important}
+  .client-os .xp-window{top:6px!important;left:6px!important;right:6px;width:calc(100vw - 12px)!important;max-height:calc(100dvh - 66px)!important;transform:none!important}
+  .client-os .xp-window:not(.is-maximized){height:auto}
+  .client-os .xp-personalize,.client-os .xp-central,.client-os .xp-nany{height:calc(100dvh - 66px)!important}
+  .client-os .xp-taskbar{gap:4px;padding:0 4px}
+  .client-os .xp-taskbar #xp-start{min-width:0!important;padding:.2rem .6rem!important}
+  .client-os .xp-taskbar .xp-task-windows{overflow-x:auto;display:flex;gap:4px;min-width:0;flex:1}
+  .client-os .xp-taskbar .xp-task-windows button{min-width:0!important;max-width:120px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .client-os .xp-clock{display:none}
+  .xp-start-xp .xp-start-body button,.xp-start-xp .xp-start-body a{min-height:42px}
+}

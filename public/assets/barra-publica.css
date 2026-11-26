@@ -1,0 +1,52 @@
+/* Barra Iniciar do site público (Jogos + Nena Messenger) */
+body.tem-barra-pub{padding-bottom:44px}
+body.tem-barra-pub .mary-float{bottom:54px}
+body.tem-barra-pub #mini-player,body.tem-barra-pub .mini-player{bottom:54px}
+.pub-barra{position:fixed;left:0;right:0;bottom:0;z-index:199999;display:flex;align-items:center;gap:6px;height:40px;padding:0 6px 0 0;background:linear-gradient(#ffffff55,transparent 45%),linear-gradient(var(--msn-cor,#fb0790),color-mix(in srgb,var(--msn-cor,#fb0790) 70%,#6a1fa0));border-top:2px solid #ffd1ea;box-shadow:0 -2px 8px #a4086b44;font:13px Tahoma,Verdana,sans-serif}
+.pub-tarefas{flex:1;display:flex;gap:4px;min-width:0;overflow-x:auto}
+.pub-xp .pub-tarefa{all:unset;cursor:pointer;flex:0 1 170px;min-width:0;height:30px;padding:0 10px;border-radius:4px;background:#ffffff33;border:1px solid #ffffff66;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:12px Tahoma,sans-serif;line-height:30px}
+.pub-xp .pub-tarefa.is-ativa{background:#00000033;box-shadow:inset 1px 1px 3px #0005}
+.pub-relogio{padding:0 12px;height:40px;line-height:40px;color:#fff;border-left:1px solid #ffffff55;background:#00000018}
+.pub-menu[hidden]{display:none}
+/* janelas dos jogos */
+.pub-xp .pub-win{position:fixed;z-index:100010;max-width:calc(100vw - 16px);max-height:calc(100dvh - 56px);display:flex;flex-direction:column;border:3px solid color-mix(in srgb,var(--msn-cor,#fb0790) 75%,#000);border-top:0;border-radius:8px 8px 0 0;background:#ece9d8;box-shadow:4px 6px 18px #0005;overflow:hidden}
+.pub-xp .pub-win[hidden]{display:none}
+.pub-xp .pub-win-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;height:30px;padding:0 4px 0 10px;background:linear-gradient(#ffffff55,transparent 45%),linear-gradient(var(--msn-cor,#fb0790),color-mix(in srgb,var(--msn-cor,#fb0790) 70%,#6a1fa0));color:#fff;font:700 13px Tahoma,sans-serif;text-shadow:1px 1px #0005;cursor:inherit;touch-action:none;user-select:none}
+.pub-win-btns{display:flex;gap:3px}
+.pub-xp .pub-win-btns button{all:unset;cursor:pointer;width:22px;height:22px;display:grid;place-items:center;border:1px solid #fff;border-radius:3px;background:linear-gradient(#ffffff55,transparent 50%),color-mix(in srgb,var(--msn-cor,#fb0790) 80%,#000);color:#fff;font:700 12px/1 Tahoma,sans-serif}
+.pub-xp .pub-win-btns button[data-pub-fechar]{background:linear-gradient(#ffffff55,transparent 50%),#d8452a}
+.pub-xp .pub-win>.xp-window-content{overflow:auto}
+@media (max-width:760px){.pub-relogio{display:none}.pub-xp .pub-win{left:8px!important;right:8px;top:8px!important;max-height:calc(100dvh - 60px)}}
+/* janelas arrastáveis pela barra de título */
+.tem-barra-pub .msn-bar,.tem-barra-pub .msn-menu,.tem-barra-pub #mini-player .mini-player-bar{cursor:inherit;touch-action:none;user-select:none}
+/* o cursor escolhido continua valendo em toda a tela, inclusive nos botões das janelas e ao arrastar */
+.pub-xp button,.pub-xp a,.tem-barra-pub .msn-bar *,.tem-barra-pub #mini-player .mini-player-bar *{cursor:inherit!important}
+.pub-cursores{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:0 4px 6px;padding:4px;border:1px solid #e3d3df;border-radius:6px;background:#fff8fc}
+.pub-cursores[hidden]{display:none}
+.pub-xp .pub-cursores button{all:unset;cursor:inherit;display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:4px;font:12px Tahoma,sans-serif;color:#222}
+.pub-xp .pub-cursores button span{width:18px;text-align:center}
+.pub-xp .pub-cursores button:hover{background:#ffe3f1}
+.pub-xp .pub-cursores button[aria-checked="true"]{background:var(--msn-cor,#fb0790);color:#fff}
+body>#nena-window{position:fixed;z-index:100009}
+.is-arrastando{opacity:.92;box-shadow:0 18px 40px #0005!important;transition:none!important}
+/* menu Iniciar e barra iguais aos da Área do Cliente, presos ao rodapé do site */
+.pub-xp .xp-taskbar.pub-barra{position:fixed;left:0;right:0;bottom:0;height:40px;z-index:199999;display:flex;align-items:center;gap:6px;padding:0 6px 0 0}
+.pub-xp .xp-start-menu.pub-menu{position:fixed;left:0;bottom:40px;top:auto;z-index:200000;width:min(430px,100vw);max-height:calc(100dvh - 50px);overflow:auto;border:0;border-radius:8px 8px 0 0;background:none;box-shadow:4px -4px 14px #0004}
+.pub-xp .xp-start-photo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.pub-xp .pub-emoji{display:inline-grid;place-items:center;font-size:18px;width:24px;height:24px}
+.pub-xp .xp-start-right .pub-cursores{grid-template-columns:1fr;margin:2px 0 6px}
+.pub-xp .xp-start-right .pub-cursores button{color:#0a246a;padding:3px 6px}
+.pub-xp .xp-start-right .pub-cursores button[aria-checked="true"]{color:#fff}
+/* mesmas cores rosa da barra e do menu da Área do Cliente (acompanham a cor escolhida no chat) */
+.pub-xp{--xp-taskbar:var(--msn-cor,#fb0790);--xp-taskbar-light:color-mix(in srgb,var(--xp-taskbar) 55%,#fff);--xp-taskbar-dark:color-mix(in srgb,var(--xp-taskbar) 72%,#000);--xp-taskbar-ink:#fff}
+.pub-xp .xp-taskbar.pub-barra{background:linear-gradient(var(--xp-taskbar-light),var(--xp-taskbar) 55%,var(--xp-taskbar-dark))!important;border-top:2px solid var(--xp-taskbar-light)!important}
+.pub-xp .xp-start-xp .xp-start-top,.pub-xp .xp-start-xp .xp-start-bottom{background:linear-gradient(var(--xp-taskbar-light),var(--xp-taskbar) 60%,var(--xp-taskbar-dark))!important}
+.pub-xp .xp-start-xp .xp-start-top,.pub-xp .xp-start-xp .xp-start-bottom a{color:var(--xp-taskbar-ink)!important}
+.pub-xp .xp-start-menu.pub-menu{border:2px solid var(--xp-taskbar-dark)}
+.pub-xp .pub-tarefa{background:linear-gradient(#ffffff40,transparent 50%),var(--xp-taskbar-dark)!important;border-color:var(--xp-taskbar-dark)!important}
+/* janelas dos jogos do tamanho do jogo (sem sobra de janela vazia) */
+.pub-xp .pub-win{width:fit-content!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 56px)}
+.pub-xp .pub-win>.xp-window-content{flex:none;height:auto!important;max-height:calc(100dvh - 96px);width:auto!important}
+.pub-xp .pub-win{max-width:calc(100vw - 16px)!important}
+
+[data-pub-nena][hidden]{display:none!important}

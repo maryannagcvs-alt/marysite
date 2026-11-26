@@ -1,0 +1,44 @@
+{
+  "id": "autorizacao_portfolio",
+  "label": "Autorizacao Portfolio",
+  "version": "1.0",
+  "audience": "cliente",
+  "requires_authentication": true,
+  "fields": [
+    {
+      "key": "projeto_id",
+      "label": "Projeto",
+      "type": "reference",
+      "required": true
+    },
+    {
+      "key": "nivel",
+      "label": "Nível de divulgação autorizado",
+      "type": "select",
+      "required": true,
+      "options": [
+        "Identificado",
+        "Anonimizado",
+        "Não autorizado"
+      ]
+    },
+    {
+      "key": "materiais",
+      "label": "Materiais permitidos",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "restricoes",
+      "label": "Restrições específicas",
+      "type": "textarea",
+      "required": false
+    }
+  ],
+  "submit": {
+    "action": "create_or_update_record",
+    "record_type": "autorizacao_portfolio",
+    "requires_permission": true,
+    "audit": true
+  }
+}

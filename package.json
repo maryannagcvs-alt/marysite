@@ -1,0 +1,23 @@
+{
+  "name": "ma-ry-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da MA RY (perfil estilo Orkut) e Área do Cliente estilo Windows XP",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "criar-admin": "node --disable-warning=ExperimentalWarning scripts/criar-admin.js",
+    "foto-museu": "node --disable-warning=ExperimentalWarning scripts/foto-museu.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10"
+  }
+}

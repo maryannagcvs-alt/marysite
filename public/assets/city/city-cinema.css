@@ -1,0 +1,83 @@
+/* Cinema MA RY · The Mary City (cores da marca: #FEFFC7 creme, #FB0790 rosa, #B03D9F roxo) */
+/* prédio no mapa (desenho próprio em SVG, sem imagem de terceiros) */
+.city-cinema-spot{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 4px 6px #320020)}
+.city-cinema-spot svg{width:100%;height:auto;display:block}
+.city-cinema-spot .city-sign{margin-top:-6px}
+.city-cinema-spot:hover svg,.city-cinema-spot:focus-visible svg{transform:translateY(-2px) scale(1.03);transition:transform .2s}
+.city-cinema-badge{position:absolute;right:4%;top:-6px;min-width:26px;height:26px;padding:0 6px;display:grid;place-items:center;border:2px solid #FEFFC7;border-radius:13px;background:#FB0790;color:#fff;font-weight:900;font-size:.85rem;box-shadow:0 2px 6px #3a0028}
+.city-cinema-badge[hidden]{display:none}
+.city-cinema-spot .cin-bulb{animation:cinPisca 1.4s infinite}
+.city-cinema-spot .cin-bulb:nth-child(2n){animation-delay:.7s}
+@keyframes cinPisca{50%{opacity:.35}}
+.city-pill .cin-pill-n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:.3rem;padding:0 5px;border-radius:10px;background:#FB0790;color:#fff;font-size:.78em;font-weight:900}
+.city-pill .cin-pill-n[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.city-cinema-spot .cin-bulb{animation:none}}
+
+/* sala */
+.cin{position:absolute;inset:0;z-index:60;overflow:auto;color:#FEFFC7;background:radial-gradient(ellipse at 50% 0,#5c1a52 0,#2a0c2c 55%,#180619 100%);padding:1rem clamp(.8rem,3vw,2rem) 2rem}
+.cin[hidden]{display:none}
+.cin-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cin-letreiro{position:relative;padding:.6rem 1.4rem .7rem;border:3px solid #FEFFC7;border-radius:14px;background:linear-gradient(160deg,#FB0790,#B03D9F);box-shadow:0 0 0 4px #6d1254,0 0 26px #fb079099}
+.cin-letreiro h1{margin:0;font-size:clamp(1.4rem,3.4vw,2.3rem);letter-spacing:.08em;text-transform:uppercase;color:#FEFFC7;text-shadow:0 2px 0 #6d1254}
+.cin-letreiro p{margin:.1rem 0 0;font-weight:700;color:#fff}
+.cin-luzes{position:absolute;inset:-9px;border-radius:18px;pointer-events:none;background:radial-gradient(circle,#FEFFC7 0 2.5px,transparent 3.5px) 0 0/18px 18px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:4px;animation:cinPisca 1.6s infinite}
+.cin-sobre{max-width:90ch;margin:.6rem 0;color:#fde7f4;font-size:.95rem}
+.cin-conteudo{display:grid;grid-template-columns:minmax(210px,260px) 1fr;gap:1.2rem;align-items:start}
+.cin-bilheteria{display:grid;gap:.55rem}
+.cin-ingresso{position:relative;display:grid;grid-template-columns:1fr auto;gap:.1rem .5rem;text-align:left;padding:.65rem .9rem;border:2px dashed #FEFFC7aa;border-radius:10px;background:#FEFFC7;color:#6d1254;box-shadow:0 3px 0 #9b2a83}
+.cin-ingresso span{font-weight:900}
+.cin-ingresso b{grid-row:span 2;align-self:center;min-width:30px;padding:.15rem .4rem;border-radius:8px;background:#FB0790;color:#fff;text-align:center}
+.cin-ingresso small{font-size:.78rem;color:#7d2a6a}
+.cin-ingresso[aria-pressed=true]{background:#FB0790;color:#fff;border-style:solid;box-shadow:0 0 0 3px #FEFFC7,0 3px 0 #6d1254}
+.cin-ingresso[aria-pressed=true] small{color:#ffe3f2}
+.cin-ingresso[aria-pressed=true] b{background:#FEFFC7;color:#6d1254}
+.cin-palco h2{margin:0 0 .7rem;font-size:1.3rem;color:#FEFFC7}
+.cin-palco h2 small{display:block;font-size:.8rem;font-weight:400;color:#f7c9e6}
+.cin-sala{display:grid;gap:.7rem;justify-items:center}
+.cin-cartela{margin:0;max-width:760px;width:100%;padding:.5rem .8rem;border-left:5px solid #FB0790;background:#00000055;font-family:Courier New,monospace;font-size:.9rem;color:#FEFFC7}
+.cin-tela{position:relative;width:min(760px,100%);padding:12px;border-radius:12px;background:#0d020e;border:6px solid #3d0f3a;box-shadow:0 0 0 2px #B03D9F,0 0 40px #fb079055,inset 0 0 30px #000;touch-action:none;cursor:grab;transition:transform .15s}
+.cin-tela:active{cursor:grabbing}
+.cin-tela.saindo-dir{transform:translateX(120%) rotate(12deg)!important;opacity:0;transition:transform .55s,opacity .55s}
+.cin-tela.saindo-esq{transform:translateX(-120%) rotate(-12deg)!important;opacity:0;transition:transform .55s,opacity .55s}
+.cin-tela.saindo-cima{transform:translateY(-110%) scale(.9)!important;opacity:0;transition:transform .55s,opacity .55s}
+.cin-midia{display:grid;place-items:center;min-height:200px;max-height:42vh;overflow:hidden;border-radius:6px;background:#1c071c}
+.cin-midia img,.cin-midia video{max-width:100%;max-height:42vh;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.cin-arquivo{display:grid;gap:.4rem;justify-items:center;padding:2rem;text-align:center}
+.cin-arquivo span{font-size:3rem}
+.cin-abrir{color:#FEFFC7;font-weight:700}
+.cin-texto{margin-top:.6rem;padding:.6rem .8rem;border-radius:8px;background:#FEFFC7;color:#4d0f3d;max-height:14vh;overflow:auto}
+.cin-texto p{margin:.25rem 0;white-space:pre-wrap}
+.cin-tags{color:#B03D9F}
+.cin-carimbo{position:absolute;top:18px;left:50%;transform:translateX(-50%) rotate(-8deg);padding:.35rem 1rem;border:4px solid currentColor;border-radius:10px;font-size:1.8rem;font-weight:900;text-transform:uppercase;background:#ffffffdd}
+.cin-carimbo[data-tipo="Aprovado"]{color:#1d8a4e}
+.cin-carimbo[data-tipo="Destaque"]{color:#FB0790}
+.cin-carimbo[data-tipo="Ajuste solicitado"]{color:#B03D9F}
+.cin-info{margin:0;font-size:.85rem;color:#f7c9e6;text-align:center}
+.cin-alerta{color:#FEFFC7;font-weight:700}
+.cin-acoes{display:grid;gap:.5rem;justify-items:center;width:min(760px,100%)}
+.cin-coment{display:grid;gap:.3rem;width:100%;font-weight:700}
+.cin-coment[hidden]{display:none}
+.cin-coment textarea{min-height:80px;padding:.5rem;border:2px solid #FB0790;border-radius:8px;background:#FEFFC7;color:#4d0f3d}
+.cin-botoes{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.cin-btn{min-height:46px;padding:.55rem 1.1rem;border:2px solid #FEFFC7;border-radius:999px;font-weight:900;font-size:1rem;color:#fff;background:#6d1254;box-shadow:0 3px 0 #2a0c2c}
+.cin-btn:hover{filter:brightness(1.12)}
+.cin-btn.ajuste{background:#B03D9F}
+.cin-btn.aprovado{background:#1d8a4e}
+.cin-btn.amei{background:#FB0790}
+.cin-btn.mini{min-height:36px;padding:.3rem .9rem;font-size:.88rem}
+.cin-btn:disabled{opacity:.45;cursor:default}
+.cin-dica{margin:0;font-size:.82rem;color:#f7c9e6;text-align:center}
+.cin-nav{display:flex;gap:.5rem}
+.cin-vazio{padding:2rem 1rem;text-align:center;color:#fde7f4;border:2px dashed #B03D9F;border-radius:12px}
+.cin-fim{font-size:1.3rem;font-weight:900;color:#FEFFC7}
+.cin-posteres{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.8rem}
+.cin-poster{display:grid;gap:.35rem;align-content:start;padding:.8rem;border-radius:10px;background:linear-gradient(170deg,#FEFFC7,#ffe1f1);color:#4d0f3d;border:3px solid #B03D9F;box-shadow:0 4px 0 #2a0c2c}
+.cin-poster strong{font-size:1.05rem}
+.cin-poster small{font-family:Courier New,monospace;font-size:.75rem;color:#7d2a6a}
+.cin-poster-tipo{justify-self:start;padding:.1rem .5rem;border-radius:6px;background:#FB0790;color:#fff;font-size:.75rem;font-weight:900}
+.cin-poster-estado{font-weight:700;color:#B03D9F}
+.cin-poster-coment{margin:0;font-style:italic}
+.cin-poster a{color:#B03D9F;font-weight:700}
+.cin-aviso{position:fixed;left:50%;top:1rem;transform:translateX(-50%);z-index:70;max-width:min(90vw,560px);padding:.7rem 1rem;border:2px solid #FEFFC7;border-radius:12px;background:#FB0790;color:#fff;font-weight:700;box-shadow:0 6px 20px #2a0c2c}
+.cin-aviso[hidden]{display:none}
+@media (max-width:760px){.cin-conteudo{grid-template-columns:1fr}.cin-bilheteria{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}

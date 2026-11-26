@@ -1,0 +1,63 @@
+{
+  "id": "briefing_geral",
+  "label": "Briefing Geral",
+  "version": "1.0",
+  "audience": "cliente",
+  "requires_authentication": true,
+  "fields": [
+    {
+      "key": "negocio",
+      "label": "Descreva seu negócio",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "objetivos",
+      "label": "Qual é o objetivo principal?",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "publico",
+      "label": "Quem você atende?",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "problema",
+      "label": "Qual problema deseja resolver?",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "diferenciais",
+      "label": "Quais diferenciais consegue comprovar?",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "referencias",
+      "label": "Referências e exemplos",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "restricoes",
+      "label": "O que evitar?",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "responsavel_aprovacao",
+      "label": "Quem aprova as entregas?",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "submit": {
+    "action": "create_or_update_record",
+    "record_type": "briefing_geral",
+    "requires_permission": true,
+    "audit": true
+  }
+}

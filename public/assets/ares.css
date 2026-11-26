@@ -1,0 +1,155 @@
+/* ===== Mary Player (antes visual Ares): a cor escolhida pinta a interface inteira ===== */
+#mini-player.ares,.ar-botao-a,.ar-cores{--ar-cor:#fb0790;--ar-claro:color-mix(in srgb,var(--ar-cor) 55%,#fff);--ar-brilho:color-mix(in srgb,var(--ar-cor) 20%,#fff);--ar-hover:color-mix(in srgb,var(--ar-cor) 12%,#fff);--ar-escuro:color-mix(in srgb,var(--ar-cor) 60%,#000);--ar-fundo:color-mix(in srgb,var(--ar-cor) 25%,#000);--ar-t1:color-mix(in srgb,var(--ar-cor) 55%,#fff);--ar-t3:color-mix(in srgb,var(--ar-cor) 55%,#000);--ar-chassi:color-mix(in srgb,var(--ar-cor) 30%,#14060f);--ar-chassi2:color-mix(in srgb,var(--ar-cor) 48%,#14060f);--ar-tinta:color-mix(in srgb,var(--ar-cor) 35%,#1a0a14)}
+#mini-player.mp.ares{width:min(640px,calc(100vw - 16px));border:1px solid var(--ar-fundo);border-radius:6px 6px 4px 4px;background:var(--ar-chassi);box-shadow:0 14px 30px #000a,inset 0 1px #ffffff22;color:#111;font:12px Tahoma,Verdana,sans-serif}
+#mini-player.mp.ares .mini-player-bar{height:28px;padding:0 4px 0 6px;border:0;border-bottom:1px solid var(--ar-fundo);border-radius:5px 5px 0 0;background:linear-gradient(var(--ar-t1),var(--ar-cor) 55%,var(--ar-t3));color:#fff;text-shadow:0 1px #0005}
+#mini-player.mp.ares .mini-player-bar strong{display:flex;align-items:center;gap:5px;min-width:0;font:700 12px Tahoma,Verdana,sans-serif;white-space:nowrap;overflow:hidden}
+#mini-player.mp.ares .ar-logo{width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 1px #0005)}
+#mini-player.mp.ares .ar-estado,#mini-player.mp.ares .ar-online{font-weight:400;color:#fff;opacity:.85}
+#mini-player.mp.ares .mini-player-bar button{width:26px;min-width:26px;height:20px;border:1px solid #fff9;border-radius:3px;background:linear-gradient(var(--ar-claro),var(--ar-escuro));color:#fff}
+#mini-player.mp.ares .mini-player-bar [data-mini-control="close"]{background:linear-gradient(#ffb19c,#e2512f 55%,#b7311a)}
+#mini-player.mp.ares .mini-player-bar button:hover{background:linear-gradient(#e25a4a,#a5251a)}
+
+/* Abas */
+#mini-player.mp.ares .ar-tabs{display:flex;gap:2px;padding:5px 6px 0;background:linear-gradient(var(--ar-chassi2),var(--ar-chassi));border-bottom:2px solid var(--ar-cor)}
+#mini-player.mp.ares .ar-tab{min-width:0;height:28px;padding:0 16px;border:1px solid transparent;border-bottom:0;border-radius:4px 4px 0 0;background:transparent;color:#fff;font:12px Tahoma,Verdana,sans-serif;box-shadow:none;cursor:pointer}
+#mini-player.mp.ares .ar-tab:hover{background:#ffffff14}
+#mini-player.mp.ares .ar-tab.is-on{border-color:#fff var(--ar-brilho) var(--ar-brilho);background:linear-gradient(#fff,var(--ar-brilho));color:var(--ar-escuro);font-weight:700;text-shadow:none}
+#mini-player.mp[data-minimized="true"] .ar-tabs{display:none}
+
+/* Corpo: esconde a tela antiga do Media Player XP */
+#mini-player.mp.ares .mini-player-main{display:flex;flex-direction:column;gap:0;padding:0;background:var(--ar-chassi)}
+#mini-player.mp.ares[data-minimized="true"] .mini-player-main{display:none}
+#mini-player.mp.ares .mp-screen,#mini-player.mp.ares .mp-bar,#mini-player.mp.ares .mp-seek,#mini-player.mp.ares .mini-player-controls,#mini-player.mp.ares .mini-player-settings{display:none!important}
+#mini-player.mp.ares .ar-corpo{height:min(300px,52dvh);margin:0 4px;border:1px solid var(--ar-escuro);background:#fff}
+#mini-player.mp.ares .ar-pane{height:100%;overflow:auto}
+#mini-player.mp.ares .ar-pane[hidden]{display:none}
+
+/* Tabela */
+#mini-player.mp.ares .ar-tabela{flex:1;min-width:0;overflow:auto;height:100%}
+#mini-player.mp.ares table{width:100%;border-collapse:collapse;table-layout:auto;font:12px Tahoma,Verdana,sans-serif;color:var(--ar-tinta)}
+#mini-player.mp.ares th{position:sticky;top:0;z-index:1;padding:3px 6px;border-right:1px solid var(--ar-brilho);border-bottom:1px solid var(--ar-claro);background:linear-gradient(#fff,var(--ar-brilho));color:var(--ar-escuro);font-weight:400;text-align:left;white-space:nowrap}
+#mini-player.mp.ares td{padding:2px 6px;height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;cursor:default}
+#mini-player.mp.ares tbody tr[data-i]:hover td{background:var(--ar-hover)}
+#mini-player.mp.ares tbody tr.is-atual td{background:var(--ar-cor);color:#fff}
+#mini-player.mp.ares tbody tr:focus-visible{outline:1px dotted var(--ar-cor);outline-offset:-1px}
+#mini-player.mp.ares .ar-c-ico{width:18px;padding-right:0}
+#mini-player.mp.ares .ar-c-num{text-align:right}
+#mini-player.mp.ares .ar-nota{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:2px;background:linear-gradient(var(--ar-claro),var(--ar-cor));color:#fff;font-size:10px}
+#mini-player.mp.ares .ar-estrelas{color:#f2b705;letter-spacing:-1px;text-shadow:0 0 1px #8a6200}
+#mini-player.mp.ares tr.is-atual .ar-estrelas{color:#ffd84a}
+#mini-player.mp.ares .ar-vazio td{padding:14px;color:#5d6570;text-align:center;white-space:normal}
+
+/* Busca: coluna da esquerda */
+#mini-player.mp.ares .ar-busca{display:flex}
+#mini-player.mp.ares .ar-lado{flex:none;width:170px;display:flex;flex-direction:column;gap:8px;padding:8px;border-right:1px solid var(--ar-brilho);background:var(--ar-hover);color:var(--ar-tinta)}
+#mini-player.mp.ares .ar-lbl{display:grid;gap:4px;font-size:12px}
+#mini-player.mp.ares .ar-q{height:22px;padding:0 4px;border:1px solid var(--ar-claro);border-radius:0;background:#fff;font:12px Tahoma,sans-serif}
+#mini-player.mp.ares .ar-botoes{display:flex;gap:4px}
+#mini-player.mp.ares .ar-btn{flex:1;height:24px;min-width:0;padding:0 4px;border:1px solid var(--ar-claro);border-radius:3px;background:linear-gradient(#fff,var(--ar-brilho));color:var(--ar-escuro);font:11px Tahoma,sans-serif;box-shadow:none}
+#mini-player.mp.ares .ar-tipos{margin:0;padding:4px 6px;border:1px solid var(--ar-brilho)}
+#mini-player.mp.ares .ar-tipos legend{font-size:11px;padding:0 3px}
+#mini-player.mp.ares .ar-tipos label{display:flex;align-items:center;gap:5px;font-size:12px}
+#mini-player.mp.ares .ar-cont{margin:auto 0 0;font-size:11px;color:var(--ar-escuro)}
+
+/* Reprodutor */
+#mini-player.mp.ares .ar-rep{display:flex;flex-direction:column;gap:8px;padding:10px;background:radial-gradient(circle at 20% 0,var(--ar-cor),var(--ar-fundo) 70%);color:#fff}
+#mini-player.mp.ares .ar-agora{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}
+#mini-player.mp.ares .ar-agora>img{width:64px;height:64px;filter:drop-shadow(0 3px 6px #0008)}
+#mini-player.mp.ares .ar-agora div{display:grid;gap:2px;min-width:0}
+#mini-player.mp.ares .ar-agora small{color:var(--ar-brilho)}
+#mini-player.mp.ares .ar-agora strong{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mini-player.mp.ares .ar-tempo{font-size:11px;color:var(--ar-brilho)}
+#mini-player.mp.ares .ar-agora .mini-visualizer{grid-column:1/-1;position:static;height:40px;border:1px solid var(--ar-fundo);background:var(--ar-fundo)}
+#mini-player.mp.ares .ar-agora .mini-visualizer i{background:linear-gradient(var(--ar-claro),var(--ar-cor))}
+#mini-player.mp.ares .mp-embed{margin:0}
+#mini-player.mp.ares .mp-embed-titulo{margin:0 0 4px;color:#fff}
+#mini-player.mp.ares .mp-embed iframe{width:100%;height:152px;border:0;border-radius:8px}
+
+/* Status "Media Player" + posição */
+#mini-player.mp.ares .ar-status{display:flex;justify-content:space-between;padding:3px 8px;margin:4px 4px 0;background:linear-gradient(var(--ar-chassi2),var(--ar-chassi));border:1px solid var(--ar-fundo);color:#fff;font-size:11px}
+#mini-player.mp.ares .ar-seek{width:calc(100% - 8px);height:6px;margin:4px 4px 0;accent-color:var(--ar-cor)}
+
+/* Barra de controles */
+#mini-player.mp.ares .ar-transporte{position:relative;display:flex;justify-content:center;align-items:center;padding:8px 6px 10px;background:linear-gradient(var(--ar-t3),var(--ar-chassi2) 45%,var(--ar-chassi));border-top:1px solid var(--ar-claro)}
+#mini-player.mp.ares .ar-pilula{display:flex;align-items:center;gap:6px;padding:4px 12px;border:1px solid var(--ar-fundo);border-radius:999px;background:linear-gradient(var(--ar-chassi2),var(--ar-fundo));box-shadow:inset 0 1px #ffffff2a,0 1px #ffffff14}
+#mini-player.mp.ares .ar-ctl{position:relative;display:grid;place-items:center;width:30px;min-width:30px;height:24px;padding:0;border:0;border-radius:4px;background:transparent;color:#fff;box-shadow:none;cursor:pointer}
+#mini-player.mp.ares .ar-ctl:hover{background:#ffffff18}
+#mini-player.mp.ares .ar-ctl:disabled{opacity:.4}
+#mini-player.mp.ares .ar-lista{display:flex;flex-direction:column;gap:2px;place-items:center;justify-content:center}
+#mini-player.mp.ares .ar-lista i{display:block;width:12px;height:2px;background:#e8ecf2}
+#mini-player.mp.ares .ar-stop i{width:11px;height:11px;background:#e8ecf2}
+/* anterior / próxima: duas setas dentro de uma cápsula azul */
+#mini-player.mp.ares .ar-ant,#mini-player.mp.ares .ar-prox{width:46px;min-width:46px;height:24px;display:flex;justify-content:center;align-items:center;gap:0;border:1px solid var(--ar-fundo);background:linear-gradient(var(--ar-claro),var(--ar-cor) 45%,var(--ar-escuro))}
+#mini-player.mp.ares .ar-ant{border-radius:12px 4px 4px 12px}
+#mini-player.mp.ares .ar-prox{border-radius:4px 12px 12px 4px}
+#mini-player.mp.ares .ar-ant i,#mini-player.mp.ares .ar-prox i{width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent}
+#mini-player.mp.ares .ar-ant i{border-right:8px solid #fff}
+#mini-player.mp.ares .ar-prox i{border-left:8px solid #fff}
+#mini-player.mp.ares .ar-ant::after{content:"";width:2px;height:12px;background:#fff;order:-1}
+#mini-player.mp.ares .ar-prox::after{content:"";width:2px;height:12px;background:#fff}
+/* play redondo azul, maior que os outros */
+#mini-player.mp.ares #mini-play.ar-play{order:0!important;position:relative;width:46px;min-width:46px;height:46px;margin:-8px 0;padding:0;border:2px solid var(--ar-fundo);border-radius:50%!important;background:radial-gradient(circle at 50% 25%,var(--ar-brilho) 0 12%,transparent 45%),radial-gradient(circle at 50% 60%,var(--ar-claro),var(--ar-cor) 70%,var(--ar-escuro))!important;box-shadow:0 0 0 2px var(--ar-brilho),0 3px 8px #000c,inset 0 -3px 6px var(--ar-fundo)!important;color:transparent;font-size:0;cursor:pointer}
+#mini-player.mp.ares #mini-play.ar-play::before{content:"";position:absolute;left:52%;top:50%;transform:translate(-40%,-50%);border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;filter:drop-shadow(0 1px 1px #0006)}
+#mini-player.mp.ares[data-playing="true"] #mini-play.ar-play::before{left:50%;transform:translate(-50%,-50%);width:5px;height:18px;border:0;border-left:5px solid #fff;border-right:5px solid #fff;box-sizing:content-box}
+#mini-player.mp.ares #mini-play.ar-play:hover{filter:brightness(1.12)}
+#mini-player.mp.ares .ar-vol{display:flex;align-items:center;gap:4px;margin:0 0 0 4px;color:#fff;font-size:0}
+#mini-player.mp.ares .ar-falante{width:6px;height:6px;margin-right:6px;background:#e8ecf2;position:relative}
+#mini-player.mp.ares .ar-falante::after{content:"";position:absolute;left:4px;top:-4px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:7px solid #e8ecf2}
+#mini-player.mp.ares .ar-vol input{width:70px;accent-color:var(--ar-cor)}
+#mini-player.mp.ares .ar-shuffle{position:absolute;right:10px;display:flex;align-items:center;gap:4px;color:#fff;font-size:11px}
+
+/* minimizado: só a barrinha com os controles */
+#mini-player.mp.ares[data-minimized="true"]{width:auto;border-radius:6px}
+#mini-player.mp.ares[data-minimized="true"] .mini-player-bar{border-radius:5px}
+#mini-player.mp.ares[data-minimized="true"] .ar-estado,#mini-player.mp.ares[data-minimized="true"] .ar-online{display:none}
+
+@media (max-width:560px){
+  #mini-player.mp.ares .ar-lado{width:120px}
+  #mini-player.mp.ares .ar-tab{padding:0 9px}
+  #mini-player.mp.ares .ar-online,#mini-player.mp.ares .ar-shuffle{display:none}
+  #mini-player.mp.ares td:nth-child(4),#mini-player.mp.ares th:nth-child(4),#mini-player.mp.ares td:nth-child(6),#mini-player.mp.ares th:nth-child(6){display:none}
+}
+#mini-player.mp.ares tbody tr.is-atual[data-i] td,#mini-player.mp.ares tbody tr.is-atual[data-i]:hover td{background:var(--ar-cor);color:#fff}
+#mini-player.mp.ares .ar-tipos label{justify-content:flex-start;font-weight:400}
+#mini-player.mp.ares .ar-tipos input{width:auto;margin:0}
+
+/* paleta de cores */
+#mini-player.mp.ares .ar-cor-btn{width:26px;min-width:26px;height:20px;padding:0;font-size:12px;line-height:1}
+#mini-player.mp.ares[data-minimized="true"] .ar-cor-btn{display:none}
+#mini-player.mp.ares .ar-cores{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:6px 8px;background:var(--ar-chassi2);border-bottom:1px solid var(--ar-fundo);color:#fff;font-size:12px}
+#mini-player.mp.ares .ar-cores[hidden]{display:none}
+#mini-player.mp.ares .ar-cores-lista{display:flex;gap:5px}
+#mini-player.mp.ares .ar-cores-lista button{width:20px;min-width:20px;height:20px;padding:0;border:2px solid #fff6;border-radius:50%;box-shadow:none;cursor:pointer}
+#mini-player.mp.ares .ar-cores-lista button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px #000,0 0 0 3px #fff}
+#mini-player.mp.ares .ar-cores label{display:flex;align-items:center;gap:5px;margin:0}
+#mini-player.mp.ares .ar-cores input[type=color]{width:28px;height:20px;padding:0;border:1px solid #fff6;background:none}
+
+/* botão "A" no canto direito */
+.ar-oculto{display:none!important}
+#mini-player.ares.ar-recolhido{display:none!important}
+.ar-botao-a{position:fixed;right:16px;bottom:16px;z-index:9000;width:58px;height:58px;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;cursor:pointer;filter:drop-shadow(0 4px 8px #0006);transition:transform .15s}
+body.tem-barra-pub .ar-botao-a{bottom:56px}
+.ar-botao-a[hidden]{display:none}
+.ar-botao-a:hover{transform:scale(1.08)}
+.ar-botao-a svg{display:block;width:100%;height:100%;overflow:visible}
+.ar-botao-a .ar-a-globo{fill:#15181c;stroke:var(--ar-cor);stroke-width:3}
+.ar-botao-a .ar-a-letra{fill:var(--ar-cor);stroke:#fff;stroke-width:2.5;paint-order:stroke}
+.ar-botao-a.is-tocando .ar-a-globo{animation:ar-pulso 1.6s ease-in-out infinite}
+@keyframes ar-pulso{50%{fill:var(--ar-fundo)}}
+@media (prefers-reduced-motion:reduce){.ar-botao-a.is-tocando .ar-a-globo{animation:none}}
+/* arco cortando o "A" (como o brilho do globo do logo), na cor escolhida */
+.ar-botao-a .ar-a-arco-borda{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round}
+.ar-botao-a .ar-a-arco{fill:none;stroke:var(--ar-cor);stroke-width:5;stroke-linecap:round}
+
+/* botão do canto: o M da Mary (na cor escolhida) */
+.ar-botao-a .ar-m-disco{fill:#fff;stroke:var(--ar-cor);stroke-width:4}
+.ar-botao-a .ar-m-brilho{fill:none;stroke:var(--ar-brilho);stroke-width:3;stroke-linecap:round}
+.ar-botao-a .ar-m-letra{fill:none;stroke:var(--ar-cor);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.ar-botao-a.is-tocando .ar-m-disco{animation:ar-m-pulso 1.6s ease-in-out infinite}
+@keyframes ar-m-pulso{50%{fill:var(--ar-brilho)}}
+@media (prefers-reduced-motion:reduce){.ar-botao-a.is-tocando .ar-m-disco{animation:none}}
+#mini-player.mp.ares .ar-tabs{justify-content:flex-start}
+#mini-player.mp.ares:not([data-minimized="true"]){height:max-content!important;max-height:calc(100dvh - 16px)}
+
+/* Área do Cliente e administração: o "M" fica acima da barra de tarefas do XP */
+.ar-botao-a.ar-botao-xp{bottom:60px;right:14px;z-index:99990}

@@ -1,0 +1,98 @@
+/* Central Jurídica e Documentos e Autorizações. Prefixo .jur- (nada global), cores pelo tema da Área do Cliente. */
+.classe-clausula{display:none}
+.lista span{display:block;margin:2px 0 2px 1.2em}
+.item .num{font-weight:700}
+.alineas{margin:4px 0 10px 2.2em}
+.aceite-eletronico{margin-top:28px;padding:10px 12px;border:1px dashed #b03d9f;border-radius:6px;background:#fff8fc;font-size:10.5pt}
+.jur-rodape{margin-top:28px;color:#777;font-size:8.5pt;word-break:break-all}
+.jur-selo{display:inline-block;margin:0 0 12px;padding:4px 10px;border:2px solid #b00020;border-radius:4px;color:#b00020;font:700 11pt Tahoma,sans-serif;letter-spacing:.04em}
+.jur-comprovante{width:100%;border-collapse:collapse;font:10pt Tahoma,Verdana,sans-serif}
+.jur-comprovante th,.jur-comprovante td{padding:6px 8px;border:1px solid #ddd;text-align:left;vertical-align:top;word-break:break-word}
+.jur-comprovante th{width:32%;background:#fdf2f8}
+.jur-copia{margin-top:28px}
+.jur-texto-copia{margin-top:8px;padding:12px;border:1px solid #ddd;border-radius:6px}
+
+/* ---------- janelas ---------- */
+.jur{display:flex;flex-direction:column;min-height:0;font:12px Tahoma,Verdana,sans-serif;color:#222;background:color-mix(in srgb,var(--tema,#fb0790) 4%,#fff)}
+.jur-abas{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:2px;padding:6px 6px 0;background:color-mix(in srgb,var(--tema,#fb0790) 10%,#fff);border-bottom:1px solid color-mix(in srgb,var(--tema,#fb0790) 35%,#ccc)}
+.jur-abas button{padding:6px 10px;border:1px solid color-mix(in srgb,var(--tema,#fb0790) 35%,#ccc);border-bottom:0;border-radius:6px 6px 0 0;background:#fff;color:#333;font:700 12px Tahoma,sans-serif;cursor:pointer}
+.jur-abas button[aria-selected="true"]{background:var(--tema,#fb0790);color:var(--tema-tinta,#fff)}
+.jur-corpo,.jur-cliente{padding:10px 12px;display:grid;gap:10px;align-content:start}
+.jur h3{margin:0;color:color-mix(in srgb,var(--tema-escuro,#b03d9f) 85%,#000);font-size:15px}
+.jur h4{margin:10px 0 4px;color:color-mix(in srgb,var(--tema-escuro,#b03d9f) 85%,#000)}
+.jur-aviso{margin:0;padding:8px 10px;border-left:4px solid var(--tema,#fb0790);border-radius:4px;background:#fff}
+.jur-alerta{margin:0;padding:6px 10px;border-radius:4px;background:#fff3a6;color:#6b3d00}
+.jur-ok{margin:0;padding:6px 10px;border-radius:4px;background:#e7f8ec;color:#0d5a2a}
+.jur-filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.jur-filtros label{display:grid;gap:2px;font-weight:700}
+.jur select,.jur input:not([type=checkbox]):not([type=radio]),.jur textarea{box-sizing:border-box;width:100%;min-height:26px;padding:3px 6px;border:1px solid #7f9db9;border-radius:3px;background:#fff;font:12px Tahoma,Verdana,sans-serif;color:#111}
+.jur textarea{font-family:Consolas,"Lucida Console",monospace}
+.jur-tabela{width:100%;border-collapse:collapse;background:#fff}
+.jur-tabela th,.jur-tabela td{padding:6px 8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.jur-tabela th{background:color-mix(in srgb,var(--tema,#fb0790) 14%,#fff);font-size:11.5px}
+.jur-tabela small,.jur-doc small{display:block;color:#666;font-size:11px;margin-top:2px}
+.jur-link{padding:0;border:0;background:none;color:color-mix(in srgb,var(--tema-escuro,#b03d9f) 90%,#000);font:700 12px Tahoma,sans-serif;text-align:left;text-decoration:underline;cursor:pointer}
+.jur-btn-sec{padding:5px 10px;border:1px solid color-mix(in srgb,var(--tema-escuro,#b03d9f) 60%,#999);border-radius:4px;background:#fff;color:color-mix(in srgb,var(--tema-escuro,#b03d9f) 90%,#000);font:700 12px Tahoma,sans-serif;cursor:pointer}
+.jur .os-btn{background:linear-gradient(var(--tema-claro,#ff5fae),var(--tema,#d40d7c));border-color:var(--tema-escuro,#a4086b);color:var(--tema-tinta,#fff)}
+.jur-selo-estado{display:inline-block;padding:1px 7px;border-radius:10px;background:#eee;color:#333;font:700 10.5px Tahoma,sans-serif;white-space:nowrap}
+.jur-selo-estado.is-aprovado,.jur-selo-estado.is-assinado,.jur-selo-estado.is-respondido,.jur-selo-estado.is-autoriza{background:#d9f5e1;color:#0d5a2a}
+.jur-selo-estado.is-em_revisao_juridica,.jur-selo-estado.is-assinatura_pendente,.jur-selo-estado.is-aguardando_aceite,.jur-selo-estado.is-assinatura_em_conferencia,.jur-selo-estado.is-sem_resposta{background:#fff1c2;color:#6b4a00}
+.jur-selo-estado.is-rascunho,.jur-selo-estado.is-pronto{background:#e7eefc;color:#1d3f8a}
+.jur-selo-estado.is-arquivado,.jur-selo-estado.is-cancelado,.jur-selo-estado.is-substituido,.jur-selo-estado.is-nao_enviado{background:#eee;color:#555}
+.jur-selo-estado.is-nao_autoriza,.jur-selo-estado.is-retirou{background:#fde2e6;color:#8a0f22}
+.jur-cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:10px;border-radius:6px;background:#fff}
+.jur-cab p{margin:4px 0 0}
+.jur-acoes{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.jur-acoes a{color:color-mix(in srgb,var(--tema-escuro,#b03d9f) 90%,#000);font-weight:700}
+.jur-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.jur-grade section{padding:8px 10px;border-radius:6px;background:#fff}
+.jur-lista{margin:4px 0;padding-left:18px}
+.jur-lista li{margin:2px 0}
+.jur-campos{max-height:220px;overflow:auto}
+.jur-campos code{font-size:10.5px;color:#7a1b5e}
+.jur-classe{display:inline-block;padding:0 6px;border-radius:8px;font-size:10.5px;font-weight:700}
+.jur-classe.is-necessaria{background:#fde2e6;color:#8a0f22}.jur-classe.is-recomendada{background:#e7eefc;color:#1d3f8a}.jur-classe.is-opcional{background:#eee;color:#444}
+.jur details{padding:6px 10px;border-radius:6px;background:#fff}
+.jur summary{cursor:pointer;font-weight:700}
+.jur-texto{max-height:420px;overflow:auto;margin-top:8px;padding:14px 18px;border:1px solid #ddd;background:#fff;font:12.5px/1.55 Georgia,"Times New Roman",serif;color:#111}
+.jur-texto h1{font-size:15px;text-align:center}.jur-texto h2{font-size:12.5px;margin:14px 0 4px}
+.jur-texto .assinaturas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;text-align:center}.jur-texto .assinaturas .linha{display:block;border-top:1px solid #000}.jur-texto .assinaturas small{display:block}
+.jur-texto .preencher,.jur .preencher{background:#fff3a6;color:#8a0000;font-weight:700;padding:0 3px}
+.jur-classes .classe-clausula{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:#f3e6f0;color:#6b1d58;font:700 10px Tahoma,sans-serif;vertical-align:middle}
+.jur-classes [data-classe="necessaria"] .classe-clausula{background:#fde2e6;color:#8a0f22}.jur-classes [data-classe="recomendada"] .classe-clausula{background:#e7eefc;color:#1d3f8a}
+.jur-form,.jur-form-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 12px;align-items:start}
+.jur-form label{display:grid;gap:3px;font-weight:700}
+.jur-form label small{font-weight:400;color:#666}
+.jur-largo{grid-column:1/-1}
+.jur-check{display:flex!important;align-items:flex-start;gap:6px;font-weight:400!important;line-height:1.4}
+.jur-check input{flex:none;margin-top:2px}
+.jur fieldset{margin:0;padding:6px 10px;border:1px solid color-mix(in srgb,var(--tema,#fb0790) 30%,#ccc);border-radius:6px;background:#fff}
+.jur legend{font-weight:700;padding:0 4px}
+.jur-sug{justify-self:start;padding:2px 6px;border:1px dashed var(--tema,#fb0790);border-radius:4px;background:#fff;font:11px Tahoma,sans-serif;cursor:pointer}
+.jur-msg{font-weight:700}.jur-msg.is-erro{color:#b00020}
+.jur-docs{display:grid;gap:8px}
+.jur-doc{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--tema,#fb0790) 25%,#ddd);border-radius:6px;background:#fff}
+.jur-doc>.jur-sub,.jur-doc>.jur-leitura,.jur-doc>.jur-resposta,.jur-doc>details{grid-column:1/-1}
+.jur-caixa{display:grid;gap:8px;padding:10px;border-radius:6px;background:color-mix(in srgb,var(--tema,#fb0790) 7%,#fff)}
+.jur-caixa p{margin:0}
+.jur-caixa .os-btn,.jur-caixa .jur-btn-sec{justify-self:start}
+.jur-cli-cab p{margin:4px 0 0}
+.jur-port{margin:6px 0 0}
+.jur-secao{display:grid;gap:8px}
+.jur-secao .os-btn{justify-self:start}
+/* pré-visualização: documento no formato de folha */
+.jur-folha{max-height:none;width:min(100%,800px);margin:0 auto;padding:44px 52px;box-sizing:border-box;border-color:#e2d6dd;box-shadow:0 4px 16px #0002;font-size:13px}
+.jur-previa-barra{padding:8px 10px;border-radius:6px;background:#fff}
+.jur-previa-barra select{min-width:260px}
+.jur-btn-link{display:inline-block;text-decoration:none}
+.jur-btn-mini{margin-top:3px;padding:1px 7px;border:1px solid color-mix(in srgb,var(--tema,#fb0790) 45%,#bbb);border-radius:10px;background:#fff;color:color-mix(in srgb,var(--tema-escuro,#b03d9f) 90%,#000);font:11px Tahoma,sans-serif;cursor:pointer}
+@media (max-width:640px){.jur-folha{padding:18px 14px}.jur-previa-barra select{min-width:0}}
+/* caixa de confirmação dentro da janela (substitui prompt/confirm/alert, bloqueados em alguns navegadores) */
+.jur-modal{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:12px;background:#0005;border-radius:inherit}
+.jur-modal-caixa{display:grid;gap:10px;width:min(440px,100%);padding:14px;border:1px solid var(--tema-escuro,#b03d9f);border-radius:8px;background:#fff;box-shadow:0 10px 30px #0004}
+.jur-modal-caixa strong{color:color-mix(in srgb,var(--tema-escuro,#b03d9f) 85%,#000);font-size:13px}
+.jur-modal-caixa p{margin:0;line-height:1.45}
+.jur-modal-caixa label{display:grid;gap:4px;font-weight:700}
+.jur-modal-caixa .jur-acoes{justify-content:flex-end}
+@media (max-width:640px){.jur-doc{grid-template-columns:1fr}.jur-tabela th:nth-child(n+4),.jur-tabela td:nth-child(n+4){display:none}.jur-texto .assinaturas{grid-template-columns:1fr}}
+@media print{.jur-selo,.jur-rodape{display:block}.no-print{display:none!important}}

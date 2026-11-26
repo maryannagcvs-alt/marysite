@@ -1,0 +1,51 @@
+{
+  "id": "briefing_design",
+  "label": "Briefing Design",
+  "version": "1.0",
+  "audience": "cliente",
+  "requires_authentication": true,
+  "fields": [
+    {
+      "key": "objetivo",
+      "label": "Objetivo do design",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "aplicacoes",
+      "label": "Onde será aplicado?",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "atributos",
+      "label": "Como quer ser percebido?",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "referencias",
+      "label": "Referências visuais",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "restricoes",
+      "label": "Cores, estilos ou elementos a evitar",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "direitos",
+      "label": "Direitos dos materiais fornecidos",
+      "type": "textarea",
+      "required": false
+    }
+  ],
+  "submit": {
+    "action": "create_or_update_record",
+    "record_type": "briefing_design",
+    "requires_permission": true,
+    "audit": true
+  }
+}

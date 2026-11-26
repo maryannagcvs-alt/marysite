@@ -1,0 +1,208 @@
+/* MA RY OS · apps novos. Tudo com prefixo .os- (nada global). */
+.os-menu-item .os-emoji{display:inline-grid;place-items:center;width:32px;height:32px;font-size:22px;line-height:1}
+
+/* janela (mesmo espírito das janelas XP rosa do site) */
+.os-win{position:fixed;left:8px;top:8px;display:flex;flex-direction:column;max-height:calc(100dvh - 60px);border:1px solid #8f2b79;border-radius:9px 9px 4px 4px;background:#fff5fb;box-shadow:0 0 0 3px #fff9,0 14px 30px #69275977;overflow:hidden;font:12px Tahoma,Verdana,sans-serif;color:#3b0a2c}
+.os-win-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;padding:0 4px 0 10px;background:linear-gradient(#ff8cc6,#e4148a 55%,#b80d6f);color:#fff;text-shadow:0 1px #0004;cursor:move;touch-action:none;user-select:none}
+.os-win-bar strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12.5px Tahoma,Verdana,sans-serif}
+.os-win-x{flex:none;display:grid;place-items:center;width:24px;min-width:24px;height:22px;padding:0;border:1px solid #fff;border-radius:4px;background:linear-gradient(#ffb19c,#e2512f 55%,#b7311a);color:#fff;font:700 14px/1 Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.os-win-corpo{flex:1;min-height:0;overflow:auto}
+.os-carregando,.os-erro{margin:0;padding:24px;text-align:center}
+.os-erro{color:#b00020;font-weight:700}
+.os-btn{padding:6px 14px;border:1px solid #a4086b;border-radius:4px;background:linear-gradient(#ff5fae,#d40d7c);color:#fff;font:700 12px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.os-btn:disabled{opacity:.6}
+.os-toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:300001;padding:8px 14px;border-radius:8px;background:#0a2a8a;color:#fff;font:12px Tahoma,sans-serif;box-shadow:0 6px 16px #0006}
+
+/* Bloco de notas */
+.os-notas{display:flex;flex-direction:column;background:#fff}
+.os-notas-menu{display:flex;gap:2px;padding:2px 4px;border-bottom:1px solid #d8d2cc;background:#f3f1ed;color:#222;font:12px Tahoma,sans-serif}
+.os-notas-menu span{padding:2px 6px}
+.os-notas-form{display:flex;flex-direction:column;gap:6px;padding:8px}
+.os-notas-nome{display:flex;align-items:center;gap:6px;margin:0;font-weight:700}
+.os-notas-nome input{flex:1;min-width:0;height:24px;margin:0;padding:0 6px;border:1px solid #7f9db9;border-radius:0;background:#fff;font:12px Tahoma,sans-serif}
+.os-notas-armadilha{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.os-notas textarea{width:100%;min-height:220px;margin:0;padding:6px;box-sizing:border-box;border:1px solid #7f9db9;border-radius:0;background:#fff;color:#111;font:14px/1.45 "Lucida Console",Consolas,"Courier New",monospace;resize:vertical}
+.os-notas-rodape{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.os-notas-cont{color:#666;font-size:11px}
+.os-notas-info{flex:1;color:#7a4a68;font-size:11px}
+.os-notas-msg{margin:0;font-weight:700}
+.os-notas-msg:empty{display:none}
+.os-notas-msg.is-erro{color:#b00020}
+.os-notas-ok{margin:0;padding:24px 8px;font:14px/1.5 "Lucida Console",Consolas,monospace;color:#3b0a2c}
+.os-notepad{margin:0;padding:12px;background:#fff;color:#111;font:13px/1.5 "Lucida Console",Consolas,"Courier New",monospace;white-space:pre-wrap}
+.os-win[data-os-win="segredo"] .os-btn{margin:0 12px 12px}
+
+/* CAOS.EXE: tela azul de mentira (nada trava, qualquer tecla ou clique fecha) */
+.os-caos{position:fixed;inset:0;z-index:400000;display:grid;place-items:center;padding:24px;background:#0000aa;color:#fff;font:16px/1.5 "Lucida Console",Consolas,"Courier New",monospace;cursor:pointer}
+.os-caos:focus{outline:none}
+.os-caos-tela{max-width:760px}
+.os-caos p{margin:0 0 14px}
+.os-caos-tit{text-align:center}
+.os-caos-tit span{padding:0 8px;background:#aaa;color:#0000aa;font-weight:700}
+.os-caos-obs{margin-top:22px!important}
+.os-caos-cursor{animation:os-pisca 1s steps(1) infinite}
+.os-sem-mov .os-caos-cursor{animation:none}
+@keyframes os-pisca{50%{opacity:0}}
+@media (max-width:560px){.os-caos{font-size:13px}}
+
+/* pasta escondida na área de trabalho do XP */
+.os-pasta{position:absolute;right:14px;bottom:58px;z-index:1;display:grid;justify-items:center;gap:2px;width:78px;padding:4px;border:1px dashed transparent;border-radius:4px;background:transparent;color:#fff;font:11px Tahoma,sans-serif;text-shadow:0 1px 2px #000a;opacity:.38;box-shadow:none;cursor:default}
+.os-pasta span{font-size:30px;line-height:1}
+.os-pasta:hover,.os-pasta:focus-visible{opacity:1;border-color:#fff8;background:#ffffff22}
+
+/* Protetores de tela: janela de configuração */
+.os-prot{display:grid;gap:10px;padding:14px;background:#fff7fc}
+.os-prot label{display:grid;gap:3px;margin:0;font:700 12px Tahoma,sans-serif}
+.os-prot select{height:26px;margin:0;border:1px solid #c98fb3;border-radius:3px;background:#fff;font:12px Tahoma,sans-serif}
+.os-prot-tela{justify-self:center;width:200px;padding:10px 10px 22px;border-radius:8px 8px 4px 4px;background:linear-gradient(#e9e6dc,#c9c4b5);box-shadow:inset 0 1px #fff,0 3px 8px #0003}
+.os-prot-tela div{height:110px;border:2px solid #555;background:radial-gradient(circle at 30% 30%,#ff9ccf 0 2px,transparent 3px) 0 0/22px 22px,radial-gradient(circle at 70% 60%,#fff 0 1px,transparent 2px) 0 0/17px 17px,#05030f}
+.os-prot-nota{margin:0;color:#7a4a68;font-size:11px;line-height:1.4}
+.os-prot .os-btn{justify-self:start}
+
+/* Todos os programas */
+.os-prog{display:grid;gap:10px;padding:12px;background:#fff7fc}
+.os-prog h3{margin:0 0 6px;color:#a4086b;font-size:13px;text-transform:lowercase}
+.os-prog-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.os-prog-app{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:6px;align-items:center;padding:8px;border:1px solid #f3c6df;border-radius:8px;background:#fff;color:#3b0a2c;text-align:left;font:12px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.os-prog-app:hover,.os-prog-app:focus-visible{border-color:#e4148a;background:#fff0f8}
+.os-prog-ico{grid-row:span 2;font-size:26px;text-align:center}
+.os-prog-app small{color:#7a4a68;font-size:10.5px}
+.sc-desafio-mini{display:grid;gap:4px;justify-items:start;padding:10px 0;border-top:1px dashed #f3c6df}
+.sc-desafio-mini:first-of-type{border-top:0}
+.sc-desafio-mini p{margin:0}
+.sc-desafio-mini small{color:#7a4a68}
+/* Burn Book da galera (seção nova no fim da página do Burn Book) */
+.bb-galera{margin-top:14px}
+.bb-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0}
+.bb-foto{display:grid;gap:3px;padding:5px 5px 7px;border:0;border-radius:3px;background:#fff;color:#3b0a2c;box-shadow:0 3px 8px #69275933;font:11px Tahoma,sans-serif;cursor:pointer;transform:rotate(-1.5deg)}
+.bb-foto:nth-child(even){transform:rotate(1.5deg)}
+.bb-foto img{width:100%;aspect-ratio:1;object-fit:cover}
+.bb-vazio{grid-column:1/-1;margin:0;color:#7a4a68}
+.bb-acoes{display:flex;flex-wrap:wrap;gap:6px}
+
+/* Menu Iniciar: lateral direita na cor da personalização e logo branca (mais legível) */
+.xp-start-menu .xp-start-right{background:color-mix(in srgb,var(--xp-taskbar,#3a78e0) 20%,#fff)!important;border-left-color:color-mix(in srgb,var(--xp-taskbar,#3a78e0) 45%,#fff)!important;border-top-color:color-mix(in srgb,var(--xp-taskbar,#3a78e0) 45%,#fff)!important}
+.xp-start-menu .xp-start-right a:hover,.xp-start-menu .xp-start-right button:hover{background:color-mix(in srgb,var(--xp-taskbar,#3a78e0) 40%,#fff)}
+.xp-start-menu .xp-start-brand{filter:brightness(0) invert(1) drop-shadow(0 1px 1px #0006)!important}
+/* "Todos os programas" no estilo XP: botão no fim da coluna e menus em cascata */
+.os-todos{display:flex;align-items:center;justify-content:flex-end;gap:8px;width:100%;margin-top:2px;padding:6px 10px;border:0;border-radius:3px;background:transparent;color:#3b0a2c;font:700 12px Tahoma,Verdana,sans-serif;box-shadow:none;cursor:pointer}
+.os-todos:hover,.os-todos:focus-visible,.os-todos.is-aberto{background:var(--xp-taskbar,#3a78e0);color:#fff;outline:none}
+.os-todos-seta{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:3px;background:#3cb043;color:#fff;font-size:10px;box-shadow:inset 0 1px #fff7}
+.os-cascata{position:fixed;z-index:200050;display:grid;min-width:190px;max-height:calc(100dvh - 60px);overflow:auto;padding:3px;border:1px solid color-mix(in srgb,var(--xp-taskbar,#3a78e0) 70%,#000);background:#fff;box-shadow:3px 3px 8px #0005;font:12px Tahoma,Verdana,sans-serif}
+.os-cascata-item{display:grid;grid-template-columns:24px 1fr auto;gap:6px;align-items:center;padding:5px 8px;border:0;border-radius:2px;background:transparent;color:#1a1a1a;text-align:left;font:12px Tahoma,Verdana,sans-serif;box-shadow:none;cursor:pointer}
+.os-cascata-item span{font-size:17px;text-align:center}
+.os-cascata-item b{font-weight:400}
+.os-cascata-item i{font-style:normal;font-size:9px;color:#555}
+.os-cascata-item:hover,.os-cascata-item:focus-visible,.os-cascata-item.is-aberto{background:#fb0790;background:var(--xp-taskbar,#3a78e0);color:#fff;outline:none}
+.os-cascata-item:hover i,.os-cascata-item:focus-visible i,.os-cascata-item.is-aberto i{color:#fff}
+/* faixa do modo visitante */
+.os-faixa-visitante{position:fixed;top:0;left:50%;z-index:400100;transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;max-width:calc(100vw - 16px);padding:6px 12px;border-radius:0 0 12px 12px;background:#3b0a2c;color:#fff;font:700 12px Tahoma,sans-serif;box-shadow:0 3px 10px #0005}
+.os-faixa-visitante button{padding:4px 10px;border:1px solid #ffd1ea;border-radius:999px;background:#fb0790;color:#fff;font:700 11px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+/* Todos os programas por cima da lateral direita (dentro do menu) */
+.os-todos-painel{position:absolute;z-index:5;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid color-mix(in srgb,var(--xp-taskbar,#3a78e0) 45%,#fff);background:color-mix(in srgb,var(--xp-taskbar,#3a78e0) 20%,#fff);box-shadow:-3px 0 8px #0002;font:12px Tahoma,Verdana,sans-serif}
+.os-todos-tit{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--xp-taskbar,#3a78e0);color:#fff}
+.os-todos-tit b{font-size:12.5px}
+.os-todos-voltar{padding:2px 8px;border:1px solid #fff9;border-radius:3px;background:#ffffff22;color:#fff;font:700 11px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.os-todos-voltar:hover,.os-todos-voltar:focus-visible{background:#ffffff44;outline:none}
+.os-todos-lista{display:grid;align-content:start;gap:1px;padding:4px;overflow:auto;flex:1}
+.os-todos-painel .os-cascata-item{color:#1a1a1a}
+/* Todos os programas: listas brancas estilo XP, dentro da janela do Iniciar */
+.os-xp-lista{position:absolute;z-index:6;display:grid;align-content:start;min-width:170px;max-width:240px;overflow:auto;padding:2px;border:1px solid color-mix(in srgb,var(--xp-taskbar,#3a78e0) 60%,#000);background:#fff;box-shadow:2px 2px 6px #0004;font:12px Tahoma,Verdana,sans-serif}
+.os-xp-item{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:center;min-height:24px;padding:3px 8px 3px 4px;border:0;border-radius:0;background:transparent;color:#111;text-align:left;font:12px Tahoma,Verdana,sans-serif;box-shadow:none;cursor:pointer;white-space:nowrap}
+.os-xp-item span{font-size:16px;text-align:center}
+.os-xp-item b{font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.os-xp-item i{font-style:normal;font-size:8px;color:#444}
+.os-xp-item:hover,.os-xp-item:focus-visible,.os-xp-item.is-aberto{background:var(--xp-taskbar,#3a78e0);color:#fff;outline:none}
+.os-xp-item:hover i,.os-xp-item:focus-visible i,.os-xp-item.is-aberto i{color:#fff}
+.os-xp-lista{min-width:0;width:max-content}
+.os-xp-lista.os-xp-sub{min-width:150px}
+.os-xp-lista .os-xp-item{background:transparent!important;color:#111!important}
+.os-xp-lista .os-xp-item:hover,.os-xp-lista .os-xp-item:focus-visible,.os-xp-lista .os-xp-item.is-aberto{background:var(--xp-taskbar,#3a78e0)!important;color:#fff!important}
+
+/* Todos os programas igual ao XP: listas soltas na tela, saindo do botão */
+.os-xp-lista{position:fixed;z-index:200060;max-width:none;width:max-content;min-width:180px;border:1px solid color-mix(in srgb,var(--xp-taskbar,#3a78e0) 55%,#00000066);box-shadow:3px 3px 4px #0005}
+.os-xp-lista .os-xp-item{min-height:22px;padding:2px 10px 2px 4px;font-size:11.5px}
+.os-xp-sep{height:1px;margin:3px 4px;background:color-mix(in srgb,var(--xp-taskbar,#3a78e0) 35%,#ccc)}
+/* botão como no XP: texto e seta verde à esquerda; a lista começa logo depois da seta */
+.os-todos{justify-content:flex-start;padding-left:18px}
+
+/* Data e hora: relógio da barra com a data embaixo e calendário ao clicar */
+.os-relogio-cal{cursor:pointer;display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;line-height:1.1!important;user-select:none}
+.os-relogio-cal[data-os-data]::after{content:attr(data-os-data);font-size:.72em;font-weight:400;opacity:.92}
+.os-relogio-cal:hover{background:#ffffff26}
+.os-relogio-cal:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.os-cal{position:fixed;z-index:200070;width:min(430px,calc(100vw - 8px));background:#fff;color:#222;border:1px solid color-mix(in srgb,var(--xp-taskbar,#fb0790) 60%,#0006);border-radius:8px 8px 4px 4px;box-shadow:4px 4px 10px #0005;font:12px Tahoma,Verdana,sans-serif;overflow:hidden}
+.os-cal-topo{display:flex;align-items:center;justify-content:space-between;padding:5px 6px 5px 10px;color:#fff;background:linear-gradient(#ffffff55,transparent 45%),var(--xp-taskbar,#fb0790)}
+.os-cal-topo b{font-size:13px;text-shadow:0 1px #0004}
+.os-cal-x{width:22px!important;height:22px!important;min-width:0!important;padding:0!important;border:1px solid #fff!important;border-radius:4px!important;color:#fff!important;background:#d33b2c!important;font:700 15px/1 Tahoma,sans-serif!important;cursor:pointer;display:grid!important;place-items:center}
+.os-cal-corpo{display:grid;grid-template-columns:1fr 150px;gap:10px;padding:10px}
+.os-cal-nav{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px}
+.os-cal-nav strong{font-size:12.5px}
+.os-cal-nav button,.os-cal-hoje{border:1px solid #b9b9b9;border-radius:3px;background:linear-gradient(#fff,#ececec);color:#333;cursor:pointer;font:11px Tahoma,sans-serif;padding:2px 7px}
+.os-cal-nav button:hover,.os-cal-hoje:hover{border-color:var(--xp-taskbar,#fb0790)}
+.os-cal-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center;border:1px solid #ddd;padding:3px;background:#fff}
+.os-cal-sem{font-size:10.5px;color:#fff;background:var(--xp-taskbar,#fb0790);padding:2px 0}
+.os-cal-dia{padding:3px 0;border-radius:2px}
+.os-cal-dia.is-dom{color:#c0213a}
+.os-cal-dia.is-fora{color:#bbb}
+.os-cal-dia.is-hoje{color:#fff;background:var(--xp-taskbar,#fb0790);font-weight:700}
+.os-cal-hoje{margin-top:6px}
+.os-cal-hora{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.os-cal-analogico{width:120px;height:120px}
+.os-cal-analogico .aro{fill:#fff;stroke:var(--xp-taskbar,#fb0790);stroke-width:4}
+.os-cal-analogico .marca{stroke:#555;stroke-width:2;stroke-linecap:round}
+.os-cal-analogico .ph{stroke:#222;stroke-width:4;stroke-linecap:round}
+.os-cal-analogico .pm{stroke:#222;stroke-width:2.6;stroke-linecap:round}
+.os-cal-analogico .ps{stroke:var(--xp-taskbar,#fb0790);stroke-width:1.2;stroke-linecap:round}
+.os-cal-analogico .centro{fill:var(--xp-taskbar,#fb0790)}
+.os-cal-digital{font:700 18px Tahoma,Verdana,sans-serif;letter-spacing:.5px}
+.os-cal-longa{font-size:11.5px;color:#555}
+@media (max-width:760px){.pub-relogio.os-relogio-cal{display:inline-flex!important;padding:0 6px;font-size:11px}.client-os .xp-clock.os-relogio-cal{display:inline-flex!important;min-width:0;font-size:.72rem;padding:.2rem .35rem}}
+@media (max-width:420px){.os-cal-corpo{grid-template-columns:1fr}.os-cal-hora{flex-direction:row;flex-wrap:wrap;justify-content:center}.os-cal-analogico{width:80px;height:80px}}
+
+/* Modo ensaio da Nena (só administradora) */
+.ne-faixa{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 8px;background:repeating-linear-gradient(135deg,#fff3b0 0 10px,#ffe680 10px 20px);border-bottom:1px solid #d9b400;color:#5a4300;font:11.5px Tahoma,Verdana,sans-serif}
+.ne-faixa span{flex:1;min-width:140px}
+.ne-faixa button{border:1px solid #b08f00;border-radius:3px;background:#fff;color:#5a4300;font:700 11px Tahoma,sans-serif;padding:2px 8px;cursor:pointer}
+.ne-painel{position:fixed;z-index:200080;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 24px));display:grid;gap:6px;padding:0 10px 10px;background:#fff;border:2px solid #fb0790;border-radius:10px;box-shadow:0 10px 30px #0005;font:12px Tahoma,Verdana,sans-serif;color:#333}
+.ne-painel header{display:flex;justify-content:space-between;align-items:center;margin:0 -10px 4px;padding:6px 10px;background:#fb0790;color:#fff;border-radius:7px 7px 0 0}
+.ne-painel header button{border:1px solid #fff;border-radius:4px;background:#d33b2c;color:#fff;font:700 14px/1 Tahoma,sans-serif;width:22px;height:22px;cursor:pointer;padding:0}
+.ne-painel > button{text-align:left;padding:7px 9px;border:1px solid #f3a6cf;border-radius:6px;background:#fff5fa;color:#7a1450;font:12px Tahoma,sans-serif;cursor:pointer}
+.ne-painel > button:hover{background:#ffe1f0}
+.ne-painel p{margin:4px 0 0;color:#666;font-size:11.5px}
+
+/* Botões da barra de título (fechar, minimizar) com o mouse normal do site, não com a cruz de "mover".
+   A cruz fica só no título da janela, onde se arrasta. */
+.os-win-bar,.xp-window-bar,.mini-player-bar,#mini-player.mp .mini-player-bar{cursor:inherit}
+.os-win-bar > strong,.xp-window-bar > strong,.mini-player-bar > strong,.mini-player-bar > span:first-child{cursor:move}
+
+/* aviso de pontos MA RY */
+.os-pontos-toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:300000;max-width:min(420px,calc(100vw - 24px));padding:8px 14px;border:2px solid #fb0790;border-radius:12px;background:#feffc7;color:#7a1450;font:700 12.5px Tahoma,sans-serif;text-align:center;box-shadow:0 6px 16px #a4086b44;transition:opacity .5s,transform .5s}
+.os-pontos-toast.is-sai{opacity:0;transform:translate(-50%,8px)}
+
+/* Pergunta ao fechar com desenho não salvo (Paint e Bloco de notas: dentro da janela, no lugar do confirm do navegador) */
+.pt-sair{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(59,10,44,.35);padding:12px}
+.pt-sair-box{background:#fff;border:2px solid #fb0790;border-radius:10px;box-shadow:0 10px 30px rgba(59,10,44,.35);padding:16px 18px;max-width:360px;text-align:center;font:13px Tahoma,Verdana,sans-serif;color:#3b0a2c}
+.pt-sair-box p{margin:0 0 12px;line-height:1.5}
+.pt-sair-bts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pt-sair-bts button{padding:6px 10px;border-radius:6px;border:1px solid #b03d9f;background:#fff0f8;cursor:pointer;font:inherit}
+.pt-sair-bts button.pt-forte{background:#fb0790;color:#fff;border-color:#fb0790;font-weight:700}
+
+/* Submenus de "Todos os programas" com a cara do site MA RY (24/11/2026): cartão rosa arredondado, itens em pílula,
+   ícone em bolinha e destaque rosa. Vale no site público e na Área do Cliente/administradora (que tinha uma caixinha em cada item). */
+.os-xp-lista{--c:var(--xp-taskbar,#fb0790);gap:2px;padding:6px;border:2px solid var(--c)!important;border-radius:14px;background:radial-gradient(circle at 90% 0,#feffc7 0 18%,transparent 45%),linear-gradient(#fff,#fff0f8)!important;box-shadow:0 10px 24px color-mix(in srgb,var(--c) 35%,transparent),0 2px 0 color-mix(in srgb,var(--c) 60%,#000)!important}
+.os-xp-lista.os-xp-sub{border-radius:14px}
+.os-xp-lista .os-xp-item,.client-os .os-xp-lista .os-xp-item{display:grid!important;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;width:100%;min-height:30px!important;margin:0!important;padding:3px 12px 3px 4px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#3b0a2c!important;font:12px/1.2 Tahoma,Verdana,sans-serif!important;text-align:left;text-shadow:none!important;box-shadow:none!important;transition:background .12s,color .12s}
+.os-xp-lista .os-xp-item span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff);font-size:14px;line-height:1}
+.os-xp-lista .os-xp-item b{font-weight:400}
+.os-xp-lista .os-xp-item i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;color:var(--c)!important;font-size:8px}
+.os-xp-lista .os-xp-item:hover,.os-xp-lista .os-xp-item:focus-visible,.os-xp-lista .os-xp-item.is-aberto,.client-os .os-xp-lista .os-xp-item:hover,.client-os .os-xp-lista .os-xp-item:focus-visible,.client-os .os-xp-lista .os-xp-item.is-aberto{background:linear-gradient(#ffffff40,transparent 55%),var(--c)!important;color:#fff!important;outline:none}
+.os-xp-lista .os-xp-item:hover span,.os-xp-lista .os-xp-item:focus-visible span,.os-xp-lista .os-xp-item.is-aberto span{background:#ffffffd9}
+.os-xp-lista .os-xp-item:hover i,.os-xp-lista .os-xp-item:focus-visible i,.os-xp-lista .os-xp-item.is-aberto i{background:#feffc7;color:var(--c)!important}
+.os-xp-lista .os-xp-sep{height:0;margin:4px 8px;border-top:2px dotted color-mix(in srgb,var(--c) 45%,#fff);background:none}
+/* Os outros menus suspensos no mesmo visual: submenu antigo de Jogos do painel e menus Arquivo/Editar/Exibir do Meu Arquivo */
+.client-os .xp-jogos-sub,.xpe-drop{--c:var(--xp-taskbar,#fb0790);padding:6px!important;gap:2px;border:2px solid var(--c)!important;border-radius:14px!important;background:radial-gradient(circle at 90% 0,#feffc7 0 18%,transparent 45%),linear-gradient(#fff,#fff0f8)!important;box-shadow:0 10px 24px color-mix(in srgb,var(--c) 35%,transparent),0 2px 0 color-mix(in srgb,var(--c) 60%,#000)!important}
+.client-os .xp-jogos-sub button,.xpe-drop button{display:flex!important;align-items:center;gap:8px;width:100%;min-height:28px!important;margin:0!important;padding:3px 14px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#3b0a2c!important;font:12px Tahoma,Verdana,sans-serif!important;text-shadow:none!important;box-shadow:none!important}
+.client-os .xp-jogos-sub button:hover,.client-os .xp-jogos-sub button:focus-visible,.xpe-drop button:hover,.xpe-drop button:focus-visible{background:linear-gradient(#ffffff40,transparent 55%),var(--c)!important;color:#fff!important;outline:none}
+.xpe-menubar>.xpe-menu>button{border-radius:999px}
+.xpe-menubar>.xpe-menu>button:hover,.xpe-menubar>.xpe-menu>button[aria-expanded=true]{background:var(--xp-taskbar,#fb0790)!important;color:#fff!important}

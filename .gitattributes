@@ -1,0 +1,7 @@
+# Scripts e configurações do servidor Linux precisam de fim de linha LF (senão o bash quebra)
+*.sh text eol=lf
+deploy/Caddyfile text eol=lf
+deploy/*.exemplo text eol=lf
+Dockerfile text eol=lf
+docker-compose.yml text eol=lf
+.github/workflows/*.yml text eol=lf

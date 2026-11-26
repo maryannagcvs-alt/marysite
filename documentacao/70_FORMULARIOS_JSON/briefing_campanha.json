@@ -1,0 +1,57 @@
+{
+  "id": "briefing_campanha",
+  "label": "Briefing Campanha",
+  "version": "1.0",
+  "audience": "cliente",
+  "requires_authentication": true,
+  "fields": [
+    {
+      "key": "objetivo",
+      "label": "Objetivo da campanha",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "publico",
+      "label": "Público",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "produto",
+      "label": "Produto ou mensagem",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "periodo",
+      "label": "Datas e duração",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "canais",
+      "label": "Canais e peças",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "referencias",
+      "label": "Referências",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "restricoes",
+      "label": "Restrições e autorizações",
+      "type": "textarea",
+      "required": false
+    }
+  ],
+  "submit": {
+    "action": "create_or_update_record",
+    "record_type": "briefing_campanha",
+    "requires_permission": true,
+    "audit": true
+  }
+}

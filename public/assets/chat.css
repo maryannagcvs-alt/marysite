@@ -1,0 +1,203 @@
+/* ===== Conversa (Nena e Nany) ===== */
+.mary-chat{display:flex;flex-direction:column;min-height:0;height:100%;background:#fff;font-family:Tahoma,Verdana,sans-serif;color:#2b1028}
+.mary-chat-contact{display:flex;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(#fff,#ffe9f5);border-bottom:1px solid #f0c3dd}
+.mary-chat-nany .mary-chat-contact{background:linear-gradient(#fff,#f1e8ff);border-color:#d9c6f5}
+.mary-chat-contact img{width:48px;height:48px;border-radius:8px;border:2px solid #fff;box-shadow:0 0 0 1px #e7a9cd;background:#fff}
+.mary-chat-contact div{display:grid;min-width:0}
+.mary-chat-contact strong{font-size:15px}
+.mary-chat-contact small{display:flex;align-items:center;gap:5px;font-size:11px;color:#7a4a6c}
+.mary-chat-dot{width:9px;height:9px;border-radius:50%;background:#2fc72f;box-shadow:0 0 4px #2fc72f}
+.mary-chat[data-status="aguardando_mary"] .mary-chat-dot{background:#f2a33a;box-shadow:0 0 4px #f2a33a}
+.mary-chat[data-status="humano"] .mary-chat-dot{background:#fb0790;box-shadow:0 0 4px #fb0790}
+.mary-chat[data-status="encerrado"] .mary-chat-dot{background:#999;box-shadow:none}
+.mary-chat-log{flex:1;min-height:120px;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.mary-msg{font-size:13px;line-height:1.4}
+.mary-msg b{display:block;font-size:11.5px;color:#a4086b}
+.mary-msg.from-visitante b,.mary-msg.from-cliente b{color:#1d4ea0}
+.mary-msg.from-nany b{color:#6e22c4}
+.mary-msg.from-mary b{color:#c8005f}
+.mary-msg p{margin:1px 0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mary-msg.from-sistema{align-self:center;max-width:92%;padding:4px 10px;border-radius:999px;background:#fff3f9;color:#8a4b72;font-size:11.5px;text-align:center}
+.mary-msg.from-sistema p{margin:0}
+.mary-msg.is-typing{font-style:italic}
+.mary-chat-form{display:flex;gap:6px;align-items:flex-end;padding:8px;border-top:1px solid #f0c3dd;background:#fdf3f9}
+.mary-chat-form textarea{flex:1;resize:none;min-height:40px;max-height:110px;padding:8px 10px;border:1px solid #d899c3;border-radius:6px;font:13.5px Tahoma,Verdana,sans-serif;background:#fff}
+.mary-chat-form textarea:focus{outline:2px solid #fb0790;outline-offset:0}
+.mary-chat-form button{height:40px;padding:0 14px;border-radius:6px;border:1px solid #a4086b;background:linear-gradient(#ff7cc0,#fb0790);color:#fff;font:700 13px Tahoma,sans-serif;cursor:pointer}
+.mary-chat-nany .mary-chat-form button{border-color:#4a1690;background:linear-gradient(#b46cff,#6e22c4)}
+.mary-chat-form button:disabled{opacity:.55}
+.mary-chat-note{margin:0;padding:5px 10px 7px;background:#fdf3f9;color:#8a4b72;font-size:10.5px;line-height:1.3}
+.mary-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== Wink em tela cheia ===== */
+.mary-wink{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#ffffffcc,#ffd1eacc 45%,#fb079055);animation:wink-bg 1.7s ease both;cursor:pointer;overflow:hidden}
+.mary-wink-card{box-sizing:border-box;max-width:calc(100vw - 32px);display:grid;justify-items:center;gap:.4rem;padding:1.2rem 1.6rem;border-radius:22px;background:#fff;border:3px solid #fb0790;box-shadow:0 14px 40px #a4086b66;animation:wink-pop 1.7s cubic-bezier(.2,1.5,.4,1) both;text-align:center}
+.mary-wink-card img{width:min(160px,40vw);height:auto;border-radius:50%;animation:wink-wiggle .35s ease-in-out 4 .25s}
+.mary-wink-card strong{color:#c8005f;font:700 clamp(1.1rem,4vw,1.6rem) Tahoma,Verdana,sans-serif}
+.mary-wink-card span{font-size:clamp(2rem,9vw,3.6rem);line-height:1;animation:wink-kiss .9s ease .5s both}
+.mary-wink-burst i{position:absolute;left:var(--x);bottom:-10%;font-style:normal;font-size:calc(2.4rem * var(--s));animation:wink-float 1.6s ease-out var(--d) both}
+body.mary-nudge>header,body.mary-nudge>main,body.mary-nudge .xp-desktop>*:not(.xp-taskbar){animation:wink-shake .5s linear 2}
+@keyframes wink-bg{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes wink-pop{0%{transform:scale(.2) rotate(-10deg);opacity:0}25%{transform:scale(1.08) rotate(2deg);opacity:1}35%{transform:scale(1)}85%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:0}}
+@keyframes wink-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes wink-kiss{0%{transform:scale(0)}60%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes wink-float{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-115vh) scale(1.1) rotate(25deg);opacity:0}}
+@keyframes wink-shake{0%,100%{transform:translate(0)}20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-6px,-2px)}80%{transform:translate(5px,4px)}}
+/* Chamar atenção: o cartão sempre aparece; a tela só treme se a pessoa deixar os efeitos intensos ligados. */
+body.mary-nudge:not(.mary-nudge-forte)>*,body.mary-nudge:not(.mary-nudge-forte) .xp-desktop>*{animation:none!important}
+
+/* Wink: a assistente ocupa a tela toda */
+.mary-wink{animation-duration:2.2s}
+.mary-wink-card{width:min(92vw,720px);height:min(92dvh,820px);max-width:none;padding:2vmin;border:0;background:none;box-shadow:none;align-content:center;animation-duration:2.2s}
+.mary-wink-card img{width:auto;max-width:100%;height:min(68dvh,78vw);object-fit:contain;border-radius:0;filter:drop-shadow(0 10px 24px #a4086b66)}
+.mary-wink-card strong{padding:.3em .9em;border-radius:999px;background:#fff;border:3px solid #fb0790;box-shadow:0 6px 18px #a4086b44}
+
+/* ---------- Winks e emoticons (estilo mensageiro anos 2000) ---------- */
+.mary-chat{position:relative}
+.mary-chat-tools,.at-reply .mary-chat-tools{display:flex;align-items:center;gap:2px;padding:3px 4px;background:linear-gradient(#f7f9ff,#dfe8f7);border:1px solid #b6c6e3;border-bottom:0;border-radius:4px 4px 0 0}
+.mary-chat-tools button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border:1px solid transparent;border-radius:3px;font:15px/1 "Segoe UI Emoji","Apple Color Emoji",sans-serif}
+.mary-chat-tools button small{font:11px Tahoma,Verdana,sans-serif;color:#0a246a}
+.mary-chat-tools button:hover,.mary-chat-tools button:focus-visible{border-color:#9fb7e0;background:linear-gradient(#fff,#e9f0fc)}
+.at-aovivo{margin-left:auto;font:11px Tahoma,sans-serif;color:#2f9d2a}
+.wk-host{position:relative}
+.wk-layer{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden;border-radius:inherit}
+.wk-stage{position:absolute;inset:0 0 30px;display:grid;place-items:center}
+.wk-bar{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:2px 4px 2px 10px;border-radius:999px;background:#ffffffe6;border:1px solid #f0a9d2;box-shadow:0 2px 6px #a4086b33;font:11.5px Tahoma,sans-serif;color:#a4086b;white-space:nowrap;pointer-events:auto}
+.wk-bar button{all:unset;cursor:pointer;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;font:700 13px Tahoma,sans-serif;color:#a4086b}
+.wk-bar button:hover,.wk-bar button:focus-visible{background:#ffe3f1}
+.wk-midia{max-width:88%;max-height:88%;object-fit:contain;filter:drop-shadow(0 4px 10px #0003)}
+.wk-swf{width:88%;height:88%;border:0;background:transparent}
+.wk-card{display:grid;place-items:center;gap:6px;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid #f0a9d2;font:11px Tahoma,sans-serif;color:#a4086b}
+.wk-card img{max-width:120px;max-height:90px}.wk-card span{font-size:40px}
+.wk-big{font-size:clamp(64px,22vmin,130px);line-height:1;filter:drop-shadow(0 6px 10px #a4086b55)}
+.wk-texto{position:absolute;bottom:18%;font:900 clamp(22px,6vmin,36px)/1 "Comic Sans MS","Trebuchet MS",sans-serif;color:#fff;-webkit-text-stroke:2px #e41486;paint-order:stroke;animation:wk-pop .6s cubic-bezier(.3,1.6,.5,1) both .2s}
+.wk-chuva,.wk-explode{position:absolute;inset:0}
+.wk-cai,.wk-sobe,.wk-raio{position:absolute;left:var(--x);font-size:calc(22px*var(--s));font-style:normal}
+.wk-cai{top:-12%;animation:wk-cai 2.4s ease-in var(--d) both}
+.wk-sobe{bottom:-10%;animation:wk-sobe 2.2s ease-out var(--d) both}
+.wk-raio{top:50%;left:50%;animation:wk-raio 1.6s ease-out var(--d) both}
+.wk-pulsa{animation:wk-pulsa .9s ease-in-out 3}
+.wk-beijo{animation:wk-beijo 1.3s cubic-bezier(.3,1.5,.5,1) both}
+.wk-gira{animation:wk-gira 1.8s ease-in-out both}
+.wk-acena{transform-origin:70% 80%;animation:wk-acena .5s ease-in-out 4 alternate}
+.wk-treme{animation:wk-treme .08s linear 12}
+@keyframes wk-cai{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(130%) rotate(var(--r));opacity:0;top:100%}}
+@keyframes wk-sobe{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-120%) scale(1.1);opacity:0;bottom:100%}}
+@keyframes wk-raio{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}100%{transform:translate(calc(-50% + (var(--x) - 50%)*3),calc(-50% + var(--r)*6)) scale(1.2);opacity:0}}
+@keyframes wk-pulsa{50%{transform:scale(1.18)}}
+@keyframes wk-beijo{0%{transform:scale(.2) rotate(-20deg);opacity:0}60%{transform:scale(1.2) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes wk-gira{0%{transform:scale(.3) rotate(0);opacity:0}50%{opacity:1}100%{transform:scale(1.1) rotate(360deg)}}
+@keyframes wk-acena{to{transform:rotate(22deg)}}
+@keyframes wk-pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes wk-treme{0%,100%{transform:translate(0,0)}25%{transform:translate(-5px,2px)}50%{transform:translate(4px,-3px)}75%{transform:translate(-3px,-2px)}}
+.wk-linha{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;padding:4px 8px;border-radius:6px;background:#fff4fa;border:1px dashed #f0a9d2;font:11.5px Tahoma,sans-serif;color:#a4086b}
+.wk-linha button{all:unset;cursor:pointer;padding:1px 8px;border-radius:999px;background:#fb0790;color:#fff;font:700 11px Tahoma,sans-serif}
+.wk-pop{position:absolute;left:6px;bottom:calc(100% - 40px);z-index:40;width:min(320px,calc(100% - 12px));max-height:min(340px,70vh);overflow:auto;padding:6px;background:#fff;border:1px solid #7f9db9;border-radius:4px;box-shadow:3px 3px 8px #0004;font:12px Tahoma,Verdana,sans-serif;color:#000}
+.mary-chat .wk-pop{bottom:auto;top:auto}
+.at-reply{position:relative}
+.at-reply .wk-pop,.scrap-form .wk-pop{bottom:100%}
+.wk-pop-tit{display:flex;align-items:center;justify-content:space-between;margin:-6px -6px 6px;padding:4px 8px;background:linear-gradient(#3b7be0,#1d5fd0);color:#fff;font-weight:700}
+.wk-cfg-btn{all:unset;cursor:pointer;padding:0 4px;color:#fff;font-size:14px}
+.wk-cfg{display:grid;gap:3px;margin-bottom:6px;padding:6px;background:#f3f6fb;border:1px solid #c7d3e6}
+.wk-emojis{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+.wk-emojis button{all:unset;cursor:pointer;display:grid;place-items:center;height:30px;border-radius:3px;font-size:19px}
+.wk-emojis button:hover,.wk-emojis button:focus-visible{background:#dce8fb}
+.wk-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.wk-grade button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:2px;padding:4px;border:1px solid transparent;border-radius:3px;text-align:center}
+.wk-grade button:hover,.wk-grade button:focus-visible{border-color:#9fb7e0;background:#eef4fd}
+.wk-grade img,.wk-grade video{width:56px;height:44px;object-fit:contain}
+.wk-thumb-n{display:grid;place-items:center;width:56px;height:44px;border-radius:6px;background:radial-gradient(#fff,#ffe3f1);font-size:28px}
+.wk-grade small{font-size:10.5px;line-height:1.2}
+.wk-previa{position:relative;height:110px;margin-top:6px;border:1px solid #c7d3e6;border-radius:4px;background:#fffafd;display:grid;place-items:center;color:#777;font-size:11px;overflow:hidden}
+.wk-previa .wk-big{font-size:54px}.wk-previa .wk-texto{font-size:18px}
+.scrap-form{position:relative}
+.scrap-wink{border:1px dashed #f0a9d2;border-radius:8px;padding:6px 10px}
+.scrap-wink [data-wk-btn]{cursor:pointer}
+.scrap-wink-tirar{all:unset;cursor:pointer;color:#a4086b;text-decoration:underline;font-size:12px}
+.scrap-entry.wk-host{min-height:150px}
+.wk-cfg[hidden]{display:none}
+.at-reply{flex-wrap:wrap}.at-reply .mary-chat-tools{flex:1 0 100%;grid-column:1/-1;box-sizing:border-box}
+.mary-nudge-linha{margin:2px 0;color:#c8005f;font-weight:700}.mary-chat-tools button:disabled{opacity:.45;cursor:default}
+/* Wink "Ligação": telefone grandão no meio da tela inteira */
+.wk-layer.wk-full{position:fixed;inset:0;z-index:100002;border-radius:0;background:radial-gradient(circle at 50% 50%,#ffffff99,#ffd1ea66 45%,transparent 70%)}
+.wk-full .wk-stage{inset:0 0 60px}
+.wk-full .wk-bar{bottom:24px;font-size:13px}
+.wk-fone{font-size:clamp(140px,42vmin,320px);line-height:1;filter:drop-shadow(0 12px 24px #a4086b66);animation:wk-toca .12s linear infinite,wk-entra .5s cubic-bezier(.3,1.6,.5,1) both}
+.wk-ondas{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.wk-ondas i{position:absolute;width:clamp(160px,46vmin,360px);aspect-ratio:1;border-radius:50%;border:6px solid #fb0790;opacity:0;animation:wk-onda 1.5s ease-out infinite}
+.wk-ondas i:nth-child(2){animation-delay:.5s}.wk-ondas i:nth-child(3){animation-delay:1s}
+.wk-texto-ligacao{bottom:14%;font-size:clamp(28px,8vmin,56px)}
+@keyframes wk-toca{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg) translateY(-3px)}}
+@keyframes wk-entra{from{scale:.2;opacity:0}to{scale:1;opacity:1}}
+@keyframes wk-onda{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+
+/* ===== Janela de conversa estilo Messenger (cor personalizável: --msn-cor) ===== */
+:root{--msn-cor:#fb0790}
+.mary-chat.msn-estilo{--c:var(--msn-cor);--c-claro:color-mix(in srgb,var(--c) 12%,#fff);--c-medio:color-mix(in srgb,var(--c) 30%,#fff);--c-borda:color-mix(in srgb,var(--c) 55%,#fff);--c-escuro:color-mix(in srgb,var(--c) 70%,#000);background:linear-gradient(var(--c-claro),color-mix(in srgb,var(--c) 22%,#fff));padding:6px;gap:6px;box-sizing:border-box}
+.msn-estilo .mary-chat-contact{display:none}
+.msn-ferramentas{display:flex;gap:2px;padding:2px 4px;border-radius:6px;background:linear-gradient(#fff,var(--c-claro));border:1px solid var(--c-medio)}
+.msn-estilo .msn-ferramentas button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:1px;min-width:62px;padding:3px 6px;border:1px solid transparent;border-radius:5px;font:11px Tahoma,Verdana,sans-serif;color:var(--c-escuro)}
+.msn-ferramentas button span{font-size:24px;line-height:1.1;filter:drop-shadow(0 1px 1px #0003)}
+.msn-ferramentas button small{font:11px Tahoma,Verdana,sans-serif;color:var(--c-escuro)}
+.msn-estilo .msn-ferramentas button:hover,.msn-estilo .msn-ferramentas button:focus-visible{border-color:var(--c-borda);background:#fff}
+.msn-estilo .msn-ferramentas button:disabled{opacity:.45}
+.msn-corpo{flex:1;min-height:0;display:grid;grid-template-columns:1fr 104px;gap:6px}
+.msn-esq{display:flex;flex-direction:column;gap:6px;min-height:0}
+.msn-para{padding:4px 8px;border:1px solid var(--c-medio);border-bottom:0;border-radius:6px 6px 0 0;background:#fff;font-size:11.5px;color:#555;margin-bottom:-6px}
+.msn-estilo .mary-chat-log{border:1px solid var(--c-medio);border-radius:0 0 6px 6px;background:#fff;min-height:100px}
+.msn-entrada{border:1px solid var(--c-medio);border-radius:6px;background:#fff;overflow:hidden}
+.msn-estilo .msn-entrada-barra{display:flex;gap:2px;padding:2px 4px;border:0;border-bottom:1px solid var(--c-medio);border-radius:0;background:linear-gradient(#fff,var(--c-claro))}
+.msn-estilo .msn-entrada-barra button small{color:var(--c-escuro)}
+.msn-estilo .mary-chat-form{padding:6px;border:0;background:#fff;align-items:stretch}
+.msn-estilo .mary-chat-form textarea{min-height:58px;border:0;border-radius:0;padding:4px 6px}
+.msn-estilo .mary-chat-form textarea:focus{outline:none}
+.msn-estilo .mary-chat-form button,.mary-chat-nany.msn-estilo .mary-chat-form button{align-self:flex-end;height:42px;min-width:64px;border:1px solid var(--c-borda);border-radius:6px;background:linear-gradient(#fff,var(--c-claro) 55%,var(--c-medio));color:var(--c-escuro);font:700 13px Tahoma,sans-serif;box-shadow:0 1px 2px #0002}
+.msn-dir{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.msn-foto{padding:5px;border:1px solid var(--c-medio);border-radius:8px;background:linear-gradient(#fff,var(--c-claro))}
+.msn-foto img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#fff;border:1px solid var(--c-medio)}
+.msn-foto-eu img{object-fit:contain;padding:8px;box-sizing:border-box}
+.msn-status{margin:0;padding:3px 8px;border:1px solid var(--c-medio);border-radius:4px;background:#fff;font-size:11px;color:#666}
+.msn-estilo .mary-chat-note{background:transparent;padding:0 2px}
+.msn-estilo .mary-msg b{color:var(--c-escuro)}
+.msn-estilo .mary-msg.from-visitante b,.msn-estilo .mary-msg.from-cliente b{color:#1d4ea0}
+.wk-cores{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px}
+.wk-cores button{all:unset;cursor:pointer;height:28px;border-radius:6px;border:2px solid #fff;box-shadow:0 0 0 1px #0003}
+.wk-cores button[aria-pressed="true"]{box-shadow:0 0 0 2px #000}
+.wk-cor-livre{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;font-size:12px}
+.wk-cor-livre input{width:48px;height:26px;padding:0;border:1px solid #aaa}
+@media (max-width:620px){.msn-corpo{grid-template-columns:1fr}.msn-dir{display:none}.msn-ferramentas button{min-width:0}.msn-ferramentas small{font-size:10px}}
+.msn-foto-eu.tem-foto img{object-fit:cover;padding:0}
+.msn-foto-eu img{background:radial-gradient(#fff,color-mix(in srgb,var(--msn-cor) 10%,#fff))}
+
+/* ---------- Avisos que sobem no canto (saudação da Nena e mensagens ao vivo), estilo Messenger ---------- */
+.msn-toasts{position:fixed;right:12px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:100004;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.msn-toast{width:min(290px,calc(100vw - 24px));border-radius:12px;padding:3px;background:linear-gradient(#f06aa9,#c8186f);box-shadow:0 6px 18px #a4086b55;font:13px Tahoma,"Segoe UI",sans-serif;color:#5a1a40;pointer-events:auto;animation:msn-sobe .45s cubic-bezier(.2,1.2,.4,1) both}
+.msn-toast.is-saindo{animation:msn-desce .35s ease-in both}
+.msn-toast header{display:flex;align-items:center;gap:6px;padding:5px 6px 5px 8px;border-radius:9px 9px 0 0;background:linear-gradient(#ffe3f1,#ffc4e1);border-bottom:1px solid #f3a6cb}
+.msn-toast header strong{flex:1;font-size:13px;color:#5a1a40}
+.msn-toast-ico{width:20px;height:20px;background:url(/assets/icones/messenger.svg) center/contain no-repeat}
+.msn-toast button{all:unset;cursor:pointer}
+.msn-toast header button{width:20px;height:20px;display:grid;place-items:center;border-radius:4px;color:#e41486;font:700 18px/1 Tahoma,sans-serif}
+.msn-toast header button:hover{background:#fff8}
+.msn-toast .msn-toast-corpo{display:flex!important;cursor:pointer;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:10px 12px;background:linear-gradient(#ffe9f4,#ffd6ea)}
+.msn-toast-corpo img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#fb0790;border:3px solid #fff;box-shadow:0 0 0 2px #e8609f}
+.msn-toast-corpo span{font-size:13.5px;line-height:1.35}.msn-toast-corpo b{display:block;font-size:20px;color:#5a1a40}
+.msn-toast-pe{position:relative;display:flex;justify-content:flex-end;padding:2px 10px 6px;border-radius:0 0 9px 9px;background:#ffd6ea}
+.msn-toast-pe>button{color:#c8186f;font-size:12.5px;text-decoration:underline}
+.msn-toast-menu{position:absolute;right:6px;bottom:100%;display:grid;background:#fff;border:1px solid #e8609f;border-radius:6px;box-shadow:0 4px 10px #0003;overflow:hidden}
+.msn-toast-menu[hidden]{display:none}
+.msn-toast-menu button{padding:6px 12px;font-size:12.5px;color:#5a1a40}.msn-toast-menu button:hover{background:#ffe3f1}
+@keyframes msn-sobe{from{transform:translateY(120%);opacity:0}to{transform:none;opacity:1}}
+@keyframes msn-desce{to{transform:translateY(40%);opacity:0}}
+@media (prefers-reduced-motion:reduce){.msn-toast,.msn-toast.is-saindo{animation-duration:.01s}}
+
+.msn-toast-corpo em{display:block;margin-top:2px;font-style:normal;font-size:12.5px;color:#5a1a40;overflow-wrap:anywhere}
+.msn-toast-corpo b+em{max-height:4.2em;overflow:hidden}
+.wk-layer.wk-full{z-index:300000}
+.wk-full .wk-midia{max-width:92vw;max-height:80vh}
+.wk-full .wk-big{font-size:clamp(120px,40vmin,340px)}
+.wk-full .wk-cai,.wk-full .wk-sobe,.wk-full .wk-raio{font-size:calc(34px*var(--s))}
+.wk-full .wk-texto{font-size:clamp(34px,9vmin,72px)}
+.wk-full .wk-midia{width:min(92vw,78vh);height:min(92vw,78vh);max-width:none;max-height:none;object-fit:contain;image-rendering:auto}
+.wk-full .wk-swf{width:92vw;height:78vh}
+.wk-layer.wk-full{background:radial-gradient(circle at 50% 45%,#ffffffcc,#ffd1eaa6 50%,#fb079033 85%)}

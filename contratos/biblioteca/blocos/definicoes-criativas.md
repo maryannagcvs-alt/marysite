@@ -1,0 +1,11 @@
+## [necessaria] Definições aplicáveis a revisões e aprovações
+- Para os fins deste instrumento, consideram-se:
+  - **Entregável**: cada peça, arquivo, texto, layout, roteiro, planejamento ou item listado no escopo, considerado individualmente, ainda que integre um conjunto (por exemplo, todos os slides de um carrossel formam um único entregável "carrossel").
+  - **Rodada de revisão**: um único conjunto consolidado de pedidos de ajuste, enviado de uma só vez pelo(a) CONTRATANTE, por escrito e pelo canal oficial, sobre uma mesma versão de um entregável. Pedidos enviados em partes sobre a mesma versão contam como uma única rodada se forem todos enviados dentro do prazo de aprovação; depois desse prazo, cada novo envio inicia nova rodada.
+  - **Correção de erro**: ajuste destinado a corrigir falha atribuível à CONTRATADA, como erro ortográfico, informação divergente do briefing aprovado ou do material fornecido, ou desconformidade com especificação técnica informada antes da produção. A correção de erro **não consome** rodada de revisão.
+  - **Mudança de briefing**: alteração, depois do início da produção, de informação, objetivo, público, oferta, preço, data, canal ou de qualquer premissa que tenha orientado a criação.
+  - **Alteração substancial**: pedido que modifique o conceito, a estrutura, o formato, a linha criativa ou a maior parte do conteúdo de um entregável já produzido conforme o briefing, ainda que apresentado como "ajuste".
+  - **Peça nova**: entregável não previsto no escopo, ou resultado de mudança de briefing ou de alteração substancial.
+- Cada entregável inclui **{{contrato.revisoes|2}} rodada(s) de revisão**, salvo número diferente indicado no Anexo de Escopo, Prazos e Valores. Rodadas não utilizadas não se acumulam para outros entregáveis nem geram crédito ou desconto.
+- A mudança de briefing, a alteração substancial e a peça nova **não são rodadas de revisão**: dependem de orçamento adicional aprovado por escrito antes da execução e podem alterar os prazos. Antes de executar, a CONTRATADA informará quando entender que um pedido se enquadra em uma dessas hipóteses, e o(a) CONTRATANTE poderá optar por manter a versão anterior.
+- Esgotadas as rodadas incluídas, novos ajustes sobre o mesmo entregável serão orçados à parte, e o(a) CONTRATANTE poderá aprovar a versão vigente ou contratar a rodada adicional.

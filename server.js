@@ -1,0 +1,154 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { openDatabase, newId, now } from './src/db.js';
+import { HttpError, sendJson, sendHtml, serveStatic, redirect, parseCookies } from './src/http.js';
+import { currentUser, destroySession, clearCookie } from './src/auth.js';
+import { handleApi } from './src/api.js';
+import { createPages } from './src/pages.js';
+import { createAssistentes } from './src/assistentes.js';
+import { createGoogle } from './src/google.js';
+import { createCoordenacao } from './src/coordenacao.js';
+import { createNegocios } from './src/negocios.js';
+import { createArquivo } from './src/arquivo.js';
+import { createJuridico } from './src/juridico.js';
+import { createWinks } from './src/winks.js';
+import { createLixeira } from './src/lixeira.js';
+import { createConquistas, CATALOGO_PADRAO } from './src/conquistas.js';
+import { createMembros } from './src/membros.js';
+import { createCriancas } from './src/criancas.js';
+import { createSocial } from './src/social.js';
+import { createCaderno } from './src/caderno.js';
+import { createPontos } from './src/pontos.js';
+import { createCity } from './src/city.js';
+import { createCinema } from './src/cinema.js';
+import { createMaryOs } from './src/mary-os.js';
+
+const root = import.meta.dirname;
+
+/** Coloca a galeria original no banco na primeira vez (fotos recuperadas do site antigo). */
+function seedGallery(db, dataDir) {
+  if (db.prepare('SELECT 1 FROM gallery LIMIT 1').get()) return;
+  const captionsFile = path.join(root, 'scripts', 'galeria-inicial.json');
+  const sourceDir = path.join(root, 'arquivos', 'galeria');
+  if (!fs.existsSync(captionsFile) || !fs.existsSync(sourceDir)) return;
+  const captions = JSON.parse(fs.readFileSync(captionsFile, 'utf8'));
+  fs.mkdirSync(path.join(dataDir, 'uploads', 'gallery'), { recursive: true });
+  let order = 0;
+  for (const [id, caption] of Object.entries(captions)) {
+    const src = path.join(sourceDir, id + '.png');
+    if (!fs.existsSync(src)) continue;
+    const album = caption === 'Mary Gonçalves' ? 'Mary' : 'Trabalhos';
+    const project = caption.startsWith('PortexCondo') ? 'portexcondo' : caption.startsWith('Rações e Pesca Freitas') ? 'social-media' : caption.startsWith('Adesivos da Mary') ? 'adesivos' : '';
+    const uploadId = newId();
+    // Link físico quando possível (não ocupa espaço extra); se não der, copia.
+    try { fs.linkSync(src, path.join(dataDir, 'uploads', 'gallery', uploadId)); } catch { fs.copyFileSync(src, path.join(dataDir, 'uploads', 'gallery', uploadId)); }
+    const at = new Date(Date.UTC(2026, 0, 1, 0, 0, order++)).toISOString();
+    db.prepare('INSERT INTO uploads (id, kind, owner, name, type, size, created_at) VALUES (?, ?, NULL, ?, ?, ?, ?)').run(uploadId, 'gallery', id + '.png', 'image/png', fs.statSync(src).size, at);
+    db.prepare('INSERT INTO gallery (id, album, project, caption, upload_id, created_at) VALUES (?, ?, ?, ?, ?, ?)').run(id, album, project, caption, uploadId, at);
+  }
+}
+
+export function createApp({ dataDir = path.join(root, 'data'), baseUrl, aiClient, googleFetch, asaasFetch, checarSite } = {}) {
+  const db = openDatabase(dataDir);
+  const membros = createMembros({ db, dataDir });
+  const criancas = createCriancas({ db, dataDir }); // Cantinho das Crianças (papel 'crianca')
+  seedGallery(db, dataDir);
+  const handlePage = createPages(path.join(root, 'views'));
+  const google = createGoogle({ db, dataDir, fetchImpl: googleFetch });
+  const coord = createCoordenacao(db);
+  const negocios = createNegocios({ db, dataDir, coord });
+  const arquivo = createArquivo({ db, dataDir, contratosDir: path.join(root, 'contratos'), negocios, coord });
+  const juridico = createJuridico({ db, dataDir, contratosDir: path.join(root, 'contratos'), arquivo, negocios, coord });
+  const lixeira = createLixeira({ db, dataDir });
+  const winks = createWinks({ db, dataDir, lixeira });
+  const conquistas = createConquistas({ db, arquivo: CATALOGO_PADRAO(root) });
+  const social = createSocial({ db, dataDir, lixeira, conquistas });
+  const caderno = createCaderno({ db, dataDir, lixeira, conquistas });
+  const pontos = createPontos({ db });
+  const city = createCity(db, dataDir, { aiClient });
+  const cinema = createCinema(db); // Cinema MA RY: aprovações dentro da The Mary City
+  const maryOs = createMaryOs(db, { coord, asaasFetch, dataDir, checarSite });
+  const assistentes = createAssistentes({ lixeira, winks, db, viewsDir: path.join(root, 'views'), promptsDir: path.join(root, 'prompts'), client: aiClient, google, coord, negocios });
+  const publicDir = path.join(root, 'public');
+  // em produção, scripts e estilos minificados (npm run build) têm prioridade; o resto vem de public/
+  const distDir = process.env.NODE_ENV === 'production' && fs.existsSync(path.join(root, 'dist')) ? path.join(root, 'dist') : null;
+
+  const server = http.createServer(async (req, res) => {
+    const secure = req.headers['x-forwarded-proto'] === 'https' || Boolean(req.socket.encrypted);
+    const host = req.headers.host || 'localhost';
+    const origin = baseUrl || `${secure ? 'https' : 'http'}://${host}`;
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'same-origin');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Content-Security-Policy', "default-src 'self'; frame-src 'self' https://www.youtube-nocookie.com https://open.spotify.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.giphy.com; media-src 'self'; connect-src 'self' https://api.giphy.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+    const url = new URL(req.url, 'http://local');
+    const isApi = url.pathname.startsWith('/api/');
+    try {
+      // Proteção contra envio de formulários a partir de outros sites
+      if (!['GET', 'HEAD'].includes(req.method) && url.pathname !== '/api/asaas/webhook') { // o webhook do Asaas é validado pelo token próprio
+        const from = req.headers.origin;
+        let fromHost = ''; try { fromHost = new URL(from).host; } catch {}
+        if (!from || fromHost !== host) throw new HttpError(403, 'Origem não permitida.');
+      }
+      const sessao = currentUser(db, req);
+      // modo "ver como visitante": só a administradora liga; enquanto ligado, o site a trata como visitante (só tira permissões)
+      if (url.pathname === '/api/visitante/entrar' && req.method === 'POST') {
+        if (sessao?.role !== 'admin') throw new HttpError(403, 'Só a administradora pode usar o modo visitante.');
+        res.setHeader('Set-Cookie', 'mary_visitante=1; Path=/; SameSite=Lax' + (secure ? '; Secure' : ''));
+        return sendJson(res, 200, { ok: true });
+      }
+      if (url.pathname === '/api/visitante/sair' && req.method === 'POST') {
+        res.setHeader('Set-Cookie', 'mary_visitante=; Path=/; Max-Age=0; SameSite=Lax' + (secure ? '; Secure' : ''));
+        return sendJson(res, 200, { ok: true });
+      }
+      const comoVisitante = sessao?.role === 'admin' && parseCookies(req).mary_visitante === '1';
+      // conta infantil: só /criancas, /assets e /api/criancas/* (o resto da API responde 403; páginas voltam para /criancas)
+      if (sessao?.role === 'crianca' && criancas.bloquear({ url, res })) return;
+      // contas de membro só valem nas rotas novas; no resto do site o membro é visitante
+      const user = comoVisitante ? null : membros.filtrar(sessao, url.pathname);
+      if (sessao?.role === 'membro' && url.pathname === '/cliente') return redirect(res, '/?conta=1');
+      const ip = (process.env.TRUST_PROXY ? String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() : '') || req.socket.remoteAddress || '';
+      const ctx = { db, req, res, user, url, dataDir, ip, secure, baseUrl: origin, assistentes, google, negocios, arquivo, juridico, winks, lixeira, conquistas, membros, social, caderno, pontos };
+
+      if (await maryOs.asaasWebhook(ctx) !== false) return;
+      if (await criancas.handle(ctx) !== false) return;
+      if (await maryOs.handle(ctx) !== false) return;
+      if (await city.handle(ctx) !== false) return;
+      if (await cinema.handle(ctx) !== false) return;
+      if (isApi) return await handleApi(ctx);
+      if (url.pathname === '/google/retorno') {
+        if (user?.role !== 'admin') return redirect(res, '/cliente');
+        if (url.searchParams.get('error')) return redirect(res, '/cliente?painel=1&google=cancelado');
+        await google.finish(user, { code: url.searchParams.get('code'), state: url.searchParams.get('state') }, origin);
+        return redirect(res, '/cliente?painel=1&google=conectado');
+      }
+      if (url.pathname === '/sair') { destroySession(db, req); return redirect(res, '/?ate-logo=1', { 'Set-Cookie': clearCookie(secure) }); }
+      // ícone da aba para navegadores que procuram /favicon.ico (o "m" da logo)
+      if (['GET', 'HEAD'].includes(req.method) && url.pathname === '/favicon.ico' && serveStatic(req, res, publicDir, '/assets/favicon-32.png')) return;
+      if (['GET', 'HEAD'].includes(req.method) && (url.pathname.startsWith('/assets/') || url.pathname === '/manifest.webmanifest')) {
+        if (distDir && /\.(js|css)$/.test(url.pathname) && serveStatic(req, res, distDir, url.pathname)) return;
+        if (serveStatic(req, res, publicDir, url.pathname)) return;
+      }
+      if (await winks.pagina(ctx) !== false) return;
+      if (await handlePage(ctx) !== false) return;
+      sendHtml(res, 404, '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/assets/site.css"><main class="card" style="margin:3rem auto;max-width:30rem;padding:2rem;text-align:center"><h1>Página não encontrada</h1><p>Esse scrap se perdeu na internet. 💔</p><a href="/">Voltar ao perfil</a></main>');
+    } catch (error) {
+      const status = error instanceof HttpError ? error.status : 500;
+      if (status === 500) console.error(error);
+      const message = status === 500 ? 'Algo deu errado. Tente novamente.' : error.message;
+      if (res.headersSent) return res.end();
+      if (isApi || req.headers['content-type']?.includes('json')) sendJson(res, status, { error: message });
+      else sendHtml(res, status, `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/assets/site.css"><main class="card" style="margin:3rem auto;max-width:30rem;padding:2rem;text-align:center"><h1>Ops!</h1><p>${message.replace(/[<>&]/g, '')}</p><a href="javascript:history.back()">Voltar</a></main>`);
+    }
+  });
+  return { server, db };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
+  const port = Number(process.env.PORT || 3000);
+  const { server } = createApp({ dataDir: path.resolve(root, process.env.DATA_DIR || 'data'), baseUrl: process.env.BASE_URL });
+  server.listen(port, () => console.log(`MA RY no ar em http://localhost:${port}`));
+}
+
+export { now };

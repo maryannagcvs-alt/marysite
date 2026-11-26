@@ -1,0 +1,51 @@
+{
+  "id": "briefing_site_software",
+  "label": "Briefing Site Software",
+  "version": "1.0",
+  "audience": "cliente",
+  "requires_authentication": true,
+  "fields": [
+    {
+      "key": "problema",
+      "label": "Problema que o projeto precisa resolver",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "usuarios",
+      "label": "Quem vai utilizar?",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "funcoes",
+      "label": "Funcionalidades indispensáveis",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "integracoes",
+      "label": "Integrações necessárias",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "seguranca",
+      "label": "Requisitos de segurança e acesso",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "aceite",
+      "label": "Como saberemos que funciona?",
+      "type": "textarea",
+      "required": true
+    }
+  ],
+  "submit": {
+    "action": "create_or_update_record",
+    "record_type": "briefing_site_software",
+    "requires_permission": true,
+    "audit": true
+  }
+}

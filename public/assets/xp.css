@@ -1,0 +1,314 @@
+/* Fonte Glacial Indifference (licença SIL OFL). Coloque os arquivos em public/assets/fonts/ para ativar. */
+@font-face{font-family:"Glacial Indifference";src:url(/assets/fonts/GlacialIndifference-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"Glacial Indifference";src:url(/assets/fonts/GlacialIndifference-Regular.otf) format("opentype");font-weight:400;font-display:swap}
+/* ===== MA RY XP · camada visual da Área do Cliente ===== */
+
+/* Menu e barra sempre por cima das janelas */
+.client-os .xp-taskbar{z-index:99990}
+.client-os .xp-start-menu{z-index:99995}
+.xp-wallpaper-label{display:none}
+
+/* ---------- Menu Iniciar ---------- */
+.client-os .xp-start-menu.xp-start-xp{left:0;bottom:48px;width:min(440px,100vw);max-height:calc(100dvh - 56px);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;flex-wrap:nowrap;padding:0;background:#fff;border:1px solid #0b3a9c;border-radius:8px 8px 0 0;box-shadow:3px 3px 10px #0007;overflow:hidden;font-family:Tahoma,Verdana,sans-serif}
+.xp-start-xp .xp-start-top{display:flex;align-items:center;gap:.7rem;padding:.55rem .7rem;background:linear-gradient(#1f6fe0,#1659c9 8%,#2b74e3 70%,#1c5fd0);border-bottom:2px solid #f59a35;color:#fff;text-shadow:1px 1px 1px #0b2e74}
+.xp-start-photo{width:48px;height:48px;flex:none;border:2px solid #fff;border-radius:4px;background:#feffc7 center/cover no-repeat;box-shadow:0 1px 3px #0006;display:grid;place-items:center;color:#b03d9f;font:bold 1.5rem Georgia,serif;overflow:hidden}
+.xp-start-photo img{width:100%;height:100%;object-fit:cover}
+.xp-start-who{display:grid;min-width:0}
+.xp-start-who strong{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xp-start-who small{opacity:.85;font-size:.72rem}
+.xp-start-brand{margin-left:auto;height:22px;width:auto;max-width:90px;object-fit:contain;filter:drop-shadow(0 1px 1px #0005)}
+.xp-start-body{display:grid;grid-template-columns:1fr 1fr;min-height:0;overflow:auto}
+.xp-start-left{background:#fff;padding:.35rem}
+.xp-start-right{background:#d3e5fa;border-left:1px solid #95bdee;padding:.35rem}
+.client-os .xp-start-xp .xp-start-body button,.client-os .xp-start-xp .xp-start-body a{display:flex;align-items:center;gap:.5rem;width:100%;min-height:38px;margin:0;padding:.25rem .4rem;background:transparent;border:0;border-radius:0;box-shadow:none;color:#000;text-align:left;text-decoration:none;font:400 .82rem Tahoma,Verdana,sans-serif;text-shadow:none}
+.client-os .xp-start-xp .xp-start-left button span b{display:block;font-weight:700}
+.client-os .xp-start-xp .xp-start-left button span small{display:block;color:#6d6d6d;font-size:.7rem}
+.client-os .xp-start-xp .xp-start-right button,.client-os .xp-start-xp .xp-start-right a{color:#0a246a;font-weight:700}
+.client-os .xp-start-xp .xp-start-body button:hover,.client-os .xp-start-xp .xp-start-body a:hover,.client-os .xp-start-xp .xp-start-body button:focus-visible,.client-os .xp-start-xp .xp-start-body a:focus-visible{background:#316ac5;color:#fff;outline:none}
+.client-os .xp-start-xp .xp-start-body button:hover small,.client-os .xp-start-xp .xp-start-body button:focus-visible small{color:#e3ecff}
+.xp-start-sep{height:1px;margin:.3rem .2rem;background:linear-gradient(90deg,transparent,#c2c2c2,transparent)}
+.xp-start-right .xp-start-sep{background:linear-gradient(90deg,transparent,#8fb3e5,transparent)}
+.xp-ico{width:28px;height:28px;flex:none}
+.xp-start-right .xp-ico{width:24px;height:24px}
+.xp-start-bottom{display:flex;justify-content:flex-end;gap:.4rem;padding:.4rem .6rem;background:linear-gradient(#2b74e3,#1659c9 60%,#1c5fd0);border-top:1px solid #0b3a9c}
+.client-os .xp-start-xp .xp-start-bottom a,.client-os .xp-start-xp .xp-start-bottom button{display:flex;align-items:center;gap:.35rem;width:auto;min-height:30px;margin:0;padding:.15rem .45rem;background:transparent;border:0;box-shadow:none;color:#fff;font:400 .8rem Tahoma,Verdana,sans-serif;text-decoration:none;text-shadow:1px 1px #0b2e74;border-radius:3px}
+.client-os .xp-start-xp .xp-start-bottom a:hover,.client-os .xp-start-xp .xp-start-bottom button:hover{background:#ffffff2e}
+.xp-power{width:22px;height:22px;border-radius:4px;display:grid;place-items:center;border:1px solid #fff;color:#fff;font-weight:700;box-shadow:inset 0 1px #fff8}
+.xp-power.logoff{background:linear-gradient(#f9d36a,#e3a311)}
+.xp-power.off{background:linear-gradient(#f7836a,#d6371b)}
+@media (max-width:560px){.xp-start-body{grid-template-columns:1fr}.xp-start-right{border-left:0;border-top:1px solid #95bdee}.client-os .xp-start-menu.xp-start-xp{max-height:calc(100dvh - 52px)}}
+
+/* ---------- Janela Propriedades (Personalizar) ---------- */
+.client-os .xp-personalize{top:12px;width:min(520px,96vw)!important;max-height:calc(100dvh - 72px)!important;display:flex;flex-direction:column}
+.client-os .xp-personalize .xp-window-content{display:flex;flex-direction:column;height:auto!important;max-height:none!important;min-height:0;flex:1;overflow:hidden;padding:.6rem;background:#ece9d8;font:400 .8rem Tahoma,Verdana,sans-serif;color:#000}
+.xp-tabs{display:flex;gap:2px;padding-left:4px;flex:none}
+.xp-tabs button{padding:.25rem .7rem!important;min-height:0!important;width:auto!important;background:linear-gradient(#fff,#ecebe5)!important;color:#000!important;border:1px solid #919b9c!important;border-bottom:0!important;border-radius:3px 3px 0 0!important;box-shadow:none!important;font:400 .8rem Tahoma,Verdana,sans-serif!important;position:relative;top:1px}
+.xp-tabs button[aria-selected=true]{background:#fcfcfe!important;border-top:2px solid #f9a43a!important;z-index:1;padding-bottom:.35rem!important}
+.xp-tabpanel{flex:1;min-height:0;overflow:auto;background:#fcfcfe;border:1px solid #919b9c;padding:.7rem}
+.xp-tabpanel[hidden]{display:none}
+.xp-dialog-buttons{display:flex;justify-content:flex-end;gap:.4rem;padding-top:.5rem;flex:none}
+.xp-btn,.client-os .xp-personalize .xp-btn{min-width:75px;padding:.2rem .7rem!important;background:linear-gradient(#fff,#ecebe6 86%,#d6d0c5)!important;color:#000!important;border:1px solid #003c74!important;border-radius:3px!important;box-shadow:none!important;font:400 .8rem Tahoma,Verdana,sans-serif!important;cursor:pointer}
+.xp-btn:hover{box-shadow:inset 0 0 0 2px #f9b54a!important}
+.xp-btn:disabled{color:#a5a5a5!important;border-color:#c9c7ba!important}
+.xp-monitor{width:180px;margin:0 auto .7rem;padding:9px 9px 18px;background:linear-gradient(#e9e7e0,#c9c5b8);border:1px solid #8d8a80;border-radius:6px;position:relative}
+.xp-monitor::after{content:"";position:absolute;left:50%;bottom:-12px;width:60px;height:12px;transform:translateX(-50%);background:linear-gradient(#c9c5b8,#a9a598);border-radius:0 0 6px 6px}
+.xp-monitor-screen{height:110px;border:1px solid #333;background-color:#000;background-position:center;background-repeat:no-repeat;background-size:cover}
+.xp-group{border:1px solid #d0d0bf;border-radius:4px;padding:.5rem;margin:0 0 .6rem}
+.xp-group>legend{padding:0 .3rem;color:#0046d5}
+.wp-category{margin:.3rem 0 .15rem;font-weight:700;color:#0046d5}
+.wp-category small{font-weight:400;color:#555}
+.wp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:.35rem}
+.wp-list label{display:grid;gap:.2rem;margin:0;font-size:.74rem;cursor:pointer}
+.wp-list input{position:absolute;opacity:0;pointer-events:none}
+.wp-list .wallpaper-sample{height:56px;border:2px solid #fff;box-shadow:0 0 0 1px #919b9c}
+.wp-list input:checked+.wallpaper-sample{box-shadow:0 0 0 2px #316ac5}
+.wp-list input:focus-visible+.wallpaper-sample{outline:2px dotted #000;outline-offset:2px}
+.wp-upload{display:grid;gap:.4rem}
+.wp-upload input[type=file]{font-size:.75rem;max-width:100%}
+.wp-fit{display:flex;flex-wrap:wrap;gap:.6rem}
+.wp-fit label{display:flex;gap:.25rem;align-items:center;margin:0}
+.client-os .xp-personalize input[type=radio]{width:auto!important;margin:0!important;box-shadow:none!important;accent-color:#316ac5}
+.client-os .xp-personalize .cursor-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));max-height:none;border:0;padding:0}
+.client-os .xp-personalize .cursor-choices legend{display:none}
+.client-os .xp-personalize .cursor-choices label{padding:.3rem .4rem;font-size:.78rem}
+.client-os .xp-personalize .theme-toolbar{background:transparent;border:0;box-shadow:none;padding:0;margin:0}
+#personalize-status{min-height:1.2em;margin:.3rem 0 0;font-size:.75rem}
+
+/* ---------- Fundos (todos desenhados em CSS, sem imagens de terceiros) ---------- */
+.client-os .portal.xp-desktop[data-wallpaper="xp-azul"],.wallpaper-xp-azul{background:radial-gradient(ellipse 120% 60% at 20% 110%,#2f8f2f 0 45%,transparent 46%),radial-gradient(circle at 75% 25%,#ffffffaa 0 4%,transparent 18%),linear-gradient(#0a4bb8,#3b8af0 55%,#a7d4ff)}
+.client-os .portal.xp-desktop[data-wallpaper="xp-entardecer"],.wallpaper-xp-entardecer{background:radial-gradient(circle at 50% 78%,#ffd977 0 7%,#ff9b4e 13%,transparent 30%),linear-gradient(#20306e,#7c3f8f 40%,#f27b5c 70%,#ffcf7a 78%,#2d4b2a 79%,#1d3320)}
+.client-os .portal.xp-desktop[data-wallpaper="pink-coracoes"],.wallpaper-pink-coracoes{background:radial-gradient(circle at 25% 25%,#fb079055 0 6px,transparent 7px) 0 0/48px 48px,radial-gradient(circle at 75% 75%,#b03d9f44 0 5px,transparent 6px) 0 0/48px 48px,linear-gradient(160deg,#ffe0f0,#ffc2e2)}
+.client-os .portal.xp-desktop[data-wallpaper="pink-glitter"],.wallpaper-pink-glitter{background:radial-gradient(circle,#fff 0 1px,transparent 2px) 0 0/22px 22px,radial-gradient(circle,#ffe9f6 0 1px,transparent 2px) 11px 11px/22px 22px,linear-gradient(135deg,#fb0790,#b03d9f 60%,#5b1f6e)}
+.client-os .portal.xp-desktop[data-wallpaper="nostalgia-sabado"],.wallpaper-nostalgia-sabado{background:radial-gradient(circle,#00000022 0 2px,transparent 3px) 0 0/12px 12px,conic-gradient(from 0deg at 70% 40%,#ffe14d 0 30deg,#ff8a3d 0 60deg,#ffe14d 0 90deg,#ff8a3d 0 120deg,#ffe14d 0 150deg,#ff8a3d 0 180deg,#ffe14d 0 210deg,#ff8a3d 0 240deg,#ffe14d 0 270deg,#ff8a3d 0 300deg,#ffe14d 0 330deg,#ff8a3d 0)}
+.client-os .portal.xp-desktop[data-wallpaper="nostalgia-fita"],.wallpaper-nostalgia-fita{background:repeating-linear-gradient(0deg,#0000 0 3px,#0001 3px 4px),linear-gradient(90deg,#2b2b9b,#2b2b9b 20%,#e6375f 20% 40%,#f6b730 40% 60%,#2fb3a0 60% 80%,#7d3fbf 80%)}
+.client-os .portal.xp-desktop[data-wallpaper="games-8bit"],.wallpaper-games-8bit{background:conic-gradient(#ffffff14 25%,transparent 0 50%,#ffffff14 0 75%,transparent 0) 0 0/32px 32px,linear-gradient(#5c94fc 0 78%,#c84c0c 78% 80%,#e09050 80%)}
+.client-os .portal.xp-desktop[data-wallpaper="games-arcade"],.wallpaper-games-arcade{background:linear-gradient(transparent 60%,#ff2fd822 60%),repeating-linear-gradient(90deg,transparent 0 46px,#ff2fd8aa 46px 48px),repeating-linear-gradient(0deg,transparent 0 30px,#21e6ffaa 30px 32px),radial-gradient(circle at 50% 58%,#ffb341 0 12%,#ff2fd8 22%,transparent 34%),linear-gradient(#120025,#3a0a5c 58%,#120025)}
+.client-os .portal.xp-desktop[data-wallpaper="custom"]{background-color:#004e98;background-image:var(--wp-url);background-position:center;background-repeat:no-repeat;background-size:cover}
+.client-os .portal.xp-desktop[data-wallpaper="custom"][data-fit="fit"]{background-size:contain}
+.client-os .portal.xp-desktop[data-wallpaper="custom"][data-fit="center"]{background-size:auto}
+.client-os .portal.xp-desktop[data-wallpaper="custom"][data-fit="tile"]{background-size:auto;background-repeat:repeat;background-position:0 0}
+
+/* ---------- Boas-vindas e desligar ---------- */
+.xp-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;color:#fff;font-family:Tahoma,Verdana,sans-serif;animation:xp-fade .35s ease}
+.xp-welcome{background:radial-gradient(circle,#fff 0 1.2px,transparent 2px) 0 0/26px 26px,radial-gradient(circle,#ffe9f6 0 1px,transparent 1.8px) 13px 13px/26px 26px,radial-gradient(circle at 50% 40%,#ff7cc0,#fb0790 45%,#b03d9f 80%,#6b1c54);animation:xp-fade .35s ease,glitter-drift 6s linear infinite}
+.xp-welcome::before,.xp-welcome::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#fff 0 1.5px,transparent 2.5px) 0 0/90px 90px,radial-gradient(circle,#fff8 0 1px,transparent 2px) 45px 30px/70px 70px;animation:glitter-twinkle 1.2s ease-in-out infinite alternate}
+.xp-welcome::after{background-position:30px 60px,10px 10px;animation-delay:.6s}
+.xp-welcome-inner{position:relative;z-index:1}
+.xp-welcome-inner p{color:#fff;text-shadow:0 2px 6px #6b1c5499}
+.xp-welcome .xp-logo-stage img{filter:brightness(0) invert(1) drop-shadow(0 0 8px #fff) drop-shadow(0 2px 6px #6b1c5488)}
+@keyframes glitter-drift{to{background-position:0 26px,13px 39px,0 0}}
+@keyframes glitter-twinkle{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.xp-welcome,.xp-welcome::before,.xp-welcome::after{animation:none}}
+.xp-welcome-inner{display:grid;justify-items:center;gap:1rem;text-align:center;padding:1rem}
+.xp-welcome-inner img{width:min(260px,60vw);height:auto;filter:drop-shadow(0 3px 6px #0006)}
+.xp-welcome-inner p{font:italic 700 clamp(1.6rem,5vw,2.6rem) Tahoma,Verdana,sans-serif;margin:0;text-shadow:2px 2px 3px #0005}
+.xp-shutdown{background:#0007}
+.xp-shutdown-box{width:min(320px,92vw);background:#5a7edc;border:1px solid #00309c;border-radius:6px;overflow:hidden;box-shadow:0 8px 20px #0008}
+.xp-shutdown-box header{display:flex;align-items:center;justify-content:space-between;padding:.6rem .8rem;background:#00309c;font-size:1rem}
+.xp-shutdown-box header img{height:20px;width:auto}
+.xp-shutdown-box .choices{display:flex;justify-content:space-around;padding:1.2rem .5rem}
+.xp-shutdown-box .choices button{display:grid;justify-items:center;gap:.35rem;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;font:400 .8rem Tahoma,Verdana,sans-serif!important;cursor:pointer;width:auto!important}
+.xp-shutdown-box .choices .xp-power{width:38px;height:38px;font-size:1.2rem;border-radius:6px}
+.xp-shutdown-box footer{display:flex;justify-content:flex-end;padding:.5rem .8rem;background:#00309c}
+.xp-bye{background:#5a7edc;font:700 clamp(1.2rem,4vw,1.8rem) Tahoma,Verdana,sans-serif}
+@keyframes xp-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.xp-overlay{animation:none}}
+
+/* ---------- Ajuda e perfil ---------- */
+.client-os .xp-help{z-index:5;top:12%;left:50%;transform:translateX(-50%);width:min(520px,94vw)}
+.client-os .xp-profile{z-index:5;top:10%;left:50%;transform:translateX(-50%);width:min(460px,94vw)}
+.xp-avatar-preview{width:72px;height:72px;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 1px #919b9c;background:#feffc7 center/cover;display:grid;place-items:center;color:#b03d9f;font:bold 2rem Georgia,serif}
+.xp-avatar-row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+/* Animação da logo no primeiro login */
+.xp-overlay.is-leaving{opacity:0;transition:opacity .35s}
+.xp-logo-stage{position:relative;display:grid;place-items:center}
+.xp-welcome.is-first .xp-logo-stage img{animation:mary-logo-in 1.4s cubic-bezier(.2,1.4,.4,1) both}
+.xp-welcome.is-first p{animation:mary-text-in .6s 1.1s ease both}
+.xp-welcome.is-first small{font-size:1rem;opacity:.9;animation:mary-text-in .6s 1.5s ease both}
+.xp-logo-stage i{position:absolute;width:14px;height:14px;background:#feffc7;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;animation:mary-spark 1.2s 1s ease-out both}
+.xp-logo-stage i:nth-of-type(1){top:-10%;left:5%}.xp-logo-stage i:nth-of-type(2){top:0;right:0;animation-delay:1.15s}.xp-logo-stage i:nth-of-type(3){bottom:-5%;left:20%;animation-delay:1.3s;background:#fb0790}
+.xp-logo-stage i:nth-of-type(4){bottom:0;right:12%;animation-delay:1.2s}.xp-logo-stage i:nth-of-type(5){top:40%;left:-12%;animation-delay:1.4s;background:#fff}.xp-logo-stage i:nth-of-type(6){top:35%;right:-12%;animation-delay:1.05s;background:#fb0790}
+@keyframes mary-logo-in{0%{opacity:0;transform:scale(.2) rotate(-14deg)}60%{opacity:1;transform:scale(1.12) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes mary-text-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes mary-spark{0%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1;transform:scale(1.6) rotate(90deg)}100%{opacity:0;transform:scale(.4) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){.xp-welcome.is-first .xp-logo-stage img,.xp-welcome.is-first p,.xp-welcome.is-first small,.xp-logo-stage i{animation:none;opacity:1}.xp-logo-stage i{display:none}}
+.xp-logo-stage img{width:min(380px,72vw)!important;height:auto}
+/* Logo fixa na área de trabalho: canto superior direito, grande, atrás das janelas */
+.xp-desktop-brand{position:absolute;z-index:1;top:clamp(16px,4vh,44px);right:clamp(16px,4vw,56px);display:grid;justify-items:center;text-align:center;gap:.5rem;pointer-events:none;user-select:none}
+.xp-desktop-brand img{width:clamp(220px,30vw,460px);height:auto;filter:none}
+.xp-desktop-brand span{padding:0;background:none;color:#fff;font:700 clamp(1.25rem,2.4vw,2.2rem)/1.1 "Glacial Indifference","Century Gothic","Futura","Avenir Next",Avenir,"Trebuchet MS",sans-serif;letter-spacing:.06em;text-shadow:0 1px 3px #0007,0 0 1px #0005}
+@media (max-width:560px){.xp-desktop-brand{top:10px;right:10px}.xp-desktop-brand img{width:170px}.xp-desktop-brand span{font-size:.7rem;letter-spacing:.12em}}
+/* Ícones da área de trabalho no estilo XP */
+.client-os .xp-desktop-icons{gap:.9rem;width:96px;top:1.1rem;left:.6rem;z-index:2}
+.client-os .xp-shortcut{display:grid;justify-items:center;gap:.25rem;width:92px;padding:.35rem .2rem;background:none!important;border:1px solid transparent!important;border-radius:3px;box-shadow:none!important;color:#fff!important;text-decoration:none;cursor:pointer}
+.client-os .xp-shortcut .xp-desk-ico{width:48px;height:48px;filter:drop-shadow(1px 2px 1px #0005)}
+.client-os .xp-shortcut>span{padding:1px 3px;font:400 12px/1.25 Tahoma,Verdana,sans-serif!important;color:#fff!important;text-align:center;text-shadow:1px 1px 1px #000,0 0 3px #000a;border-radius:2px}
+.client-os .xp-shortcut:hover>span,.client-os .xp-shortcut:focus-visible>span{background:#316ac5;text-shadow:none}
+.client-os .xp-shortcut:hover .xp-desk-ico,.client-os .xp-shortcut:focus-visible .xp-desk-ico{filter:drop-shadow(1px 2px 1px #0005) brightness(.85) sepia(.3) hue-rotate(180deg) saturate(2)}
+.client-os .xp-shortcut:focus-visible{outline:1px dotted #fff;outline-offset:1px}
+/* Tela de logoff (estilo XP) */
+.xp-logoff{background:linear-gradient(#00309c 0 9%,#ffa84a 9% calc(9% + 2px),#5a7edc calc(9% + 2px) 91%,#ffa84a 91% calc(91% + 2px),#00309c calc(91% + 2px))}
+.xp-logoff-inner{display:grid;justify-items:center;gap:.6rem;text-align:center;padding:1rem}
+.xp-logoff-inner img{width:min(300px,60vw);height:auto}
+.xp-logoff-title{margin:.4rem 0 0;font:italic 700 clamp(1.5rem,4.5vw,2.4rem) Tahoma,Verdana,sans-serif;text-shadow:2px 2px 3px #0005}
+.xp-logoff-step{margin:0;font-size:1rem;opacity:.9}
+
+/* Barra de tarefas e menu Iniciar com a cor escolhida pelo cliente */
+.client-os .xp-desktop[data-taskbar] .xp-taskbar{background:linear-gradient(var(--xp-taskbar-light),var(--xp-taskbar) 55%,var(--xp-taskbar-dark))!important;border-top-color:var(--xp-taskbar-light)!important}
+.client-os .xp-desktop[data-taskbar] .xp-taskbar .xp-task-windows button{background:linear-gradient(#ffffff40,transparent 50%),var(--xp-taskbar-dark)!important;color:var(--xp-taskbar-ink)!important;border-color:var(--xp-taskbar-dark)!important}
+.client-os .xp-desktop[data-taskbar] .xp-clock{color:var(--xp-taskbar-ink)}
+.client-os .xp-desktop[data-taskbar] .xp-start-xp .xp-start-top,.client-os .xp-desktop[data-taskbar] .xp-start-xp .xp-start-bottom{background:linear-gradient(var(--xp-taskbar-light),var(--xp-taskbar) 60%,var(--xp-taskbar-dark))!important}
+.client-os .xp-desktop[data-taskbar] .xp-start-xp .xp-start-top,.client-os .xp-desktop[data-taskbar] .xp-start-xp .xp-start-bottom a,.client-os .xp-desktop[data-taskbar] .xp-start-xp .xp-start-bottom button{color:var(--xp-taskbar-ink)!important}
+.client-os .xp-desktop[data-taskbar] .xp-start-xp{border-color:var(--xp-taskbar-dark)}
+/* Logo da área de trabalho com cor personalizada (a forma vem da logo transparente) */
+.xp-brand-logo{display:block;width:clamp(220px,30vw,460px);aspect-ratio:2172/724;background-color:var(--brand-color,#E0006A);-webkit-mask:url(/assets/ma-ry-logo-transparente.png) center/contain no-repeat;mask:url(/assets/ma-ry-logo-transparente.png) center/contain no-repeat}
+.xp-desktop-brand .xp-brand-text{color:var(--brand-text-color,#fff)!important}
+.brand-text-field{display:grid;gap:.25rem;margin:.4rem 0;font-weight:700}
+.brand-text-field input{padding:.3rem .4rem;border:1px solid #7f9db9;font:13px Tahoma,Verdana,sans-serif}
+/* Ícones arrastáveis */
+.client-os .xp-desktop-icons.is-free{display:block!important;position:absolute;inset:0 0 48px 0;width:auto;height:auto;pointer-events:none;background:none;padding:0;overflow:visible}
+.client-os .xp-desktop-icons.is-free .xp-shortcut{position:absolute;pointer-events:auto}
+.client-os .xp-shortcut.is-dragging{opacity:.75;z-index:3;cursor:grabbing}
+.client-os .xp-shortcut.is-dragging>span{background:#316ac5}
+@media (max-width:760px){.xp-brand-logo{width:150px}}
+.xp-desktop-brand .xp-brand-logo{background:var(--brand-color,#E0006A)!important;padding:0!important;text-shadow:none!important}
+/* Ícones em colunas, como no Windows, quando não cabem em uma só */
+@media (min-width:761px){
+  .client-os .xp-desktop-icons:not(.is-free){display:flex!important;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:.5rem .4rem;width:auto;height:calc(100% - 48px - 2.2rem)}
+}
+
+/* ===== Tema global da Área do Cliente (tokens) =====
+   A cor escolhida em "Personalizar" (ou o rosa oficial #FB0790 / #B03D9F, se nenhuma foi escolhida) pinta
+   janelas, títulos, botões, campos, avisos, calendário e os programas. Documentos assinados não mudam:
+   só a moldura do visualizador acompanha a cor. */
+.client-os{--tema:var(--xp-taskbar,#fb0790);--tema-claro:var(--xp-taskbar-light,#ff7cc3);--tema-escuro:var(--xp-taskbar-dark,#b03d9f);--tema-tinta:var(--xp-taskbar-ink,#ffffff);--tema-papel:#feffc7}
+.client-os .xp-window{border-color:var(--tema-escuro);box-shadow:0 0 0 3px color-mix(in srgb,var(--tema) 25%,#fff),0 13px 28px color-mix(in srgb,var(--tema-escuro) 45%,transparent)}
+.client-os .xp-window-bar{background:linear-gradient(#ffffff66 0%,transparent 40%),linear-gradient(var(--tema-claro),var(--tema) 55%,var(--tema-escuro))!important;color:var(--tema-tinta)!important;text-shadow:0 1px 1px #0005}
+.client-os .xp-window-bar button[data-xp-minimize],.client-os .xp-window-bar button[data-xp-maximize]{background:linear-gradient(#ffffff88,transparent 50%),var(--tema-escuro)!important;color:#fff}
+.client-os .xp-window-bar button:focus-visible{outline:2px solid var(--tema-papel);outline-offset:1px}
+.client-os .card h3.panel-title,.client-os .card h4.panel-title,.client-os .panel-title{background:linear-gradient(color-mix(in srgb,var(--tema) 14%,#fff),color-mix(in srgb,var(--tema) 30%,#fff));color:color-mix(in srgb,var(--tema-escuro) 85%,#000)}
+.client-os button.primary,.client-os .button.primary{background:linear-gradient(#ffffff66,transparent 60%),var(--tema)!important;color:var(--tema-tinta)!important;border-color:var(--tema-escuro)!important}
+.client-os .xp-window-content a{color:color-mix(in srgb,var(--tema-escuro) 85%,#000)}
+.client-os input:focus-visible,.client-os select:focus-visible,.client-os textarea:focus-visible{outline:2px solid var(--tema);outline-offset:1px;border-color:var(--tema-escuro)}
+.client-os button:focus-visible{outline:2px solid var(--tema);outline-offset:2px}
+.client-os .xp-bell-panel{border-color:var(--tema-escuro)}
+.client-os .os-win{border-color:var(--tema-escuro)}
+.client-os .os-win-bar{background:linear-gradient(var(--tema-claro),var(--tema) 55%,var(--tema-escuro));color:var(--tema-tinta)}
+.client-os .os-xp-lista{--xp-taskbar:var(--tema)}
+.client-os .os-cal{--xp-taskbar:var(--tema)}
+.client-os .xp-start-xp:not(.x) .xp-start-top,.client-os .xp-start-xp .xp-start-bottom{background:linear-gradient(var(--tema-claro),var(--tema) 55%,var(--tema-escuro))}
+.client-os .xp-start-xp{border-color:var(--tema-escuro)}
+.client-os .xp-start-right{background:color-mix(in srgb,var(--tema) 16%,#fff)}
+
+.xp-start-rotulo{margin:2px 0 0;padding:0 10px;color:color-mix(in srgb,var(--tema-escuro,#b03d9f) 80%,#000);font:700 10.5px Tahoma,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+/* barra de tarefas sem cor escolhida: rosa oficial da MA RY (igual ao site), não o azul do XP */
+.client-os .xp-desktop:not([data-taskbar]) .xp-taskbar{background:linear-gradient(#ffffff55,transparent 45%),linear-gradient(var(--tema-claro),var(--tema) 55%,var(--tema-escuro))!important;border-top-color:var(--tema-claro)!important}
+.client-os .xp-desktop:not([data-taskbar]) .xp-taskbar .xp-task-windows button{background:linear-gradient(#ffffff40,transparent 50%),var(--tema-escuro)!important;color:#fff!important}
+.client-os .xp-desktop:not([data-taskbar]) .xp-clock{color:#fff;background:#00000018}
+/* conteúdo das janelas (cartões, listas, contratos, tarefas) também acompanha o tema */
+.client-os .xp-window{background:color-mix(in srgb,var(--tema) 5%,#fff)}
+.client-os .card,.client-os details,.client-os .task,.client-os .lane,.client-os .contract-stat,.client-os .contract-item,.client-os .reward-badge,.client-os .palette-row{background:color-mix(in srgb,var(--tema) 4%,#fff);border-color:color-mix(in srgb,var(--tema) 35%,#fff);box-shadow:inset 0 1px #fff,0 1px 2px color-mix(in srgb,var(--tema-escuro) 25%,transparent)}
+.client-os .xp-window-content h2,.client-os .xp-window-content h3{color:color-mix(in srgb,var(--tema-escuro) 85%,#000)}
+.client-os .xp-window-content button:not(.primary),.client-os .xp-window-content .button:not(.primary),.client-os .xp-window-content select{background:linear-gradient(#fff,color-mix(in srgb,var(--tema) 6%,#fff) 45%,color-mix(in srgb,var(--tema) 26%,#fff));border-color:color-mix(in srgb,var(--tema-escuro) 50%,#fff);color:color-mix(in srgb,var(--tema-escuro) 80%,#000)}
+.client-os .xp-window-content button:not(.primary):hover{background:linear-gradient(#fff,color-mix(in srgb,var(--tema) 14%,#fff) 45%,color-mix(in srgb,var(--tema) 40%,#fff))}
+
+/* ===== Mensagens Mary ↔ cliente (estilo messenger, acompanha o tema) ===== */
+.msg-chat{--m:var(--tema,#fb0790);--m2:var(--tema-escuro,#b03d9f);display:grid;gap:6px;margin:6px 0 12px;padding:6px;border:1px solid color-mix(in srgb,var(--m) 40%,#fff);border-radius:10px;background:linear-gradient(color-mix(in srgb,var(--m) 10%,#fff),#fff 60px)}
+.msg-topo{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:8px;background:linear-gradient(color-mix(in srgb,var(--m) 22%,#fff),color-mix(in srgb,var(--m) 8%,#fff))}
+.msg-topo img{width:38px;height:38px;object-fit:contain;border-radius:50%;background:#fff;border:2px solid var(--m)}
+.msg-topo b{display:block;color:color-mix(in srgb,var(--m2) 85%,#000);font:700 13px Tahoma,sans-serif}
+.msg-topo small{color:#6b5a66;font:11px Tahoma,sans-serif}
+.msg-lista{display:flex;flex-direction:column;gap:6px;min-height:160px;max-height:min(46vh,380px);overflow:auto;padding:8px;border:1px solid color-mix(in srgb,var(--m) 25%,#ddd);border-radius:6px;background:#fff}
+.msg-vazio{margin:auto;color:#8a7a86;font:12px Tahoma,sans-serif;text-align:center}
+.msg-dia{align-self:center;margin:4px 0;padding:1px 10px;border-radius:999px;background:color-mix(in srgb,var(--m) 12%,#fff);color:color-mix(in srgb,var(--m2) 80%,#000);font:11px Tahoma,sans-serif}
+.msg-bolha{max-width:min(78%,460px);padding:6px 10px 4px;border-radius:12px;font:12.5px/1.4 Tahoma,Verdana,sans-serif;box-shadow:0 1px 2px #0002}
+.msg-bolha b{display:block;font-size:11px;color:color-mix(in srgb,var(--m2) 85%,#000)}
+.msg-bolha p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#2a1a26}
+.msg-bolha small{display:block;text-align:right;color:#8a7a86;font-size:10px}
+.msg-bolha.is-outro{align-self:flex-start;background:#f6f3f7;border-bottom-left-radius:3px}
+.msg-bolha.is-meu{align-self:flex-end;background:color-mix(in srgb,var(--m) 16%,#fff);border-bottom-right-radius:3px}
+.msg-estado{color:color-mix(in srgb,var(--m2) 80%,#000)}
+.msg-img img{display:block;max-width:220px;max-height:180px;margin-top:4px;border-radius:6px;border:1px solid #ddd}
+.msg-doc{display:inline-block;margin-top:4px;padding:3px 8px;border-radius:6px;background:#fff;border:1px dashed var(--m);color:color-mix(in srgb,var(--m2) 85%,#000)}
+.msg-form{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:end}
+.msg-form textarea{resize:vertical;min-height:38px;font:12.5px Tahoma,sans-serif}
+.msg-anexo{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;border:1px solid color-mix(in srgb,var(--m2) 50%,#fff);background:#fff;font-size:16px;cursor:pointer}
+.msg-arquivo{grid-column:1/-1;font:11px Tahoma,sans-serif;color:#6b5a66}
+.msg-arquivo[hidden]{display:none}
+.msg-nota{margin:0;font:11px Tahoma,sans-serif;color:#8a7a86}
+.msg-sub{margin:10px 0 4px}
+@media (max-width:560px){.msg-bolha{max-width:92%}.msg-form{grid-template-columns:auto 1fr}.msg-form button{grid-column:1/-1}}
+/* caixa de entrada da Mary */
+.mi-inbox{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:8px;min-height:420px;padding:8px;font:12px Tahoma,sans-serif}
+.mi-inbox-lista{display:grid;align-content:start;gap:3px;overflow:auto;max-height:70vh}
+.mi-inbox-lista button{display:grid;gap:1px;text-align:left;padding:6px 8px;border-radius:6px;border:1px solid transparent;background:#fff;color:#2a1a26;cursor:pointer;font:12px Tahoma,sans-serif;box-shadow:none}
+.mi-inbox-lista button[aria-current="true"]{border-color:var(--tema,#fb0790);background:color-mix(in srgb,var(--tema,#fb0790) 10%,#fff)}
+.mi-inbox-lista b{display:flex;justify-content:space-between;gap:6px}
+.mi-inbox-lista small{color:#8a7a86;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi-badge{min-width:18px;padding:0 5px;border-radius:999px;background:#fb0790;color:#fff;font:700 10.5px Tahoma,sans-serif;text-align:center}
+@media (max-width:640px){.mi-inbox{grid-template-columns:1fr}.mi-inbox-lista{max-height:30vh}}
+.msg-anexo input[type=file]{display:none!important}
+
+/* administradora: os programas de gestão ficam nas pastas por área de "Todos os programas" (sem repetir na coluna da direita) */
+.os-admin-areas .xp-start-right [data-admin-only]{display:none!important}
+/* Meu Painel */
+.pa{display:grid;gap:10px;padding:10px;font:12px Tahoma,sans-serif;background:color-mix(in srgb,var(--tema,#fb0790) 4%,#fff)}
+.pa-topo{margin:0;color:#6b5a66;font-size:11px}
+.pa-erro{color:#c0182f}
+.pa-grupo h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;padding:4px 8px;border-radius:6px;background:linear-gradient(color-mix(in srgb,var(--tema,#fb0790) 16%,#fff),color-mix(in srgb,var(--tema,#fb0790) 30%,#fff));color:color-mix(in srgb,var(--tema-escuro,#b03d9f) 85%,#000);font:700 12.5px Tahoma,sans-serif}
+.pa-mover{display:flex;gap:2px}
+.pa-mover button{padding:0 6px;font:12px Tahoma,sans-serif;cursor:pointer}
+.pa-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.pa-w{display:grid;gap:1px;justify-items:start;padding:8px 10px;border:1px solid color-mix(in srgb,var(--tema,#fb0790) 30%,#ddd);border-radius:8px;background:#fff;text-align:left;cursor:pointer;box-shadow:0 1px 3px #0001}
+.pa-w:hover{border-color:var(--tema,#fb0790);box-shadow:0 2px 6px color-mix(in srgb,var(--tema,#fb0790) 30%,transparent)}
+.pa-w b{font:900 22px/1.1 Tahoma,sans-serif;color:color-mix(in srgb,var(--tema-escuro,#b03d9f) 90%,#000)}
+.pa-w span{font-weight:700;color:#2a1a26}
+.pa-w small{color:#7a6a76;font-size:10.5px}
+.pa-w.is-alerta{border-color:#e0204a;background:#fff5f6}
+.pa-w.is-alerta b{color:#c0182f}
+.pa-tabela{width:100%;border-collapse:collapse;background:#fff}
+.pa-tabela th,.pa-tabela td{padding:4px 8px;border-bottom:1px solid #eee;text-align:left}
+.os-admin-areas .xp-start-right [data-os-app="visitante"]{display:none!important}
+/* Segurança da conta */
+.sg{display:grid;gap:8px;padding:12px;font:12.5px Tahoma,sans-serif}
+.sg h3{margin:0;color:color-mix(in srgb,var(--tema-escuro,#b03d9f) 85%,#000)}
+.sg-lista{margin:0;padding-left:18px;display:grid;gap:3px}
+.sg-aviso{margin:0;min-height:1.2em;color:#0f7a3a;font-weight:700}
+.sg-dica{margin:0;color:#6b5a66;font-size:11.5px}
+
+/* Iniciar do cliente no formato do site: à esquerda só os atalhos principais; o resto fica em "Todos os programas" */
+.os-menu-cliente .xp-start-left > [data-xp-action="arquivo"],.os-menu-cliente .xp-start-left > [data-xp-section="materiais"],.os-menu-cliente .xp-start-left > [data-xp-section="briefing"],
+.os-menu-cliente .xp-start-left > [data-xp-action="music"],.os-menu-cliente .xp-start-left > .xp-jogos,.os-menu-cliente .xp-start-left > .xp-start-rotulo,
+.os-menu-cliente .xp-start-left > [data-os-app="caderno"],.os-menu-cliente .xp-start-left > [data-os-app="paint"],.os-menu-cliente .xp-start-left > [data-os-app="notas"],
+.os-menu-cliente .xp-start-left > [data-jur-app],.os-menu-cliente .xp-start-left > .xp-start-sep{display:none!important}
+.os-menu-cliente .xp-start-left > .os-todos{margin-top:8px;border-top:1px solid color-mix(in srgb,var(--tema,#fb0790) 30%,#ddd);padding-top:9px}
+.os-menu-cliente .xp-start-left{display:flex;flex-direction:column}
+.city-entry{margin:.8rem 0;padding:1rem;border:2px solid #ec82b6;border-radius:16px;background:linear-gradient(135deg,#fff5df,#ffe1ef);box-shadow:0 4px 12px #9d38602a;color:#5f1449}
+.city-entry strong{display:block;font:900 1.35rem Georgia,serif;color:#a10068}
+.city-entry p{margin:.4rem 0 .8rem;line-height:1.4}
+.city-entry .button{display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+/* Mensagens ao vivo: "digitando…" do outro lado (só aparece enquanto a pessoa escreve) */
+.msg-digitando{margin:-2px 4px 0;font:italic 11px Tahoma,sans-serif;color:color-mix(in srgb,var(--m2) 80%,#000)}
+.msg-digitando[hidden]{display:none}
+/* "Fale com a Mary": a conversa Mary ↔ cliente na mesma janela do chat da Nany (classes de chat.css) */
+.msg-chat:has(.fale-mary){padding:0;border:0;background:none}
+.fale-mary.mary-chat{height:auto;gap:6px;padding:6px;border-radius:10px}
+.fale-mary .mary-chat-log{flex:none;height:min(44vh,360px)}
+.fale-mary .msg-digitando{margin:-4px 2px 0}
+.fale-mary .mary-msg .fm-hora{display:block;margin-left:8px;color:#8a7a86;font-size:10px}
+.fale-mary .mary-msg .msg-img img{display:block;max-width:220px;max-height:180px;margin:4px 0 0 8px;border-radius:6px;border:1px solid #ddd}
+.fale-mary .mary-msg .msg-doc{margin-left:8px}
+.fale-mary .fm-sticker{margin:4px 0 0 8px;font-size:22px}
+.fale-mary .fm-sticker img{display:block;width:110px;height:110px;object-fit:contain}
+.fale-mary .fm-anexo{display:inline-flex;align-items:center;gap:2px;padding:2px 6px;border-radius:5px;cursor:pointer;font:12px Tahoma,sans-serif;color:var(--c-escuro)}
+.fale-mary .fm-anexo:hover{background:#fff;box-shadow:inset 0 0 0 1px var(--c-borda)}
+.fale-mary .fm-anexo small{font-size:11px}
+.fale-mary .fm-anexo input[type=file]{display:none!important}
+.fale-mary .msg-arquivo{display:block;padding:2px 8px 4px;font:11px Tahoma,sans-serif;color:#6b5a66}
+.fale-mary .msg-arquivo[hidden]{display:none}
+.fale-mary .fm-pop-sticker{position:absolute;width:290px;max-height:250px}
+.fm-stickers{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.fm-stickers button{all:unset;cursor:pointer;display:grid;place-items:center;aspect-ratio:1;border-radius:6px;border:1px solid transparent}
+.fm-stickers button:hover,.fm-stickers button:focus-visible{border-color:var(--c-borda,#fb0790);background:#fff5fb}
+.fm-stickers img{width:100%;height:100%;object-fit:contain}
+.mi-inbox-conversa .fale-mary .mary-chat-log{height:min(48vh,400px)}

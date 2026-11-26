@@ -1,0 +1,434 @@
+<!doctype html><html lang="pt-BR" class="cursor-pink-glitter"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e41486"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/pink-cursor.css"><title>MA RY | Criatividade, Caos e Soluções</title><link rel="stylesheet" href="/assets/site.css"><body class="client-os"><header><div class="nav-inner"><a class="wordmark" href="/" aria-label="MA RY"><img src="/assets/ma-ry-logo.png" alt="MA RY"></a><nav aria-label="Menu"><a href="/?aba=inicio" data-view="inicio">Início</a><a href="/?aba=scraps" data-view="scraps">Scraps</a><a href="/?aba=fotos" data-view="fotos">Fotos</a><a href="/?aba=projetos" data-view="projetos">Comunidades</a><a href="/?aba=servicos" data-view="servicos">Manifesto</a><a class="button" href="/cliente">Área do Cliente</a></nav></div></header><main class="portal xp-desktop" aria-label="Área de trabalho do cliente">
+  <div class="xp-wallpaper-label"><strong>MA RY</strong><span>seu espaço de trabalho</span></div>
+  <div class="xp-desktop-icons" aria-label="Atalhos da área de trabalho">
+    <button type="button" class="xp-shortcut" data-xp-action="projects"><span class="xp-icon xp-folder" aria-hidden="true"></span><span>Meus projetos</span></button>
+    <button type="button" class="xp-shortcut" data-xp-action="personalize"><span class="xp-icon xp-palette" aria-hidden="true"></span><span>Personalizar</span></button>
+    <button type="button" class="xp-shortcut" data-xp-action="testimonials"><span class="xp-icon xp-palette" aria-hidden="true"></span><span>Depoimentos</span></button>
+    <a class="xp-shortcut" href="/"><span class="xp-icon xp-web" aria-hidden="true"></span><span>Site da MA RY</span></a>
+  </div>
+  <div id="app" class="xp-app-layer"></div><p id="notice" class="xp-notice" role="status"></p>
+  <section class="xp-window xp-personalize" id="xp-personalize" hidden aria-label="Personalizar aparência">
+    <div class="xp-window-bar"><strong>Personalizar</strong><button type="button" data-xp-close="personalize" aria-label="Fechar personalização">×</button></div>
+    <div class="xp-window-content"><h2>Minha área de trabalho</h2><p>Escolha seu papel de parede, as cores e o ponteiro.</p>
+      <fieldset class="wallpaper-choices"><legend>Papel de parede</legend><label><input type="radio" name="wallpaper-choice" value="classic" checked><span class="wallpaper-sample wallpaper-classic"></span> Campo clássico</label><label><input type="radio" name="wallpaper-choice" value="mary"><span class="wallpaper-sample wallpaper-mary"></span> Rosa MA RY</label><label><input type="radio" name="wallpaper-choice" value="cream"><span class="wallpaper-sample wallpaper-cream"></span> Creme retrô</label></fieldset>
+      <div class="theme-toolbar"><label for="panel-color">Cor das janelas <input id="panel-color" type="color" value="#fb0790"></label><output id="panel-hex">#FB0790</output><div class="theme-presets" aria-label="Cores da MA RY"><button type="button" class="theme-swatch" data-theme-color="#FEFFC7" style="--swatch:#FEFFC7" aria-label="Amarelo claro" title="Amarelo claro"></button><button type="button" class="theme-swatch" data-theme-color="#FB0790" style="--swatch:#FB0790" aria-label="Rosa" title="Rosa"></button><button type="button" class="theme-swatch" data-theme-color="#B03D9F" style="--swatch:#B03D9F" aria-label="Roxo" title="Roxo"></button></div><button type="button" id="panel-reset">Cor original</button></div>
+      <fieldset class="cursor-choices"><legend>Ponteiro do mouse</legend><label><input type="radio" name="cursor-choice" value="pink-glitter" checked><span class="cursor-preview">✦</span><span>Pink Glitter</span></label><label><input type="radio" name="cursor-choice" value="pink-fade" ><span class="cursor-preview">♡</span><span>Pink Fade</span></label><label><input type="radio" name="cursor-choice" value="rgb-dark" ><span class="cursor-preview">◈</span><span>RGB Dark</span></label><label><input type="radio" name="cursor-choice" value="bow-hearts" ><span class="cursor-preview">🎀</span><span>Lacinho e corações</span></label><label><input type="radio" name="cursor-choice" value="maple-finger" ><span class="cursor-preview">☞</span><span>MapleStory</span></label><label><input type="radio" name="cursor-choice" value="iori" ><span class="cursor-preview">➤</span><span>Iori</span></label><label><input type="radio" name="cursor-choice" value="cat-paw" ><span class="cursor-preview">🐾</span><span>Patinha de gato</span></label><label><input type="radio" name="cursor-choice" value="stick-man" ><span class="cursor-preview">♟</span><span>Stick Man</span></label><label><input type="radio" name="cursor-choice" value="system"><span class="cursor-preview cursor-preview-system">↖</span><span>Clássico</span></label></fieldset><p class="xp-hint">Você pode trocar o ponteiro quando quiser.</p><p id="personalize-status" class="notice" role="status"></p>
+    </div>
+  </section>
+  <section class="xp-window xp-testimonials" id="xp-testimonials" hidden aria-label="Depoimentos"><div class="xp-window-bar"><strong>Depoimentos</strong><button type="button" data-xp-close="testimonials" aria-label="Fechar depoimentos">×</button></div><div class="xp-window-content" id="xp-testimonials-content">Carregando…</div></section>
+  <section class="xp-window xp-profile" id="xp-profile" hidden aria-label="Meu perfil"><div class="xp-window-bar"><strong>Meu Perfil</strong><button type="button" data-xp-close="profile" aria-label="Fechar meu perfil">×</button></div><div class="xp-window-content"><h2>Meu Perfil</h2><p id="xp-profile-account">Carregando conta…</p><p>Seus projetos e preferências ficam vinculados à sua conta.</p></div></section>
+  <nav class="xp-start-menu" id="xp-start-menu" hidden aria-label="Menu Iniciar"><div class="xp-start-head"><span class="xp-user-icon" aria-hidden="true">M</span><strong>Área do Cliente</strong></div><div class="xp-start-columns"><div><button type="button" data-xp-action="projects">📁 <span>Meus Projetos</span></button><button type="button" data-xp-section="materiais">▣ <span>Meus Arquivos</span></button><button type="button" data-xp-section="solicitacoes">✉ <span>Mensagens</span></button><button type="button" data-xp-section="aprovacoes">♥ <span>Aprovações</span></button><button type="button" data-xp-action="profile">☺ <span>Meu Perfil</span></button></div><div><button type="button" data-xp-action="personalize">🎨 <span>Personalizar Meu Computador</span></button><button type="button" data-xp-action="music">♫ <span>Mini Player</span></button><button type="button" data-xp-action="testimonials">✎ <span>Depoimentos</span></button><button type="button" data-xp-section="briefing">▤ <span>Briefing</span></button><button type="button" data-xp-section="contrato">♡ <span>Contrato e entregas</span></button><a href="/">⌂ <span>Site da MA RY</span></a><a href="/sair">⏻ <span>Sair</span></a></div></div></nav>
+  <div class="xp-taskbar"><button type="button" id="xp-start" aria-controls="xp-start-menu" aria-expanded="false"><span class="xp-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Iniciar</button><span id="xp-task-windows" class="xp-task-windows"></span><span id="music-task-controls" class="music-task-controls" hidden><button type="button" data-mini-control="prev" aria-label="Música anterior">⏮</button><button type="button" data-mini-control="play" aria-label="Reproduzir ou pausar">▶</button><button type="button" data-mini-control="next" aria-label="Próxima música">⏭</button><button type="button" data-mini-control="close" aria-label="Fechar música">×</button></span><span class="xp-taskbar-spacer"></span><span class="xp-clock" id="xp-clock" aria-label="Horário atual"></span></div>
+</main><footer class="site-footer">© 2026 MA RY - Caos, Criatividade e Soluções. Todos os direitos reservados.</footer><section id="mini-player" class="mini-player" data-skin="xp" aria-label="Mini Player da MA RY"><div class="mini-player-bar"><strong>♫ MA RY Mini Player</strong><span class="mini-collapsed-controls"><button type="button" data-mini-control="prev" aria-label="Música anterior">⏮</button><button type="button" data-mini-control="play" aria-label="Reproduzir ou pausar">▶</button><button type="button" data-mini-control="next" aria-label="Próxima música">⏭</button><button type="button" data-mini-control="close" aria-label="Fechar música">×</button></span><button type="button" id="mini-minimize" aria-label="Minimizar Mini Player">_</button></div><div class="mini-player-main"><div class="mini-visualizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="mini-track" class="mini-player-track" aria-live="polite">Carregando músicas…</div><div class="mini-player-controls"><button type="button" id="mini-prev" aria-label="Música anterior">⏮</button><button type="button" id="mini-play" aria-label="Reproduzir">▶</button><button type="button" id="mini-next" aria-label="Próxima música">⏭</button><button type="button" data-mini-control="close" aria-label="Fechar música">×</button><label>Volume <input id="mini-volume" type="range" min="0" max="100" value="70" aria-label="Volume"></label></div><div class="mini-player-settings"><label>Skin <select id="mini-skin"><option value="xp">Windows XP clássico</option><option value="pink">MA RY Pink Edition</option><option value="glitter">Y2K Glitter</option></select></label><label><input id="mini-shuffle" type="checkbox"> Aleatório</label></div></div><audio id="mini-audio" preload="none"></audio></section><button type="button" id="mini-reopen" hidden aria-label="Abrir Mini Player">♫</button><script>(function client(services, common, extra, lanes, cursorChoices) {
+  const app = document.querySelector('#app');
+  const notice = document.querySelector('#notice');
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const msg = text => { notice.textContent = text; };
+  const panelColor=document.querySelector('#panel-color');
+  const panelHex=document.querySelector('#panel-hex');
+  const applyPanelColor=color=>{if(!/^#[0-9a-f]{6}$/i.test(color))return;const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);const luminance=rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;document.body.style.setProperty('--win-accent',color);document.body.style.setProperty('--win-accent-ink',luminance>.179?'#230017':'#fff');panelColor.value=color;panelHex.value=color.toUpperCase();document.querySelectorAll('[data-theme-color]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeColor.toLowerCase()===color.toLowerCase())));};
+  const savePanelColor=async color=>{applyPanelColor(color);try{await api('theme',{color});}catch(error){msg(error.message);}};
+  panelColor?.addEventListener('change',()=>savePanelColor(panelColor.value));
+  document.querySelectorAll('[data-theme-color]').forEach(button=>button.addEventListener('click',()=>savePanelColor(button.dataset.themeColor)));
+  document.querySelector('#panel-reset')?.addEventListener('click',()=>savePanelColor('#FB0790'));
+  const checkbox = (label, index) => '<label><input type="checkbox" name="service" value="'+index+'">'+esc(label)+'</label>';
+  let admin = false;
+  let preview = false;
+  let sample = false;
+  let cardIndex = 0;
+  let contractWeek = '';
+  let activeLead = '';
+  let dragId;
+  let gesture;
+  let availableProjects=[];
+  let windowLayer=3;
+  const startMenu=document.querySelector('#xp-start-menu');
+  const startButton=document.querySelector('#xp-start');
+  const taskWindows=document.querySelector('#xp-task-windows');
+  const personalizeWindow=document.querySelector('#xp-personalize');
+  const testimonialsWindow=document.querySelector('#xp-testimonials');
+  const profileWindow=document.querySelector('#xp-profile');
+  const desktop=document.querySelector('.xp-desktop');
+  const imageType = type => ['image/jpeg','image/png','image/webp','image/gif','image/svg+xml'].includes(type);
+  const fileUrl = (id, file) => file.asset || '/api/file/'+id+'/'+file.id;
+  async function api(path, body) {
+    const response = await fetch('/api/'+path, body === undefined ? {} : {method:'POST',body:body instanceof FormData ? body : JSON.stringify(body)});
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error);
+    return data;
+  }
+  const closeStart=()=>{startMenu.hidden=true;startButton.setAttribute('aria-expanded','false');};
+  function getWindow(id){return id==='personalize'?personalizeWindow:id==='testimonials'?testimonialsWindow:id==='profile'?profileWindow:id==='music'?document.querySelector('#mini-player'):app.querySelector('[data-xp-window="'+id+'"]');}
+  function prepareWindow(win,id){const bar=win.querySelector('.xp-window-bar');if(!bar||bar.querySelector('[data-xp-minimize]'))return;const close=bar.querySelector('[data-xp-close]');const controls=document.createElement('span');controls.className='xp-window-controls';controls.innerHTML='<button type="button" data-xp-minimize="'+id+'" aria-label="Minimizar janela">_</button><button type="button" data-xp-maximize="'+id+'" aria-label="Maximizar janela">□</button>';close.before(controls);controls.append(close);}
+  function showWindow(id){const win=getWindow(id);if(!win)return false;prepareWindow(win,id);win.hidden=false;win.style.zIndex=String(++windowLayer);let task=taskWindows.querySelector('[data-xp-task="'+id+'"]');if(!task){task=document.createElement('button');task.type='button';task.dataset.xpTask=id;task.textContent=win.querySelector('.xp-window-bar strong')?.textContent||win.getAttribute('aria-label')||'Janela';taskWindows.append(task);}task.setAttribute('aria-pressed','true');if(id==='music')document.querySelector('#music-task-controls').hidden=true;closeStart();return true;}
+  function minimizeWindow(id){const win=getWindow(id);if(win)win.hidden=true;taskWindows.querySelector('[data-xp-task="'+id+'"]')?.setAttribute('aria-pressed','false');if(id==='music')document.querySelector('#music-task-controls').hidden=false;}
+  function hideWindow(id){const win=getWindow(id);if(win)win.hidden=true;taskWindows.querySelector('[data-xp-task="'+id+'"]')?.remove();}
+  function createWindow(id,title,kind='xp-module-window'){const win=document.createElement('section');win.className='xp-window '+kind;win.dataset.xpWindow=id;win.hidden=true;win.setAttribute('aria-label',title);win.innerHTML='<div class="xp-window-bar"><strong>'+esc(title)+'</strong><button type="button" data-xp-close="'+id+'" aria-label="Fechar '+esc(title)+'">×</button></div><div class="xp-window-content"></div>';app.append(win);return win;}
+  function clearDynamicTasks(){taskWindows.querySelectorAll('[data-xp-task]:not([data-xp-task="personalize"]):not([data-xp-task="testimonials"]):not([data-xp-task="profile"]):not([data-xp-task="music"])').forEach(button=>button.remove());}
+  function windowizeDashboard(title='Meus projetos',openNow=false){const nodes=[...app.childNodes];app.textContent='';clearDynamicTasks();const win=createWindow('projects',title,'xp-workspace');const content=win.querySelector('.xp-window-content');for(const node of nodes)content.append(node);if(openNow)showWindow('projects');}
+  function windowizeProject(p,oldProjects,previousOpen){const names={contrato:'Contrato e entregas',solicitacoes:'Solicitações',quadro:'Quadro de tarefas',briefing:'Briefing',alinhamento:'Alinhamento',materiais:'Materiais',aprovacoes:'Aprovações'};const modules=Object.entries(names).map(([id,title])=>({id,title,node:app.querySelector('#'+id)})).filter(item=>item.node);for(const item of modules)item.node.remove();const profile=app.querySelector('.profile-panel');profile?.remove();const extras=[...app.querySelectorAll('.project-shell > .stack > details, .project-shell > .stack > section')].filter(node=>!node.id);for(const extra of extras)extra.remove();app.textContent='';clearDynamicTasks();if(oldProjects)app.append(oldProjects);const overview=createWindow('overview',p.title,'xp-overview');const content=overview.querySelector('.xp-window-content');content.innerHTML='<div class="row portal-nav"><button type="button" data-back>Todos os projetos</button><span class="chip">'+esc(status(p))+'</span></div><h2>'+esc(p.title)+'</h2><p>Abra uma opção para acompanhar seu projeto.</p><div class="xp-launchers">'+modules.map(item=>'<button type="button" data-xp-section="'+item.id+'">'+esc(item.title)+'</button>').join('')+'</div>';if(profile)content.append(profile);for(const extra of extras)content.append(extra);for(const item of modules){const win=createWindow(item.id,item.title);win.querySelector('.xp-window-content').append(item.node);}const restore=previousOpen.filter(id=>id!=='projects'&&id!=='overview'&&getWindow(id));if(previousOpen.includes('overview')||!restore.length)showWindow('overview');for(const id of restore)showWindow(id);}
+  async function openSection(id){if(!app.dataset.project){if(availableProjects.length===1)await open(availableProjects[0].id);else{if(!getWindow('projects'))await dashboard();showWindow('projects');msg('Escolha um projeto para abrir esta opção.');return;}}if(!showWindow(id))msg('Esta opção ainda não está disponível para o projeto.');}
+  const clock=document.querySelector('#xp-clock');const updateClock=()=>{clock.textContent=new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit'}).format(new Date());};updateClock();setInterval(updateClock,60000);
+  startButton.addEventListener('click',()=>{const opening=startMenu.hidden;startMenu.hidden=!opening;startButton.setAttribute('aria-expanded',String(opening));});
+  desktop.addEventListener('click',async event=>{const close=event.target.closest('[data-xp-close]');const min=event.target.closest('[data-xp-minimize]');const max=event.target.closest('[data-xp-maximize]');const task=event.target.closest('[data-xp-task]');const action=event.target.closest('[data-xp-action]');const section=event.target.closest('[data-xp-section]');if(close){hideWindow(close.dataset.xpClose);return;}if(min){minimizeWindow(min.dataset.xpMinimize);return;}if(max){const win=getWindow(max.dataset.xpMaximize);win?.classList.toggle('is-maximized');showWindow(max.dataset.xpMaximize);max.textContent=win?.classList.contains('is-maximized')?'❐':'□';max.setAttribute('aria-label',win?.classList.contains('is-maximized')?'Restaurar janela':'Maximizar janela');return;}if(task){showWindow(task.dataset.xpTask);return;}if(action){try{if(action.dataset.xpAction==='projects'){if(!getWindow('projects'))await dashboard();showWindow('projects');}else if(action.dataset.xpAction==='personalize')showWindow('personalize');else if(action.dataset.xpAction==='profile')showWindow('profile');else if(action.dataset.xpAction==='music')showWindow('music');else if(action.dataset.xpAction==='testimonials'){showWindow('testimonials');await loadTestimonials();}}catch(error){msg(error.message);}return;}if(section){try{await openSection(section.dataset.xpSection);}catch(error){msg(error.message);}return;}if(!event.target.closest('#xp-start-menu,#xp-start'))closeStart();});
+  let dragging=null;desktop.addEventListener('pointerdown',event=>{const win=event.target.closest('.xp-window');if(win&&!win.hidden)win.style.zIndex=String(++windowLayer);const bar=event.target.closest('.xp-window-bar');if(!bar||event.target.closest('button')||!win||win.classList.contains('is-maximized')||event.pointerType==='touch')return;const bounds=win.getBoundingClientRect(),desk=desktop.getBoundingClientRect();win.style.transform='none';win.style.setProperty('left',(bounds.left-desk.left)+'px','important');win.style.setProperty('top',(bounds.top-desk.top)+'px','important');dragging={win,x:event.clientX,y:event.clientY,left:bounds.left-desk.left,top:bounds.top-desk.top,pointer:event.pointerId};bar.setPointerCapture(event.pointerId);});desktop.addEventListener('pointermove',event=>{if(!dragging||dragging.pointer!==event.pointerId)return;const {win}=dragging;win.style.setProperty('left',Math.max(0,Math.min(desktop.clientWidth-win.offsetWidth,dragging.left+event.clientX-dragging.x))+'px','important');win.style.setProperty('top',Math.max(0,Math.min(desktop.clientHeight-48-win.offsetHeight,dragging.top+event.clientY-dragging.y))+'px','important');});desktop.addEventListener('pointerup',()=>{dragging=null});desktop.addEventListener('pointercancel',()=>{dragging=null});
+  const applyWallpaper=choice=>{const value=['classic','mary','cream'].includes(choice)?choice:'classic';desktop.dataset.wallpaper=value;document.querySelectorAll('input[name="wallpaper-choice"]').forEach(input=>input.checked=input.value===value);};
+  document.querySelectorAll('input[name="wallpaper-choice"]').forEach(input=>input.addEventListener('change',async()=>{applyWallpaper(input.value);try{await api('theme',{wallpaper:input.value});document.querySelector('#personalize-status').textContent='Papel de parede salvo na sua conta.';}catch(error){document.querySelector('#personalize-status').textContent=error.message;}}));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeStart();});
+  const applyCursorChoice=choice=>{const selected=choice==='system'||cursorChoices.some(([id])=>id===choice)?choice:'pink-glitter';document.documentElement.classList.remove('cursor-system',...cursorChoices.map(([id])=>'cursor-'+id));document.documentElement.classList.add(selected==='system'?'cursor-system':'cursor-'+selected);document.querySelectorAll('input[name="cursor-choice"]').forEach(input=>input.checked=input.value===selected);};
+  document.querySelectorAll('input[name="cursor-choice"]').forEach(input=>input.addEventListener('change',async()=>{applyCursorChoice(input.value);try{await api('theme',{cursor:input.value});document.querySelector('#personalize-status').textContent='Ponteiro salvo.';}catch(error){document.querySelector('#personalize-status').textContent=error.message;}}));
+  const testimonialContent=document.querySelector('#xp-testimonials-content');
+  async function loadTestimonials(){if(preview){testimonialContent.innerHTML='<h2>Escrever depoimento</h2><p>Na conta do cliente, este formulário permite enviar um depoimento para a Mary aprovar.</p><form class="stack"><label>Nome para exibição<input disabled placeholder="Seu nome"></label><label>Depoimento<textarea disabled placeholder="Conte como foi trabalhar com a MA RY"></textarea></label><button disabled>Enviar depoimento</button></form><p class="xp-hint">Prévia somente leitura.</p>';return;}const data=await api('testimonials');if(admin){testimonialContent.innerHTML='<h2>Aprovar depoimentos</h2><p>Somente os aprovados aparecem no perfil público.</p><div class="testimonial-list">'+(data.items.length?data.items.map(item=>'<article class="testimonial-item"><strong>'+esc(item.name)+'</strong> <small>· '+esc(item.email)+' · '+esc(item.status==='pending'?'Aguardando aprovação':item.status==='approved'?'Publicado':'Oculto')+'</small><p>'+esc(item.text)+'</p><div class="row">'+(item.status!=='approved'?'<button type="button" data-testimonial-action="approve" data-id="'+item.id+'">Aprovar e publicar</button>':'')+(item.status!=='rejected'?'<button type="button" data-testimonial-action="reject" data-id="'+item.id+'">Ocultar</button>':'')+'</div></article>').join(''):'<p>Nenhum depoimento recebido.</p>')+'</div>';return;}testimonialContent.innerHTML='<h2>Escrever depoimento</h2><p>Seu texto será enviado para a Mary. Ele só aparecerá no perfil depois que ela aprovar.</p><form id="testimonial-form" class="stack"><label>Nome que aparecerá no site<input name="name" maxlength="80" required autocomplete="name"></label><label>Seu depoimento<textarea name="text" minlength="20" maxlength="1000" required placeholder="Conte como foi sua experiência"></textarea></label><label><input type="checkbox" name="consent" required> Autorizo a publicação do meu nome e depoimento após a aprovação da Mary.</label><button class="primary">Enviar depoimento</button></form><h3>Meus depoimentos</h3><div class="testimonial-list">'+(data.items.length?data.items.map(item=>'<article class="testimonial-item"><small>'+esc(item.status==='pending'?'Aguardando aprovação':item.status==='approved'?'Publicado':'Não publicado')+'</small><p>'+esc(item.text)+'</p></article>').join(''):'<p>Você ainda não enviou nenhum depoimento.</p>')+'</div><p id="testimonial-status" class="notice" role="status"></p>';}
+  testimonialsWindow.addEventListener('submit',async event=>{if(event.target.id!=='testimonial-form')return;event.preventDefault();const form=event.target;const data=new FormData(form);const button=form.querySelector('button');button.disabled=true;try{await api('testimonials',{name:data.get('name'),text:data.get('text'),consent:data.get('consent')==='on'});await loadTestimonials();document.querySelector('#testimonial-status').textContent='Depoimento enviado para aprovação da Mary.';}catch(error){document.querySelector('#testimonial-status').textContent=error.message;button.disabled=false;}});
+  testimonialsWindow.addEventListener('click',async event=>{const button=event.target.closest('[data-testimonial-action]');if(!button)return;button.disabled=true;try{await api('testimonials/'+button.dataset.id,{action:button.dataset.testimonialAction});await loadTestimonials();}catch(error){msg(error.message);button.disabled=false;}});
+  async function dashboard() {
+    try { const theme=await api('theme'); applyPanelColor(theme.color); applyCursorChoice(theme.cursor); applyWallpaper(theme.wallpaper); } catch { applyWallpaper('classic'); }
+    let data = await api('projects');
+    if (data.admin && !data.projects.some(p => p.sample)) {
+      await api('sample',{});
+      data = await api('projects');
+    }
+    preview = Boolean(data.admin && new URLSearchParams(location.search).get('visao') === 'cliente');
+    admin = data.admin && !preview;
+    const projects = preview ? data.projects.filter(project=>project.sample) : data.projects;
+    availableProjects=projects;
+    document.querySelector('#xp-profile-account').textContent=data.accountEmail?'Conta: '+data.accountEmail:'Conta da MA RY';
+    delete app.dataset.project;
+    app.innerHTML = '';
+    if (data.setup) {
+      app.innerHTML = '<form id="setup" class="card"><h3>Configurar painel da Mary</h3><label>Código de configuração<input name="code" type="password" required></label><button>Ativar painel administrativo</button></form>';
+      windowizeDashboard('Configurar MA RY OS',true);
+      return;
+    }
+    if (admin) app.innerHTML = '<div class="row portal-nav"><a href="#crm">CRM comercial</a><a href="#projetos-cliente">Projetos e contratos</a><a href="/cliente?painel=1&visao=cliente">Ver como cliente</a></div><section id="crm" class="card panel"><h3 class="panel-title">CRM · Operação comercial</h3><div id="crm-content">Carregando contatos…</div></section><section id="projetos-cliente" class="card panel"><h3 class="panel-title">Projetos e contratos</h3><details><summary>Criar projeto para cliente contratado</summary><form id="create"><label>Nome do projeto<input name="title" required maxlength="140"></label><label>E-mail do cliente (login da Área do Cliente)<input type="email" name="email" required></label><fieldset><legend>Serviços contratados</legend>'+services.map(checkbox).join('')+'</fieldset><button>Criar projeto</button></form></details><div id="project-list" class="stack"></div></section>';
+    if (preview) app.innerHTML = '<section class="card"><h3>Prévia da Área do Cliente</h3><p>Você está vendo o projeto de demonstração como um cliente. Esta prévia é somente leitura.</p><a href="/cliente?painel=1">Voltar ao painel da MA RY</a></section>';
+    if (admin) app.querySelector('#crm').insertAdjacentHTML('afterend','<section class="card panel" id="personagens"><h3 class="panel-title">Nena, Nany e Mary</h3><p class="muted">As personagens visuais da MA RY ganharam movimento com seus adesivos e sua foto.</p><div id="agent-grid" class="agent-grid"></div></section><section class="card panel" id="galeria-admin"><h3 class="panel-title">Galeria pública</h3><p>Adicione suas fotos e os prints dos sistemas quando estiverem prontos. Cada imagem publicada aparece no perfil.</p><form id="gallery-upload" class="mini-grid"><label>Álbum<select name="album"><option>Mary</option><option>Trabalhos</option></select></label><label>Projeto ou área, se for um print<select name="project"><option value="">Sem projeto</option><option value="portexcondo">PortexCondo</option><option value="sentinela">Sentinela</option><option value="portextv">PortexTV</option><option value="portexlite">PortexLite</option><option value="social-media">Social Media</option><option value="designs">Designs</option></select></label><label class="span-two">Legenda<input name="caption" maxlength="180" required></label><label class="span-two">Foto ou print (JPG, PNG ou WebP; até 10 MB)<input type="file" name="file" accept="image/jpeg,image/png,image/webp" required></label><button class="primary">Publicar na galeria</button></form><a href="/?aba=fotos">Ver galeria</a></section>');
+    if (admin) app.querySelector('#galeria-admin').insertAdjacentHTML('afterend','<section class="card panel" id="scraps-admin"><h3 class="panel-title">Scraps pendentes</h3><p>Recados enviados por visitantes. Somente os aprovados aparecem no perfil.</p><div id="scraps-admin-list">Carregando…</div></section><section class="card panel"><h3 class="panel-title">Música e Burn Book</h3><p><a href="/musicas/administrar">Administrar biblioteca musical</a> · <a href="/burn-book/editar">Publicar no Burn Book</a></p></section>');
+    if (!projects.length) app.insertAdjacentHTML('beforeend','<p>Nenhum projeto disponível para esta conta.</p>');
+    for (const project of projects) (app.querySelector('#project-list')||app).insertAdjacentHTML('beforeend','<button class="project-link alt" data-open="'+esc(project.id)+'">'+esc(project.title)+' · '+esc(project.sample?'Projeto de demonstração':status(project))+'</button>');
+    if (admin) { await crmDashboard(); await loadAgentVisuals(); await loadScrapsAdmin(); }
+    previewReadOnly();
+    windowizeDashboard(admin?'MA RY OS · administração':'Meus projetos',admin);
+  }
+  function previewReadOnly() {
+    if (!preview) return;
+    for (const element of app.querySelectorAll('input,textarea,select,button')) {
+      if (!element.matches('[data-open],[data-back],[data-card],[data-contract-shift]')) element.disabled=true;
+    }
+    for (const element of app.querySelectorAll('[draggable]')) element.draggable=false;
+  }
+  async function loadAgentVisuals() {
+    const target=document.querySelector('#agent-grid');
+    if (!target) return;
+    const photos=await api('gallery');
+    const find=caption=>photos.findLast(item=>item.caption===caption);
+    const characters=[['Nena',find('Adesivos da Mary em ação')],['Nany',find('Adesivos da Mary — Caos e Criatividade')],['Mary',find('Mary Gonçalves')]];
+    target.innerHTML=characters.map(([name,photo])=>'<article class="agent-card"><div class="agent-art">'+(photo?'<img src="/galeria/'+esc(photo.id)+'" alt="'+esc(name)+' em movimento">':'<span aria-hidden="true">♡</span>')+'</div><h4>'+esc(name)+'</h4><p>'+ (photo?'Personagem em movimento':'Imagem em preparação') +'</p></article>').join('');
+  }
+  async function loadScrapsAdmin(){const target=app.querySelector('#scraps-admin-list');if(!target)return;const data=await api('scraps-admin');target.innerHTML=data.items.length?data.items.map(item=>'<article class="testimonial-item"><strong>'+esc(item.name)+'</strong> <small>· '+esc(new Date(item.createdAt).toLocaleString('pt-BR'))+' · '+esc(item.status==='pending'?'Pendente':item.status==='approved'?'Publicado':'Oculto')+'</small><p>'+esc(item.message)+'</p>'+(item.giphyId?'<div data-admin-giphy="'+esc(item.giphyId)+'">GIF selecionado · '+esc(item.giphyId)+'</div>':'')+'<div class="row">'+(item.status!=='approved'?'<button type="button" data-scrap-action="approve" data-id="'+item.id+'">Aprovar</button>':'')+(item.status==='approved'?'<button type="button" data-scrap-action="hide" data-id="'+item.id+'">Ocultar</button>':'')+(item.status==='pending'?'<button type="button" data-scrap-action="reject" data-id="'+item.id+'">Rejeitar</button>':'')+'<button type="button" data-scrap-action="delete" data-id="'+item.id+'">Excluir</button></div></article>').join(''):'<p>Nenhum scrap recebido.</p>';if(data.items.some(item=>item.giphyId)){const config=await fetch('/api/giphy-config').then(r=>r.json());if(config.key)for(const box of target.querySelectorAll('[data-admin-giphy]')){const id=box.dataset.adminGiphy;try{const response=await fetch('https://api.giphy.com/v1/gifs/'+encodeURIComponent(id)+'?api_key='+encodeURIComponent(config.key)+'&rating=g');const image=(await response.json()).data?.images?.fixed_height?.webp;if(image&&new URL(image).hostname.endsWith('giphy.com')){const img=document.createElement('img');img.src=image;img.alt='GIF do GIPHY';img.style.maxWidth='180px';box.replaceChildren(img);}}catch{}}}}
+  app.addEventListener('click',async event=>{const button=event.target.closest('[data-scrap-action]');if(!button)return;button.disabled=true;try{await api('scraps-admin/'+button.dataset.id,{action:button.dataset.scrapAction});await loadScrapsAdmin();}catch(error){msg(error.message);button.disabled=false;}});
+  const status = p => !p.submitted ? 'Preencher briefing' : !p.alignment ? 'Aguardar alinhamento' : !p.confirmed ? 'Revisar alinhamento' : 'Acompanhar entregas';
+  function paletteRow(color,index,readonly=false) {
+    const value=/^#[0-9a-f]{6}$/i.test(color)?color.toUpperCase():'#D50072';
+    return '<div class="palette-row"><label>Cor '+index+'<input class="palette-picker" type="color" value="'+value+'" aria-label="Selecionar cor '+index+'" '+(readonly?'disabled':'')+'></label><label>Código HEX<input class="palette-hex" name="palette" value="'+value+'" maxlength="7" pattern="#[0-9A-Fa-f]{6}" title="Use seis caracteres, por exemplo #D50072" required '+(readonly?'readonly':'')+'></label>'+(readonly?'':'<button type="button" data-palette-remove aria-label="Remover cor '+index+'">Remover</button>')+'</div>';
+  }
+  function palettePanel(p,editable) {
+    const colors=Array.isArray(p.palette)&&p.palette.length?p.palette:p.sample?['#F5C8E2','#E41486','#10382D']:[];
+    return '<details class="palette-section"><summary>Identidade visual · paleta de cores</summary><p class="palette-help">Selecione todas as cores da sua marca. Você também pode informar o código HEX de cada cor.</p><div id="palette-list" class="palette-list">'+colors.map((color,index)=>paletteRow(color,index+1,!editable)).join('')+'</div>'+(editable?'<button type="button" data-palette-add>+ Adicionar cor</button>':colors.length?'':'<p>Nenhuma cor informada.</p>')+'</details>';
+  }
+  const stages = ['Novo','Qualificado','Contato iniciado','Reunião','Proposta','Fechado','Perdido'];
+  const stageOptions = selected => stages.map(name=>'<option '+(name===selected?'selected':'')+'>'+name+'</option>').join('');
+  async function crmDashboard() {
+    const target = document.querySelector('#crm-content');
+    if (!target) return;
+    const data = await api('crm');
+    const leads = data.leads || [];
+    const open = leads.filter(lead=>!['Fechado','Perdido'].includes(lead.stage));
+    const late = open.filter(lead=>lead.nextDate && lead.nextDate < new Date().toISOString().slice(0,10));
+    target.innerHTML = '<div class="contract-summary"><div class="contract-stat"><strong>'+leads.length+'</strong>contatos registrados</div><div class="contract-stat"><strong>'+open.length+'</strong>negociações em aberto</div><div class="contract-stat"><strong>'+late.length+'</strong>retornos atrasados</div></div>'+
+      '<details class="contract-actions"><summary>Novo lead</summary><form id="lead-create" class="mini-grid"><label>Nome do contato<input name="name" required maxlength="140"></label><label>Negócio ou marca<input name="business" maxlength="140"></label><label>Canal de origem<input name="source" maxlength="140" placeholder="Indicação, Instagram, pesquisa…"></label><label>Contato<input name="contact" maxlength="254" placeholder="E-mail, telefone ou perfil"></label><label>Próximo contato<input type="date" name="nextDate"></label><label>O que foi verificado<textarea name="evidence" maxlength="1200" placeholder="Registre a fonte ou a observação concreta."></textarea></label><button class="primary">Cadastrar lead</button></form></details>'+
+      '<h4>Funil comercial</h4><div class="lead-grid">'+(leads.map(lead=>'<button class="lead-card alt" data-lead="'+esc(lead.id)+'"><strong>'+esc(lead.business||lead.name)+'</strong><span>'+esc(lead.name)+'</span><span class="chip">'+esc(lead.stage)+'</span>'+(lead.nextDate?'<small>Próximo contato: '+esc(lead.nextDate.split('-').reverse().join('/'))+'</small>':'')+'</button>').join('')||'<p class="muted">Nenhum lead cadastrado.</p>')+'</div><div id="lead-detail"></div>';
+    if (activeLead && leads.some(lead=>lead.id===activeLead)) await openLead(activeLead);
+  }
+  async function openLead(id) {
+    const lead = await api('lead/'+id);
+    activeLead = id;
+    const target = document.querySelector('#lead-detail');
+    if (!target) return;
+    const entries = (lead.history||[]).slice().reverse().map(entry=>'<li>'+esc(new Date(entry.at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}))+' · '+esc(entry.event)+'</li>').join('');
+    target.innerHTML = '<div class="card lead-detail"><h4>'+esc(lead.business||lead.name)+'</h4><form id="lead-edit" data-lead-id="'+esc(id)+'" class="mini-grid"><label>Contato<input name="name" value="'+esc(lead.name)+'" required maxlength="140"></label><label>Negócio<input name="business" value="'+esc(lead.business)+'" maxlength="140"></label><label>Canal de origem<input name="source" value="'+esc(lead.source)+'" maxlength="140"></label><label>Contato / perfil<input name="contact" value="'+esc(lead.contact)+'" maxlength="254"></label><label>Etapa<select name="stage">'+stageOptions(lead.stage)+'</select></label><label>Próxima ação em<input type="date" name="nextDate" value="'+esc(lead.nextDate)+'"></label><label class="span-two">Fatos verificados e fonte<textarea name="evidence" maxlength="1200">'+esc(lead.evidence)+'</textarea></label><label class="span-two">Histórico e objeções<textarea name="notes" maxlength="3000">'+esc(lead.notes)+'</textarea></label><label class="span-two">Próxima ação<textarea name="nextAction" maxlength="500">'+esc(lead.nextAction)+'</textarea></label><label class="span-two">Reunião / resultado<textarea name="meeting" maxlength="1200">'+esc(lead.meeting)+'</textarea></label><label class="span-two">Proposta personalizada<textarea name="proposal" maxlength="3000">'+esc(lead.proposal)+'</textarea></label><button class="primary">Salvar no CRM</button></form><details><summary>Histórico de alterações</summary><ul>'+entries+'</ul></details></div>';
+  }
+  function board(p) {
+    const tasks = p.tasks || [];
+    return '<section class="card panel" id="quadro"><h3 class="panel-title">Quadro de tarefas</h3><p class="muted">'+(admin?'Arraste os cartões ou escolha uma coluna pelo menu.':'Acompanhe as etapas do seu projeto.')+'</p><div class="kanban">'+lanes.map((lane,i) => '<section class="lane" data-lane="'+i+'"><h4>'+esc(lane)+'</h4>'+tasks.filter(task=>task.lane===i).map(task=>'<article class="task" '+(admin?'draggable="true"':'')+' data-task="'+task.id+'"><strong>'+esc(task.title)+'</strong>'+(task.note?'<p>'+esc(task.note)+'</p>':'')+(task.due?'<span class="task-meta">Prazo '+esc(task.due.split('-').reverse().join('/'))+'</span>':'')+(admin?'<select data-move="'+task.id+'" aria-label="Mover '+esc(task.title)+'">'+lanes.map((name,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select>':'')+'</article>').join('')+'</section>').join('')+'</div>'+(admin?'<details style="margin-top:.8rem"><summary>Adicionar tarefa</summary><form id="task"><label>Título<input required name="title" maxlength="140"></label><label>Descrição<textarea name="note" maxlength="800"></textarea></label><label>Prazo<input name="due" type="date"></label><button>Criar tarefa</button></form></details>':'')+'</section>';
+  }
+  function monday(value) {
+    const date = new Date(value+'T00:00:00Z');
+    date.setUTCDate(date.getUTCDate()-((date.getUTCDay()+6)%7));
+    return date.toISOString().slice(0,10);
+  }
+  function shiftWeek(value, offset) {
+    const date = new Date(value+'T00:00:00Z');
+    date.setUTCDate(date.getUTCDate()+offset*7);
+    return date.toISOString().slice(0,10);
+  }
+  function contractPanel(p) {
+    const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    contractWeek ||= monday(today);
+    const weekEnd = shiftWeek(contractWeek,1);
+    const contract = p.contract || {summary:'',start:'',end:'',rules:[],checks:[]};
+    const active = (contract.rules||[]).filter(rule => {
+      if (rule.active===false) return false;
+      if (rule.cadence==='once') return true;
+      if (!contract.start || contractWeek < monday(contract.start) || (contract.end && contractWeek > monday(contract.end))) return false;
+      return rule.cadence==='weekly' || rule.cadence==='monthly';
+    });
+    let total=0,done=0;
+    const items=active.map(rule=>{
+      const period=rule.cadence==='weekly'?contractWeek:rule.cadence==='monthly'?contractWeek.slice(0,7):'once';
+      const weeklyDue = new Date(contractWeek+'T00:00:00Z');
+      weeklyDue.setUTCDate(weeklyDue.getUTCDate()+Number(rule.dueDay)-1);
+      const due=rule.cadence==='weekly'?weeklyDue.toISOString().slice(0,10):rule.cadence==='monthly'?period+'-'+String(rule.dueDay).padStart(2,'0'):rule.dueDate;
+      const dueText=rule.cadence==='once'?'Entrega única':rule.cadence==='monthly'?'Mensal':'Semanal';
+      let slots='';
+      for(let slot=1;slot<=rule.quantity;slot++){
+        const check=(contract.checks||[]).find(item=>item.ruleId===rule.id&&item.period===period&&item.slot===slot);
+        const checked=Boolean(check?.doneAt);
+        total++; if(checked)done++;
+        slots+='<label class="contract-check"><input type="checkbox" data-contract-rule="'+esc(rule.id)+'" data-contract-period="'+esc(period)+'" data-contract-slot="'+slot+'" '+(checked?'checked':'')+' '+(!admin?'disabled':'')+'><span>'+esc(rule.title)+' · '+slot+' de '+rule.quantity+(checked?' <small>✓ registrado</small>':'')+'</span></label>';
+      }
+      return '<div class="contract-item"><h4>'+esc(rule.title)+'</h4><p class="muted">'+dueText+' · '+rule.quantity+' entrega(s)'+(due?' · prazo '+esc(due.split('-').reverse().join('/')):'')+'</p>'+slots+'</div>';
+    }).join('');
+    return '<section class="card panel" id="contrato"><h3 class="panel-title">Contrato e entregas</h3><p>'+(contract.summary?esc(contract.summary):'Cadastre o escopo contratado para acompanhar cada entrega.')+'</p><div class="contract-period"><button type="button" class="alt" data-contract-shift="-1">Semana anterior</button><strong>'+esc(contractWeek.split('-').reverse().join('/'))+' a '+esc(new Date(new Date(weekEnd+'T00:00:00Z').getTime()-86400000).toISOString().slice(0,10).split('-').reverse().join('/'))+'</strong><button type="button" class="alt" data-contract-shift="1">Próxima semana</button></div><div class="contract-summary"><div class="contract-stat"><strong>'+total+'</strong>entregas previstas</div><div class="contract-stat"><strong>'+done+'</strong>registradas</div><div class="contract-stat"><strong>'+Math.max(0,total-done)+'</strong>pendentes</div></div>'+(items||'<p class="muted">Sem entregas previstas para este período.</p>')+
+      (admin?'<div class="contract-actions"><details><summary>Definir contrato</summary><form id="contract-meta"><label>Resumo do escopo<textarea name="summary" maxlength="3000">'+esc(contract.summary)+'</textarea></label><div class="mini-grid"><label>Início<input type="date" name="start" required value="'+esc(contract.start||today)+'"></label><label>Fim, se houver<input type="date" name="end" value="'+esc(contract.end)+'"></label></div><button>Salvar contrato</button></form></details><details><summary>Adicionar compromisso contratado</summary><form id="contract-rule"><label>Entrega<input name="title" maxlength="140" required placeholder="Ex. Posts para Instagram"></label><div class="mini-grid"><label>Frequência<select name="cadence"><option value="weekly">Toda semana</option><option value="monthly">Todo mês</option><option value="once">Uma vez</option></select></label><label>Quantidade por período<input type="number" name="quantity" min="1" max="20" value="1" required></label><label>Dia da semana (1 = segunda, 7 = domingo)<input type="number" name="dueDay" min="1" max="28" value="5" required></label><label>Data da entrega única<input type="date" name="dueDate"></label></div><p class="muted">Para entrega mensal, use o dia do mês (1 a 28). Para entrega única, informe a data.</p><button>Adicionar ao escopo</button></form></details></div>':'')+'</section>';
+  }
+  function rewardsPanel(p) {
+    const contract=p.contract||{rules:[],checks:[]};
+    const week=contractWeek;
+    let total=0,done=0;
+    for (const rule of contract.rules||[]) {
+      if (rule.active===false) continue;
+      if (rule.cadence!=='once' && (!contract.start || week<monday(contract.start) || (contract.end && week>monday(contract.end)))) continue;
+      const period=rule.cadence==='weekly'?week:rule.cadence==='monthly'?week.slice(0,7):'once';
+      for (let slot=1;slot<=rule.quantity;slot++) {
+        total++;
+        if ((contract.checks||[]).some(check=>check.ruleId===rule.id&&check.period===period&&check.slot===slot&&check.doneAt)) done++;
+      }
+    }
+    const badges=[['♥','Briefing enviado',Boolean(p.submitted)],['☺','Alinhamento confirmado',Boolean(p.confirmed)],['♥','Meta de entregas do período',total>0&&done===total]];
+    return '<section class="card panel" id="conquistas"><h3 class="panel-title">conquistas do projeto</h3><p class="muted">Corações e sorrisos aparecem quando cada etapa é concluída.</p><div class="reward-grid">'+badges.map(([icon,label,earned])=>'<div class="reward-badge '+(earned?'earned':'')+'"><span aria-hidden="true">'+icon+'</span><strong>'+label+'</strong><small>'+(earned?'Conquistado':label.startsWith('Meta')&&total?done+' de '+total+' entregas registradas':'Aguardando')+'</small></div>').join('')+'</div></section>';
+  }
+  function requestsPanel(p) {
+    const states=['Recebida','Em análise','Dentro do escopo','Requer orçamento','Em execução','Aguardando aprovação','Concluída'];
+    const items=(p.requests||[]).slice().reverse().map(item=>'<div class="contract-item"><h4>'+esc(item.title)+'</h4><p>'+esc(item.description)+'</p><p class="muted">'+esc(new Date(item.at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}))+' · '+esc(item.status)+'</p>'+(admin?'<label>Estado da solicitação<select data-request-status="'+esc(item.id)+'">'+states.map(state=>'<option '+(state===item.status?'selected':'')+'>'+state+'</option>').join('')+'</select></label>':'')+'</div>').join('');
+    return '<section class="card panel" id="solicitacoes"><h3 class="panel-title">Solicitações do cliente</h3><p class="muted">Toda solicitação passa por análise do contrato antes de virar compromisso de entrega.</p>'+(items||'<p>Nenhuma solicitação registrada.</p>')+'<details><summary>Nova solicitação</summary><form id="request"><label>Assunto<input name="title" maxlength="140" required></label><label>O que você precisa?<textarea name="description" maxlength="3000" required></textarea></label><button>Enviar solicitação</button></form></details></section>';
+  }
+  function materials(p) {
+    const items = p.files.filter(f=>!f.delivery);
+    const listing = items.map(f => {
+      const url = esc(fileUrl(p.id,f));
+      return '<div class="card"><div class="file-line"><span class="chip">'+(f.category==='logo'?'Logo':f.link?'Link':'Arquivo')+'</span><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+esc(f.name)+'</a></div>'+(!f.link&&(imageType(f.type)||f.asset)?'<img class="material-image" loading="lazy" src="'+url+'" alt="'+esc(f.name)+'">':'')+'</div>';
+    }).join('');
+    return '<section class="card panel" id="materiais"><h3 class="panel-title">Materiais da marca</h3><div class="stack">'+(listing||'<p class="muted">Nenhum material enviado.</p>')+'</div><div class="mini-grid"><form id="upload"><label>Categoria<select name="category"><option value="support">Fotos e material de apoio</option><option value="logo">Logo da marca</option></select></label><label>Arquivo de até 20 MB<input type="file" name="file" required></label><button>Enviar arquivo</button></form><form id="link"><label>Nome do material<input name="name" maxlength="180" placeholder="Ex. Fotos da equipe" required></label><label>Link de apoio<input type="url" name="link" placeholder="https://…" required></label><button>Adicionar link</button></form></div></section>';
+  }
+  function reviews(p,canReview) {
+    const all = p.files.filter(f=>f.delivery);
+    const visible = admin ? all : all.filter(f=>!f.workflow || f.workflow.approvedAt);
+    const queue = visible.filter(f=>!f.status && !f.superseded && !all.some(next=>next.previous===f.id));
+    cardIndex = Math.min(cardIndex,Math.max(0,queue.length-1));
+    const f = queue[cardIndex];
+    const url = f && esc(fileUrl(p.id,f));
+    const card = f ? '<div class="review-card" data-swipe="'+f.id+'"><div class="row"><span class="chip">'+(cardIndex+1)+' de '+queue.length+' para revisar</span><span class="chip">Versão '+(f.version||1)+'</span></div><h3>'+esc(f.name)+'</h3>'+(imageType(f.type)?'<img class="preview" src="'+url+'" alt="'+esc(f.name)+'">':'')+'<a href="'+url+'" target="_blank" rel="noopener noreferrer">Abrir arquivo</a></div>'+
+      (canReview?'<form id="review" data-review="'+f.id+'"><label>Comentário para a Mary<textarea name="comment" maxlength="4000" placeholder="Descreva os ajustes ou o que você mais gostou."></textarea></label><div class="row review-controls"><button name="decision" value="Ajuste solicitado">✕ Pedir ajuste</button><button class="primary" name="decision" value="Aprovado">♥ Aprovar</button><button name="decision" value="Destaque">★ Superlike</button></div><p class="muted">Deslize para a esquerda para pedir ajuste, para a direita para aprovar ou para cima para dar superlike. Superlike também aprova.</p></form>':'<p class="muted">'+(f.workflow&&!f.workflow.approvedAt?'Aguardando revisão e aprovação internas.':'Aguardando a decisão do cliente.')+'</p>')+
+      (queue.length>1?'<div class="row"><button data-card="-1" '+(cardIndex===0?'disabled':'')+'>Anterior</button><button data-card="1" '+(cardIndex===queue.length-1?'disabled':'')+'>Próxima peça</button></div>':''):'<p class="muted">Nenhuma entrega pendente.</p>';
+    const published = visible.map(f=>'<li><a href="'+esc(fileUrl(p.id,f))+'" target="_blank" rel="noopener noreferrer">'+esc(f.name)+'</a> · Versão '+(f.version||1)+' · '+esc(f.superseded||all.some(next=>next.previous===f.id)?'Substituída':f.status==='Destaque'?'Aprovado com superlike':f.status||'Em revisão')+(f.comment?'<p class="feedback">'+esc(f.comment)+'</p>':'')+'</li>').join('');
+    const gates = admin ? all.filter(f=>f.workflow&&!all.some(next=>next.previous===f.id)).map(f=>'<div class="contract-item"><strong>'+esc(f.name)+'</strong><p class="muted">'+(f.workflow.reviewedAt?'Revisão técnica registrada':'Aguardando revisão técnica')+' · '+(f.workflow.approvedAt?'Aprovação interna registrada':'Aguardando sua aprovação')+' · '+(f.status?esc(f.status):'Aguardando cliente')+' · '+(f.workflow.publishAuthorizedAt?'Publicação autorizada':'Publicação não autorizada')+'</p><div class="row">'+(!f.workflow.reviewedAt?'<button type="button" data-gate="review" data-file="'+f.id+'">Registrar revisão técnica</button>':'')+(f.workflow.reviewedAt&&!f.workflow.approvedAt?'<button type="button" data-gate="approve" data-file="'+f.id+'">Aprovar internamente</button>':'')+(f.workflow.approvedAt&&['Aprovado','Destaque'].includes(f.status)&&!f.workflow.publishAuthorizedAt?'<button type="button" data-gate="authorize" data-file="'+f.id+'">Autorizar publicação</button>':'')+'</div></div>').join('') : '';
+    return '<section class="card panel" id="aprovacoes"><h3 class="panel-title">Aprovações</h3>'+(gates?'<details open><summary>Revisão e autorização internas</summary><p class="muted">Autorizar não agenda nem publica automaticamente.</p>'+gates+'</details>':'')+card+
+      (admin?'<details><summary>Publicar entrega</summary><form id="delivery"><label>Arquivo de até 20 MB<input type="file" name="file" required></label>'+(all.length?'<label>Publicar como nova versão de<select name="previous"><option value="">Nova entrega</option>'+all.filter(f=>!all.some(next=>next.previous===f.id)).map(f=>'<option value="'+f.id+'">'+esc(f.name)+' · v'+(f.version||1)+'</option>').join('')+'</select></label>':'')+'<button>Publicar para revisão</button></form></details>':'')+
+      (published?'<details><summary>Entregas, versões e decisões</summary><ul>'+published+'</ul></details>':'')+'</section>';
+  }
+  async function open(id) {
+    const p = await api('project/'+id);
+    const oldProjects=app.querySelector('[data-xp-window="projects"]');
+    oldProjects?.remove();
+    const previousOpen=[...app.querySelectorAll('[data-xp-window]:not([hidden])')].map(win=>win.dataset.xpWindow);
+    sample = Boolean(p.sample);
+    const canReview = !admin || sample;
+    app.dataset.project = id;
+    const groups = Object.entries(common);
+    groups.splice(5,0,['Identidade visual',null]);
+    for (const number of p.services) groups.push([services[number],extra[number]]);
+    let questions = '';
+    for (const [section, list] of groups) {
+      if (list===null) { questions+=palettePanel(p,canReview&&!p.submitted); continue; }
+      questions += '<details><summary>'+esc(section)+'</summary>'+list.split('|').map((q,i) => {
+        const key = section+'-'+i;
+        return '<label>'+esc(q)+'<textarea name="'+esc(key)+'" maxlength="4000" '+((admin&&!sample)||p.submitted?'readonly':'')+'>'+esc(p.answers?.[key])+'</textarea></label>';
+      }).join('')+'</details>';
+    }
+    const logo = p.files.findLast(f=>f.category==='logo');
+    const logoUrl = logo && fileUrl(id,logo);
+    app.innerHTML = (preview?'<section class="card"><strong>Prévia do cliente · somente leitura</strong> <a href="/cliente?painel=1">Voltar ao painel da MA RY</a></section>':'')+'<div class="row portal-nav"><button class="alt" data-back>Todos os projetos</button><span class="chip">'+esc(status(p))+'</span>'+(sample?'<span class="chip">Demonstração privada</span>':'')+'</div><h2>'+esc(p.title)+'</h2>'+
+      '<div class="project-shell"><aside class="card profile-panel"><h3 class="panel-title">Perfil do projeto</h3>'+
+      (logo ? (imageType(logo.type)||logo.asset?'<img src="'+esc(logoUrl)+'" alt="Logo do projeto">':'<a href="'+esc(logoUrl)+'">Baixar logo</a>') : '<p class="muted">A logo aparecerá aqui quando for enviada.</p>')+
+      '<nav aria-label="Seções do projeto"><a href="#contrato">Contrato e entregas</a><a href="#solicitacoes">Solicitações</a><a href="#quadro">Quadro de tarefas</a><a href="#briefing">Briefing</a><a href="#alinhamento">Alinhamento</a><a href="#materiais">Materiais</a><a href="#aprovacoes">Aprovações</a></nav></aside><div class="stack">'+
+      (admin&&!sample?'<details><summary>Compartilhar projeto</summary><label>Link do cliente<input readonly value="'+esc(location.origin+'/cliente?projeto='+id)+'"></label>'+(p.inviteUrl?'<label>Convite para o cliente criar a senha<input readonly value="'+esc(p.inviteUrl)+'"></label><p>Envie este link ao cliente. Ele vale por 7 dias e só pode ser usado uma vez.</p>':'<p>O cliente já tem acesso com e-mail e senha.</p>')+'</details>':'')+
+      contractPanel(p)+rewardsPanel(p)+
+      requestsPanel(p)+
+      board(p)+
+      '<details class="panel" id="briefing"><summary>Briefing da marca</summary><form id="brief" class="stack"><p>Use exemplos reais. Se uma resposta ainda não estiver definida, diga em que ponto precisa de ajuda.</p>'+questions+
+      (canReview && !p.submitted?'<div class="row brief-actions"><button name="intent" value="draft" class="alt">Salvar rascunho</button><button class="primary" name="intent" value="send">Enviar briefing</button></div>':'')+'</form></details>'+
+      '<section class="card panel" id="alinhamento"><h3 class="panel-title">Alinhamento</h3>'+(p.alignment?'<p style="white-space:pre-wrap">'+esc(p.alignment)+'</p>':'<p>A proposta de alinhamento aparece aqui após a revisão do briefing.</p>')+
+      (p.confirmed?'<p>Alinhamento confirmado.</p>':'')+(p.feedback?'<p>Correção solicitada: '+esc(p.feedback)+'</p>':'')+
+      (admin?'<details><summary>Editar alinhamento</summary><form id="alignment"><label>Entregas, prazos, responsabilidades e critérios de aceite<textarea name="text" required maxlength="6000">'+esc(p.alignment)+'</textarea></label><button>Publicar alinhamento</button></form></details>':'')+
+      (canReview&&p.alignment&&!p.confirmed?'<form id="confirm"><label>Correção, se necessária<textarea name="comment" maxlength="4000"></textarea></label><div class="row"><button name="decision" value="confirm">Confirmar alinhamento</button><button class="alt" name="decision" value="change">Pedir correção</button></div></form>':'')+'</section>'+
+      materials(p)+reviews(p,canReview)+
+      (p.history.length?'<details><summary>Histórico do projeto</summary><ul>'+[...p.history].reverse().map(entry=>'<li>'+esc(new Date(entry.at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}))+' · '+esc(entry.actor)+' · '+esc(entry.event)+'</li>').join('')+'</ul></details>':'')+'</div></div>';
+    windowizeProject(p,oldProjects,previousOpen);
+    previewReadOnly();
+  }
+  app.addEventListener('click', event => {
+    const sectionLink=event.target.closest('a[href^="#"]');
+    if(sectionLink && app.dataset.project && getWindow(sectionLink.getAttribute('href').slice(1))){event.preventDefault();showWindow(sectionLink.getAttribute('href').slice(1));return;}
+    const button=event.target.closest('[data-palette-add],[data-palette-remove]');
+    if(!button || button.disabled) return;
+    const list=app.querySelector('#palette-list');
+    if(!list) return;
+    if(button.hasAttribute('data-palette-add')) {
+      list.insertAdjacentHTML('beforeend',paletteRow('#D50072',list.children.length+1));
+      list.lastElementChild.querySelector('.palette-picker').focus();
+    } else button.closest('.palette-row').remove();
+  });
+  app.addEventListener('input', event => {
+    if(event.target.matches('.palette-picker')) event.target.closest('.palette-row').querySelector('.palette-hex').value=event.target.value.toUpperCase();
+    if(event.target.matches('.palette-hex') && /^#[0-9a-f]{6}$/i.test(event.target.value)) event.target.closest('.palette-row').querySelector('.palette-picker').value=event.target.value;
+  });
+  app.addEventListener('click', async event => {
+    const button = event.target.closest('button');
+    if (!button || (!button.dataset.open && !button.dataset.lead && !button.dataset.gate && !button.dataset.contractShift && !button.hasAttribute('data-back') && !button.dataset.card)) return;
+    msg('');
+    try {
+      if (button.dataset.gate) { await api('project/'+app.dataset.project,{kind:'delivery_gate',file:button.dataset.file,action:button.dataset.gate}); await open(app.dataset.project); msg('Etapa interna registrada.'); }
+      else if (button.dataset.contractShift) { contractWeek=shiftWeek(contractWeek,Number(button.dataset.contractShift)); await open(app.dataset.project); document.querySelector('#contrato').scrollIntoView(); }
+      else if (button.dataset.lead) await openLead(button.dataset.lead);
+      else if (button.dataset.open) { cardIndex=0; await open(button.dataset.open); }
+      else if (button.dataset.card) { cardIndex+=Number(button.dataset.card); await open(app.dataset.project); document.querySelector('#aprovacoes').scrollIntoView(); }
+      else await dashboard();
+    } catch (error) { msg(error.message); }
+  });
+  async function moveTask(id,lane) {
+    try { await api('project/'+app.dataset.project,{kind:'move',id,lane}); await open(app.dataset.project); msg('Tarefa movida.'); }
+    catch (error) { msg(error.message); await open(app.dataset.project).catch(()=>{}); }
+  }
+  app.addEventListener('change',event=>{
+    if(event.target.dataset.move) void moveTask(event.target.dataset.move,Number(event.target.value));
+    if(event.target.dataset.requestStatus) void (async()=>{try{await api('project/'+app.dataset.project,{kind:'request_status',id:event.target.dataset.requestStatus,status:event.target.value});await open(app.dataset.project);msg('Estado da solicitação atualizado.');}catch(error){msg(error.message);await open(app.dataset.project).catch(()=>{});}})();
+    if(event.target.dataset.contractRule) void (async()=>{
+      const box=event.target;
+      try { await api('project/'+app.dataset.project,{kind:'contract_check',ruleId:box.dataset.contractRule,period:box.dataset.contractPeriod,slot:Number(box.dataset.contractSlot),done:box.checked}); await open(app.dataset.project); msg('Entrega atualizada no contrato.'); }
+      catch(error) { msg(error.message); await open(app.dataset.project).catch(()=>{}); }
+    })();
+  });
+  app.addEventListener('dragstart',event=>{
+    const task=event.target.closest('[data-task]');
+    if(!task||!admin)return;
+    dragId=task.dataset.task;
+    event.dataTransfer.setData('text/plain',dragId);
+  });
+  app.addEventListener('dragover',event=>{const lane=event.target.closest('[data-lane]');if(dragId&&lane){event.preventDefault();lane.dataset.over='true';}});
+  app.addEventListener('dragleave',event=>{const lane=event.target.closest('[data-lane]');if(lane&&!lane.contains(event.relatedTarget))delete lane.dataset.over;});
+  app.addEventListener('dragend',()=>{dragId=null;app.querySelectorAll('[data-over]').forEach(el=>delete el.dataset.over);});
+  app.addEventListener('drop',event=>{
+    const lane=event.target.closest('[data-lane]');
+    if(!lane||!dragId)return;
+    event.preventDefault();
+    void moveTask(dragId,Number(lane.dataset.lane));
+    dragId=null;
+  });
+  app.addEventListener('pointerdown',event=>{
+    const card=event.target.closest('[data-swipe]');
+    if(!card||!document.querySelector('#review')||event.target.closest('a,button')||event.button!==0)return;
+    gesture={card,x:event.clientX,y:event.clientY,pointer:event.pointerId};
+    card.setPointerCapture(event.pointerId);
+  });
+  app.addEventListener('pointermove',event=>{
+    if(gesture?.pointer!==event.pointerId)return;
+    const dx=event.clientX-gesture.x;
+    const dy=event.clientY-gesture.y;
+    gesture.card.style.transform='translate('+Math.max(-95,Math.min(95,dx))+'px,'+Math.max(-50,Math.min(0,dy))+'px) rotate('+Math.max(-8,Math.min(8,dx/14))+'deg)';
+  });
+  app.addEventListener('pointercancel',()=>{if(gesture)gesture.card.style.transform='';gesture=null;});
+  app.addEventListener('pointerup',event=>{
+    if(gesture?.pointer!==event.pointerId)return;
+    const dx=event.clientX-gesture.x;
+    const dy=event.clientY-gesture.y;
+    gesture.card.style.transform='';
+    gesture=null;
+    const form=document.querySelector('#review');
+    if(!form)return;
+    const buttons=[...form.querySelectorAll('button')];
+    if(dy < -75 && Math.abs(dx)<Math.abs(dy))form.requestSubmit(buttons[2]);
+    else if(dx>80)form.requestSubmit(buttons[1]);
+    else if(dx < -80){
+      if(form.elements.comment.value.trim())form.requestSubmit(buttons[0]);
+      else { form.elements.comment.focus(); msg('Descreva o ajuste e clique em Pedir ajuste.'); }
+    }
+  });
+  app.addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.target;
+    const data = new FormData(form);
+    const fields = Object.fromEntries(data);
+    const action = event.submitter?.value;
+    const id = app.dataset.project;
+    const buttons = [...form.querySelectorAll('button')];
+    buttons.forEach(button => { button.disabled = true; });
+    msg('Salvando…');
+    try {
+      if (form.id === 'setup') { await api('setup', fields); await dashboard(); }
+      else if (form.id === 'lead-create') { const lead = await api('crm',fields); activeLead=lead.id; await crmDashboard(); }
+      else if (form.id === 'lead-edit') { await api('lead/'+form.dataset.leadId,fields); await crmDashboard(); }
+      else if (form.id === 'gallery-upload') { await api('gallery',data); await dashboard(); }
+      else if (form.id === 'create') { const project = await api('projects',{...fields,services:data.getAll('service').map(Number)}); await open(project.id); if(project.inviteUrl){msg('Projeto criado. Envie ao cliente este link para ele criar a senha: '+project.inviteUrl);return;} }
+      else if (form.id === 'brief') { await api('project/'+id,{kind:'brief',answers:fields,palette:data.getAll('palette'),submit:action==='send'}); if(action==='send') await open(id); }
+      else if (form.id === 'alignment') { await api('project/'+id,{kind:'alignment',text:fields.text}); await open(id); }
+      else if (form.id === 'confirm') { await api('project/'+id,{kind:'confirm',confirm:action==='confirm',comment:fields.comment}); await open(id); }
+      else if (form.id === 'upload' || form.id === 'delivery') { if(form.id==='delivery')data.set('delivery','1');await api('upload/'+id,data); await open(id); }
+      else if (form.id === 'link') { await api('project/'+id,{kind:'link',name:fields.name,link:fields.link}); await open(id); }
+      else if (form.id === 'task') { await api('project/'+id,{kind:'task',title:fields.title,note:fields.note,due:fields.due}); await open(id); }
+      else if (form.id === 'contract-meta') { await api('project/'+id,{kind:'contract_meta',summary:fields.summary,start:fields.start,end:fields.end}); await open(id); }
+      else if (form.id === 'contract-rule') { await api('project/'+id,{kind:'contract_rule',title:fields.title,cadence:fields.cadence,quantity:Number(fields.quantity),dueDay:Number(fields.dueDay),dueDate:fields.dueDate}); await open(id); }
+      else if (form.id === 'request') { await api('project/'+id,{kind:'request',title:fields.title,description:fields.description}); await open(id); }
+      else if (form.dataset.review) { await api('project/'+id,{kind:'review',file:form.dataset.review,decision:action,comment:fields.comment}); await open(id); }
+      msg(form.id === 'brief' && action === 'draft' ? 'Rascunho salvo.' : 'Alteração registrada.');
+    } catch (error) { msg(error.message); } finally { buttons.forEach(button => { button.disabled = false; }); }
+  });
+  dashboard().then(() => {
+    const id = new URLSearchParams(location.search).get('projeto');
+    if (id) return open(id);
+  }).catch(error => { app.textContent = ''; msg(error.message); });
+})(["Conteúdo e redes sociais","Identidade visual e design","Campanhas e anúncios","Site ou landing page","Software e automação"],{"Sobre o negócio":"Nome da marca e grafia oficial|Seu nome, função e contato|O que o negócio faz?|Onde atende?|Em que fase está?|Quais canais já estão ativos? Envie os links.|Por que decidiu contratar agora?|Quais serviços contratou nesta etapa?","Objetivo e expectativa":"Qual problema você quer resolver?|O que precisa acontecer em 90 dias para a contratação valer a pena?|Qual resultado tem prioridade?|Qual é a meta, o ponto de partida e o prazo de medição?|Quais entregas espera receber da MA RY?|Quais atividades espera que a MA RY assuma no dia a dia?|O que faria o projeto ser insatisfatório mesmo com as entregas concluídas?|Há data fixa? O que precisa estar pronto até lá?","Oferta e vendas":"O que vocês vendem e qual oferta deve receber atenção?|Qual oferta vende mais? Qual querem vender mais?|Quais preços, condições, prazos e regras podem ser divulgados?|Como funciona a compra e quem atende em cada etapa?|Em que ponto as pessoas costumam desistir?|Quais são as dúvidas e objeções mais comuns? Use as palavras dos clientes.|Que pedidos ou perfis preferem evitar? Por quê?|Qual é a capacidade de atendimento, agenda ou estoque?|Quais datas, épocas e promoções afetam a procura?","Público":"Quem compra hoje e quem vocês querem atrair?|Descreva um cliente real que adoraria atender de novo. Como chegou e por que fechou?|O que leva uma pessoa a procurar essa solução?|O que ela já tentou? Que outras opções considera?|Quem pesquisa, decide, paga ou influencia a escolha?|O que a pessoa precisa ver para confiar e avançar?|Quais três frases reais ajudam a entender o público? Oculte dados pessoais.","Posicionamento e voz":"Por que escolhem vocês? Dê um exemplo prático.|Que impressão a marca passa hoje? Que impressão deveria passar?|Que parte da história vale contar? O que é privado?|Como a marca deve falar? Dê um exemplo que combina e um que soaria estranho.|Quais assuntos, promessas, imagens ou tipos de humor devemos evitar?|Quais concorrentes ou marcas você observa? Envie links e diga o motivo.|Quais depoimentos, avaliações, trabalhos e resultados podem ser usados?|Que regras profissionais ou internas afetam a comunicação? Quem valida?","Materiais e aprovação":"Que materiais e dados já existem? Envie links.|O que precisa ser preservado? Onde a MA RY pode propor mudanças?|Quem pode gravar, enviar dados ou liberar materiais?|Quem aprova e quem reúne os comentários?|Quanto tempo precisam para revisar? Há períodos de indisponibilidade?|Qual canal usaremos para aprovação? Quem acompanha?|Se prazo, orçamento e volume entrarem em conflito, qual tem prioridade?|O que deu certo ou errado com fornecedores anteriores?","Encerramento":"O que eu preciso saber para interpretar sua marca direito?|Que decisões estão em aberto, com quem e até quando?|O que ficou faltando perguntar?"},["Quais perfis e formatos têm prioridade?|Quais posts já geraram contatos ou vendas? Envie links.|Que informações precisam estar fáceis de encontrar?|Sobre quais temas a marca tem experiência real?|Quem pode gravar e com que frequência? Prefere roteiro, tópicos ou fala livre?|Quais imagens e bastidores podem aparecer? Que autorizações são necessárias?|Quem responde directs e comentários e acompanha as vendas?|Quais métricas estão disponíveis e quem pode liberá-las?","Onde a peça será usada? Informe formato, dimensões, tempo de exibição e especificações.|O que deve ser mantido, refinado ou redesenhado?|Envie três referências e explique o que gosta em cada uma.|Que estilos devem ser evitados e por quê?|Quais itens precisam aparecer? Envie textos e versões oficiais.|O que deve ser entendido em segundos e qual ação a pessoa deve tomar?|Quem editará ou aplicará os arquivos? Quais formatos precisa?","Qual oferta será anunciada? Informe valor, condições, validade, capacidade e região.|Qual ação é o objetivo da campanha?|Qual é o orçamento de mídia e por quanto tempo?|Quais campanhas anteriores rodaram e que resultados tiveram?|Onde a pessoa chega depois do clique e quem atende?|Como acompanharemos agendamentos e vendas? Quem registra?|O que é um contato qualificado? Quem deve ficar fora?|Que provas sustentam a campanha e o que precisa ser aprovado antes?","Qual é a ação principal que o visitante deve conseguir realizar?|De onde chegam os visitantes e o que já sabem sobre vocês?|Quais páginas, informações e funções são indispensáveis?|Que dúvidas precisam ser resolvidas antes do clique principal?|Quem administra domínio e hospedagem? O que precisa ser migrado?|Quais integrações são necessárias?|Quais dados serão coletados e por quem? Já existem textos de privacidade ou termos?|Quem vai atualizar o site e o que precisa editar?|Quais cenários precisam funcionar para aprovar a publicação?","Descreva um caso real da rotina de ponta a ponta.|Onde há mais demora, erro ou retrabalho? Com qual frequência?|O que dispara a automação, o que acontece no fim e quando uma pessoa intervém?|Como lidar com dados ausentes, duplicados, falhas e correções?|Quais sistemas precisam conversar e quem os administra?|Quem usa a solução e quais permissões precisa ter?|Que dados históricos precisam ser importados e em qual formato?|Qual o volume atual e esperado? Há picos ou prazos críticos?|O que entra agora e o que pode vir depois?|Quais casos reais usaremos para testar e quem aprova?|Quem cuida das exceções, altera regras e aciona suporte?"],["A fazer","Em andamento","Aguardando aprovação","Concluído"],[["pink-glitter","Pink Glitter","✦"],["pink-fade","Pink Fade","♡"],["rgb-dark","RGB Dark","◈"],["bow-hearts","Lacinho e corações","🎀"],["maple-finger","MapleStory","☞"],["iori","Iori","➤"],["cat-paw","Patinha de gato","🐾"],["stick-man","Stick Man","♟"]])</script><script>(function musicPlayerClient(){
+  const player=document.querySelector('#mini-player');if(!player)return;
+  const audio=document.querySelector('#mini-audio'),trackLabel=document.querySelector('#mini-track'),playButton=document.querySelector('#mini-play');
+  const client=Boolean(document.body.classList.contains('client-os'));
+  if(client){document.querySelector('.xp-desktop').append(player);player.hidden=true;document.querySelector('#mini-minimize').dataset.xpMinimize='music';}
+  else{player.dataset.minimized='true';document.querySelector('#mini-minimize').textContent='□';document.querySelector('#mini-minimize').setAttribute('aria-label','Restaurar Mini Player');}
+  let tracks=[],index=0,ready=false;
+  const saved=(()=>{try{return JSON.parse(localStorage.getItem('ma-ry-music-prefs')||'{}')}catch{return{}}})();
+  const handoff=(()=>{try{return JSON.parse(sessionStorage.getItem('ma-ry-music-playback')||'{}')}catch{return{}}})();
+  const skin=['xp','pink','glitter'].includes(saved.skin)?saved.skin:'xp';player.dataset.skin=skin;document.querySelector('#mini-skin').value=skin;
+  const volume=Number.isFinite(saved.volume)?Math.max(0,Math.min(1,saved.volume)):.7;audio.volume=volume;document.querySelector('#mini-volume').value=String(Math.round(volume*100));document.querySelector('#mini-shuffle').checked=Boolean(saved.shuffle);
+  const persist=()=>{const prefs={skin:player.dataset.skin,volume:audio.volume,shuffle:document.querySelector('#mini-shuffle').checked};localStorage.setItem('ma-ry-music-prefs',JSON.stringify(prefs));if(client)fetch('/api/theme',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({music:prefs})}).catch(()=>{});};
+  if(client)fetch('/api/theme').then(r=>r.json()).then(data=>{if(!data.music)return;const p=data.music;if(['xp','pink','glitter'].includes(p.skin)){player.dataset.skin=p.skin;document.querySelector('#mini-skin').value=p.skin;}if(typeof p.volume==='number'){audio.volume=Math.max(0,Math.min(1,p.volume));document.querySelector('#mini-volume').value=String(Math.round(audio.volume*100));}document.querySelector('#mini-shuffle').checked=Boolean(p.shuffle);}).catch(()=>{});
+  const savePosition=()=>{if(!ready)return;sessionStorage.setItem('ma-ry-music-playback',JSON.stringify({id:tracks[index]?.id,time:audio.currentTime||0,playing:!audio.paused,at:Date.now()}));};
+  const select=(next,play=false)=>{if(!tracks.length)return;index=(next+tracks.length)%tracks.length;const t=tracks[index];audio.src='/musicas/arquivo/'+t.id;trackLabel.textContent=t.title+' · '+t.artist;savePosition();if(play)audio.play().catch(()=>{trackLabel.textContent=t.title+' · '+t.artist+' — clique em Reproduzir';});};
+  fetch('/api/music').then(r=>r.json()).then(data=>{tracks=data.items||[];ready=true;if(!tracks.length){trackLabel.textContent='A seleção musical da MA RY chegará em breve.';for(const id of ['mini-prev','mini-play','mini-next'])document.querySelector('#'+id).disabled=true;return;}index=Math.max(0,tracks.findIndex(item=>item.id===handoff.id));select(index);if(handoff.id===tracks[index].id&&handoff.time>0){audio.addEventListener('loadedmetadata',()=>{audio.currentTime=Math.min(handoff.time,Math.max(0,audio.duration-1));if(handoff.playing&&Date.now()-handoff.at<30000)audio.play().catch(()=>{trackLabel.textContent=tracks[index].title+' · '+tracks[index].artist+' — clique em Reproduzir';});},{once:true});audio.load();}}).catch(()=>{trackLabel.textContent='Playlist indisponível.';});
+  document.querySelector('#mini-play').addEventListener('click',()=>{if(!tracks.length)return;if(audio.paused)audio.play().catch(()=>{trackLabel.textContent='Não foi possível reproduzir este arquivo.';});else audio.pause();});
+  document.querySelector('#mini-prev').addEventListener('click',()=>select(index-1,!audio.paused));document.querySelector('#mini-next').addEventListener('click',()=>{const next=document.querySelector('#mini-shuffle').checked&&tracks.length>1?(index+1+Math.floor(Math.random()*(tracks.length-1)))%tracks.length:index+1;select(next,!audio.paused);});
+  audio.addEventListener('ended',()=>{const next=document.querySelector('#mini-shuffle').checked&&tracks.length>1?(index+1+Math.floor(Math.random()*(tracks.length-1)))%tracks.length:index+1;select(next,true);});audio.addEventListener('play',()=>{player.dataset.playing='true';playButton.textContent='⏸';playButton.setAttribute('aria-label','Pausar');document.querySelectorAll('[data-mini-control="play"]').forEach(button=>button.textContent='⏸');savePosition();});audio.addEventListener('pause',()=>{player.dataset.playing='false';playButton.textContent='▶';playButton.setAttribute('aria-label','Reproduzir');document.querySelectorAll('[data-mini-control="play"]').forEach(button=>button.textContent='▶');savePosition();});audio.addEventListener('timeupdate',()=>{if(Math.floor(audio.currentTime)%4===0)savePosition();});addEventListener('pagehide',savePosition);
+  document.addEventListener('click',event=>{const button=event.target.closest('[data-mini-control]');if(!button)return;const action=button.dataset.miniControl;if(action==='play'){if(!tracks.length)return;if(audio.paused)audio.play().catch(()=>{trackLabel.textContent='Não foi possível reproduzir este arquivo.';});else audio.pause();}else if(action==='prev')select(index-1,!audio.paused);else if(action==='next'){const next=document.querySelector('#mini-shuffle').checked&&tracks.length>1?(index+1+Math.floor(Math.random()*(tracks.length-1)))%tracks.length:index+1;select(next,!audio.paused);}else if(action==='close'){audio.pause();audio.currentTime=0;savePosition();player.hidden=true;document.querySelector('#music-task-controls')?.setAttribute('hidden','');document.querySelector('[data-xp-task="music"]')?.remove();if(!client)document.querySelector('#mini-reopen').hidden=false;}});
+  document.querySelector('#mini-reopen').addEventListener('click',()=>{player.hidden=false;document.querySelector('#mini-reopen').hidden=true;player.dataset.minimized='true';document.querySelector('#mini-minimize').textContent='□';document.querySelector('#mini-minimize').setAttribute('aria-label','Restaurar Mini Player');});
+  document.querySelector('#mini-volume').addEventListener('input',event=>{audio.volume=Number(event.target.value)/100;persist();});document.querySelector('#mini-skin').addEventListener('change',event=>{player.dataset.skin=event.target.value;persist();});document.querySelector('#mini-shuffle').addEventListener('change',persist);
+  document.querySelector('#mini-minimize').addEventListener('click',()=>{if(client)return;player.dataset.minimized=player.dataset.minimized==='true'?'false':'true';document.querySelector('#mini-minimize').textContent=player.dataset.minimized==='true'?'□':'_';document.querySelector('#mini-minimize').setAttribute('aria-label',player.dataset.minimized==='true'?'Restaurar Mini Player':'Minimizar Mini Player');});
+  if(client){let drag=null;player.querySelector('.mini-player-bar').addEventListener('pointerdown',event=>{if(event.target.closest('button')||event.pointerType==='touch')return;const rect=player.getBoundingClientRect(),desk=document.querySelector('.xp-desktop').getBoundingClientRect();player.style.left=(rect.left-desk.left)+'px';player.style.top=(rect.top-desk.top)+'px';player.style.right='auto';player.style.bottom='auto';drag={x:event.clientX,y:event.clientY,left:rect.left-desk.left,top:rect.top-desk.top};event.currentTarget.setPointerCapture(event.pointerId);});player.querySelector('.mini-player-bar').addEventListener('pointermove',event=>{if(!drag)return;const desk=document.querySelector('.xp-desktop');player.style.left=Math.max(0,Math.min(desk.clientWidth-player.offsetWidth,drag.left+event.clientX-drag.x))+'px';player.style.top=Math.max(0,Math.min(desk.clientHeight-48-player.offsetHeight,drag.top+event.clientY-drag.y))+'px';});player.querySelector('.mini-player-bar').addEventListener('pointerup',()=>{drag=null;});}
+})()</script></body></html>

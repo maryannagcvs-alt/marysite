@@ -1,0 +1,568 @@
+{
+  "package": "MA RY OS | Dossiê Digital do Cliente",
+  "version": "1.0",
+  "created": "2026-11-21",
+  "brand": {
+    "name": "MA RY",
+    "tagline": "Criatividade, Caos & Soluções",
+    "instagram": "@madosaas",
+    "colors": [
+      "#FEFFC7",
+      "#FB0790",
+      "#B03D9F"
+    ]
+  },
+  "role_definitions": {
+    "nena": "site_publico_vendas",
+    "nany": "portal_cliente_atendimento",
+    "nana": "painel_admin_secretaria_executiva",
+    "mary": "admin_criativo_direcao_e_revisao"
+  },
+  "rules": {
+    "default_visibility": "admin_pending_review",
+    "portal_requires_auth": true,
+    "tenant_isolation": true,
+    "audit_records": true,
+    "human_approval_before_publish": true,
+    "no_secrets_in_documents": true,
+    "legal_templates_require_review": true
+  },
+  "files": [
+    {
+      "path": "00_INICIO/LEIA_PRIMEIRO.md",
+      "title": "MA RY OS — Instruções de implantação",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "guia",
+      "format": "markdown"
+    },
+    {
+      "path": "01_CADASTRO/01_Ficha_cadastral.md",
+      "title": "Ficha cadastral do cliente",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "cadastro",
+      "format": "markdown"
+    },
+    {
+      "path": "01_CADASTRO/02_Contato_e_responsaveis.md",
+      "title": "Mapa de contatos e responsáveis",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "documento",
+      "format": "markdown"
+    },
+    {
+      "path": "02_CONTRATOS/01_Proposta_comercial.md",
+      "title": "Proposta comercial personalizada",
+      "visibility": "cliente",
+      "review_required": true,
+      "type": "documento",
+      "format": "markdown"
+    },
+    {
+      "path": "02_CONTRATOS/02_Contrato_prestacao_servicos_MINUTA.md",
+      "title": "Minuta-base de contrato de prestação de serviços",
+      "visibility": "cliente",
+      "review_required": true,
+      "type": "documento",
+      "format": "markdown"
+    },
+    {
+      "path": "02_CONTRATOS/03_Anexo_escopo_contratado.md",
+      "title": "Anexo de escopo e limites do serviço",
+      "visibility": "cliente",
+      "review_required": true,
+      "type": "documento",
+      "format": "markdown"
+    },
+    {
+      "path": "02_CONTRATOS/04_Termo_aditivo_escopo_MINUTA.md",
+      "title": "Minuta de aditivo de escopo ou prazo",
+      "visibility": "cliente",
+      "review_required": true,
+      "type": "documento",
+      "format": "markdown"
+    },
+    {
+      "path": "02_CONTRATOS/05_Termo_confidencialidade_MINUTA.md",
+      "title": "Minuta de termo de confidencialidade",
+      "visibility": "cliente",
+      "review_required": true,
+      "type": "documento",
+      "format": "markdown"
+    },
+    {
+      "path": "02_CONTRATOS/06_Termo_autorizacao_portfolio_MINUTA.md",
+      "title": "Autorização de divulgação de projeto ou depoimento",
+      "visibility": "cliente",
+      "review_required": true,
+      "type": "documento",
+      "format": "markdown"
+    },
+    {
+      "path": "02_CONTRATOS/07_Termo_encerramento_MINUTA.md",
+      "title": "Registro de encerramento ou conclusão do projeto",
+      "visibility": "cliente",
+      "review_required": true,
+      "type": "documento",
+      "format": "markdown"
+    },
+    {
+      "path": "03_BRIEFINGS/01_Briefing_geral.md",
+      "title": "Briefing geral de projeto",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "briefing",
+      "format": "markdown"
+    },
+    {
+      "path": "03_BRIEFINGS/02_Briefing_social_media.md",
+      "title": "Briefing de gestão de redes sociais",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "briefing",
+      "format": "markdown"
+    },
+    {
+      "path": "03_BRIEFINGS/03_Briefing_design_branding.md",
+      "title": "Briefing de design e identidade visual",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "briefing",
+      "format": "markdown"
+    },
+    {
+      "path": "03_BRIEFINGS/04_Briefing_site_software.md",
+      "title": "Briefing funcional — site, software ou automação",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "briefing",
+      "format": "markdown"
+    },
+    {
+      "path": "03_BRIEFINGS/05_Briefing_campanha.md",
+      "title": "Briefing de campanha criativa",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "briefing",
+      "format": "markdown"
+    },
+    {
+      "path": "03_BRIEFINGS/06_Solicitacao_complemento.md",
+      "title": "Solicitação de informações complementares",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "briefing",
+      "format": "markdown"
+    },
+    {
+      "path": "04_ESTRATEGIA/01_Diagnostico_de_comunicacao.md",
+      "title": "Diagnóstico de comunicação e experiência",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "estrategia",
+      "format": "markdown"
+    },
+    {
+      "path": "04_ESTRATEGIA/02_Plano_estrategico.md",
+      "title": "Plano estratégico do projeto",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "estrategia",
+      "format": "markdown"
+    },
+    {
+      "path": "04_ESTRATEGIA/03_Calendario_editorial.md",
+      "title": "Calendário editorial e campanhas",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "planejamento",
+      "format": "markdown"
+    },
+    {
+      "path": "04_ESTRATEGIA/04_Guia_voz_e_marca_cliente.md",
+      "title": "Guia de identidade e voz do cliente",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "guia",
+      "format": "markdown"
+    },
+    {
+      "path": "05_IDENTIDADE_ARQUIVOS/01_Indice_arquivos_de_marca.md",
+      "title": "Inventário de materiais e arquivos da marca",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "inventario",
+      "format": "markdown"
+    },
+    {
+      "path": "05_IDENTIDADE_ARQUIVOS/02_Autorizacoes_de_materiais.md",
+      "title": "Registro de licenças e permissões de materiais",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "inventario",
+      "format": "markdown"
+    },
+    {
+      "path": "06_CONTEUDOS_CAMPANHAS/01_Ficha_de_conteudo.md",
+      "title": "Ficha técnica de conteúdo",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "conteudo",
+      "format": "markdown"
+    },
+    {
+      "path": "06_CONTEUDOS_CAMPANHAS/02_Plano_de_campanha.md",
+      "title": "Plano de campanha",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "campanha",
+      "format": "markdown"
+    },
+    {
+      "path": "06_CONTEUDOS_CAMPANHAS/03_Roteiro_video.md",
+      "title": "Modelo de roteiro de vídeo",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "conteudo",
+      "format": "markdown"
+    },
+    {
+      "path": "07_APROVACOES/01_Solicitacao_de_aprovacao.md",
+      "title": "Solicitação de aprovação de material",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "aprovacao",
+      "format": "markdown"
+    },
+    {
+      "path": "07_APROVACOES/02_Registro_de_revisao.md",
+      "title": "Registro de revisões e alterações",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "aprovacao",
+      "format": "markdown"
+    },
+    {
+      "path": "07_APROVACOES/03_Aceite_de_entrega.md",
+      "title": "Registro de aceite da entrega",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "aprovacao",
+      "format": "markdown"
+    },
+    {
+      "path": "08_RELATORIOS/01_Relatorio_periodico.md",
+      "title": "Relatório periódico de desempenho",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "relatorio",
+      "format": "markdown"
+    },
+    {
+      "path": "08_RELATORIOS/02_Relatorio_encerramento.md",
+      "title": "Relatório de encerramento do projeto",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "relatorio",
+      "format": "markdown"
+    },
+    {
+      "path": "09_FINANCEIRO/01_Fatura_cobranca_MODELO.md",
+      "title": "Registro de cobrança ou fatura",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "financeiro",
+      "format": "markdown"
+    },
+    {
+      "path": "09_FINANCEIRO/02_Recibo_MODELO.md",
+      "title": "Minuta de recibo de pagamento",
+      "visibility": "cliente",
+      "review_required": true,
+      "type": "financeiro",
+      "format": "markdown"
+    },
+    {
+      "path": "09_FINANCEIRO/03_Extrato_financeiro_cliente.md",
+      "title": "Resumo financeiro do cliente",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "financeiro",
+      "format": "markdown"
+    },
+    {
+      "path": "10_ATENDIMENTO/01_Registro_de_solicitacao.md",
+      "title": "Registro de solicitação do cliente",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "atendimento",
+      "format": "markdown"
+    },
+    {
+      "path": "10_ATENDIMENTO/02_Historico_decisoes.md",
+      "title": "Histórico de atendimento e decisões",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "atendimento",
+      "format": "markdown"
+    },
+    {
+      "path": "10_ATENDIMENTO/03_Pedido_de_servico_extra.md",
+      "title": "Solicitação de serviço fora do escopo",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "atendimento",
+      "format": "markdown"
+    },
+    {
+      "path": "11_ENTREGAS/01_Checklist_de_entrega.md",
+      "title": "Checklist de entrega final",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "entrega",
+      "format": "markdown"
+    },
+    {
+      "path": "11_ENTREGAS/02_Indice_de_entregas.md",
+      "title": "Índice dos arquivos finais entregues",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "entrega",
+      "format": "markdown"
+    },
+    {
+      "path": "12_SITES_SOFTWARE/01_Requisitos_e_criterios_aceite.md",
+      "title": "Especificação e critérios de aceite de software",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "software",
+      "format": "markdown"
+    },
+    {
+      "path": "12_SITES_SOFTWARE/02_Roteiro_de_testes_e_homologacao.md",
+      "title": "Roteiro de testes e homologação",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "software",
+      "format": "markdown"
+    },
+    {
+      "path": "12_SITES_SOFTWARE/03_Manual_de_utilizacao.md",
+      "title": "Manual de utilização do site ou sistema",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "software",
+      "format": "markdown"
+    },
+    {
+      "path": "90_INTERNO_ADMIN/01_Ficha_interna_cliente.md",
+      "title": "Dossiê interno da conta — restrito",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "interno",
+      "format": "markdown"
+    },
+    {
+      "path": "90_INTERNO_ADMIN/02_Checklist_onboarding_operacional.md",
+      "title": "Checklist interno de onboarding",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "checklist",
+      "format": "markdown"
+    },
+    {
+      "path": "90_INTERNO_ADMIN/03_Politica_de_revisoes_escopo.md",
+      "title": "Procedimento interno de revisões e escopo",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "politica",
+      "format": "markdown"
+    },
+    {
+      "path": "90_INTERNO_ADMIN/04_Protocolo_qualidade_Mary.md",
+      "title": "Protocolo interno de qualidade — Mary",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "politica",
+      "format": "markdown"
+    },
+    {
+      "path": "90_INTERNO_ADMIN/05_Politica_acesso_seguranca.md",
+      "title": "Política interna de acesso e segurança",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "politica",
+      "format": "markdown"
+    },
+    {
+      "path": "90_INTERNO_ADMIN/06_Registro_de_consumo_e_custos.md",
+      "title": "Controle interno de custos e rentabilidade",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "financeiro",
+      "format": "markdown"
+    },
+    {
+      "path": "90_INTERNO_ADMIN/07_Matriz_aprovacoes.md",
+      "title": "Matriz de decisões e aprovações",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "politica",
+      "format": "markdown"
+    },
+    {
+      "path": "90_INTERNO_ADMIN/08_Retencao_e_privacidade_CHECKLIST.md",
+      "title": "Checklist de privacidade e retenção — adequação necessária",
+      "visibility": "admin",
+      "review_required": true,
+      "type": "checklist",
+      "format": "markdown"
+    },
+    {
+      "path": "90_INTERNO_ADMIN/09_Procedimento_de_incidente.md",
+      "title": "Procedimento interno de incidente e interrupção",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "politica",
+      "format": "markdown"
+    },
+    {
+      "path": "90_INTERNO_ADMIN/10_Descricao_de_agentes.md",
+      "title": "Funções e fronteiras dos quatro agentes",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "guia",
+      "format": "markdown"
+    },
+    {
+      "path": "70_FORMULARIOS_JSON/cadastro_cliente.json",
+      "title": "Cadastro Cliente",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "formulario",
+      "format": "json"
+    },
+    {
+      "path": "70_FORMULARIOS_JSON/briefing_geral.json",
+      "title": "Briefing Geral",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "formulario",
+      "format": "json"
+    },
+    {
+      "path": "70_FORMULARIOS_JSON/briefing_social_media.json",
+      "title": "Briefing Social Media",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "formulario",
+      "format": "json"
+    },
+    {
+      "path": "70_FORMULARIOS_JSON/briefing_design.json",
+      "title": "Briefing Design",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "formulario",
+      "format": "json"
+    },
+    {
+      "path": "70_FORMULARIOS_JSON/briefing_site_software.json",
+      "title": "Briefing Site Software",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "formulario",
+      "format": "json"
+    },
+    {
+      "path": "70_FORMULARIOS_JSON/briefing_campanha.json",
+      "title": "Briefing Campanha",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "formulario",
+      "format": "json"
+    },
+    {
+      "path": "70_FORMULARIOS_JSON/solicitacao_cliente.json",
+      "title": "Solicitacao Cliente",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "formulario",
+      "format": "json"
+    },
+    {
+      "path": "70_FORMULARIOS_JSON/aprovacao_conteudo.json",
+      "title": "Aprovacao Conteudo",
+      "visibility": "cliente",
+      "review_required": false,
+      "type": "formulario",
+      "format": "json"
+    },
+    {
+      "path": "70_FORMULARIOS_JSON/autorizacao_portfolio.json",
+      "title": "Autorizacao Portfolio",
+      "visibility": "cliente",
+      "review_required": true,
+      "type": "formulario",
+      "format": "json"
+    },
+    {
+      "path": "80_IMPORTACAO_CSV/clientes.csv",
+      "title": "Estrutura CSV clientes.csv",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "importacao",
+      "format": "csv"
+    },
+    {
+      "path": "80_IMPORTACAO_CSV/projetos.csv",
+      "title": "Estrutura CSV projetos.csv",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "importacao",
+      "format": "csv"
+    },
+    {
+      "path": "80_IMPORTACAO_CSV/conteudos.csv",
+      "title": "Estrutura CSV conteudos.csv",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "importacao",
+      "format": "csv"
+    },
+    {
+      "path": "80_IMPORTACAO_CSV/solicitacoes.csv",
+      "title": "Estrutura CSV solicitacoes.csv",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "importacao",
+      "format": "csv"
+    },
+    {
+      "path": "80_IMPORTACAO_CSV/financeiro_cliente.csv",
+      "title": "Estrutura CSV financeiro_cliente.csv",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "importacao",
+      "format": "csv"
+    },
+    {
+      "path": "80_IMPORTACAO_CSV/aprovacoes.csv",
+      "title": "Estrutura CSV aprovacoes.csv",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "importacao",
+      "format": "csv"
+    },
+    {
+      "path": "80_IMPORTACAO_CSV/arquivos.csv",
+      "title": "Estrutura CSV arquivos.csv",
+      "visibility": "admin",
+      "review_required": false,
+      "type": "importacao",
+      "format": "csv"
+    }
+  ]
+}

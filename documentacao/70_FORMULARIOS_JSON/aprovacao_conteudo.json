@@ -1,0 +1,38 @@
+{
+  "id": "aprovacao_conteudo",
+  "label": "Aprovacao Conteudo",
+  "version": "1.0",
+  "audience": "cliente",
+  "requires_authentication": true,
+  "fields": [
+    {
+      "key": "conteudo_id",
+      "label": "Conteúdo / versão",
+      "type": "reference",
+      "required": true
+    },
+    {
+      "key": "decisao",
+      "label": "Decisão",
+      "type": "select",
+      "required": true,
+      "options": [
+        "Aprovar",
+        "Solicitar ajustes",
+        "Rejeitar"
+      ]
+    },
+    {
+      "key": "comentarios",
+      "label": "Comentários e ajustes",
+      "type": "textarea",
+      "required": false
+    }
+  ],
+  "submit": {
+    "action": "create_or_update_record",
+    "record_type": "aprovacao_conteudo",
+    "requires_permission": true,
+    "audit": true
+  }
+}

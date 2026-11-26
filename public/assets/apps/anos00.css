@@ -1,0 +1,32 @@
+/* Gabaritei os Anos 00 (prefixo .a0-) */
+.a0{display:grid;gap:12px;padding:14px;grid-auto-rows:max-content;background:radial-gradient(circle,#ffffff55 0 1.5px,transparent 2px) 0 0/18px 18px,linear-gradient(135deg,#ffd1ea,#d7b4f7 55%,#9fd8f5);color:#3b0a2c;font:13px/1.45 Tahoma,Verdana,sans-serif}
+.a0-capa{display:grid;gap:10px;justify-items:center;padding:18px;border:3px solid #fff;border-radius:18px;background:#ffffffcc;text-align:center;box-shadow:0 6px 0 #b03d9f55}
+.a0-capa p{margin:0}
+.a0-logo{font:900 18px/1 "Arial Black",Arial,sans-serif;color:#fb0790;letter-spacing:2px}
+.a0-logo b{display:block;margin-top:4px;font-size:34px;color:#3b0a2c;text-shadow:3px 3px 0 #9fd8f5,6px 6px 0 #ffd84d}
+.a0 .a0-btn{padding:10px 22px;border:0;border-radius:999px;background:linear-gradient(#ff5fae,#d40d7c);color:#fff;font:900 14px Tahoma,sans-serif;box-shadow:0 4px 0 #a4086b;cursor:pointer}
+.a0 .a0-btn2{padding:9px 18px;border:2px solid #b03d9f;border-radius:999px;background:#fff;color:#b03d9f;font:700 13px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.a0-topo{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-weight:700}
+.a0-topo i{height:10px;border-radius:999px;background:#ffffff99;position:relative;overflow:hidden}
+.a0-topo i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:linear-gradient(90deg,#fb0790,#b03d9f);transition:width .3s}
+.a0-carta{display:grid;justify-items:center;gap:4px;padding:22px 16px;border:3px solid #fff;border-radius:22px;background:#fffaf0;text-align:center;box-shadow:0 8px 0 #b03d9f44;transition:transform .25s,background .25s}
+.a0-carta.is-sim{background:#e8fff3;transform:rotate(2deg) scale(1.02)}
+.a0-carta.is-nao{background:#fff1f1;transform:rotate(-2deg) scale(.98)}
+.a0-ico{font-size:58px;line-height:1}
+.a0-carta p{margin:0;color:#b03d9f;font-weight:700}
+.a0-carta h3{margin:0;font:900 20px/1.2 "Comic Sans MS","Comic Neue",cursive;color:#3b0a2c}
+.a0-bts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.a0-bts button{padding:14px;border:3px solid #fff;border-radius:16px;font:900 16px Tahoma,sans-serif;color:#fff;cursor:pointer;box-shadow:0 5px 0 #0002}
+.a0-sim{background:linear-gradient(#5fd99a,#14a37f)}
+.a0-nao{background:linear-gradient(#ff8a9a,#c0182f)}
+.a0-bts button:disabled{opacity:.6;cursor:default}
+.a0-bts button:focus-visible,.a0 .a0-btn:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.a0-bts kbd{margin-left:6px;padding:0 6px;border:1px solid #fff9;border-radius:5px;font-size:11px}
+.a0-coment{min-height:20px;margin:0;text-align:center;font-weight:700}
+.a0-nota{font:900 64px/1 "Arial Black",Arial,sans-serif;color:#fb0790;text-shadow:4px 4px 0 #9fd8f5}
+.a0-nota small{font-size:24px;color:#3b0a2c;text-shadow:none}
+.a0-capa h3{margin:0;font-size:18px}
+.a0-capa details{width:100%;text-align:left}
+.a0-capa ul{margin:6px 0 0;padding-left:18px}
+.a0-acoes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+@media (prefers-reduced-motion:reduce){.a0-carta{transition:none}.a0-carta.is-sim,.a0-carta.is-nao{transform:none}}

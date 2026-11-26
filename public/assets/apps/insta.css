@@ -1,0 +1,135 @@
+/* Meu Insta em Movimento (prefixo .mi2-). Acompanha o tema da Área do Cliente (--tema) no topo e nos botões. */
+.mi2{--t:var(--tema,#fb0790);--t2:var(--tema-escuro,#b03d9f);position:relative;display:grid;gap:8px;padding:10px;background:linear-gradient(#fff5fb,#ffe3f1);color:#3b0a2c;font:13px/1.4 Tahoma,Verdana,sans-serif}
+.mi2-carregando,.mi2-vazio{margin:30px auto;text-align:center;color:#7a1450}
+.mi2-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mi2-perfil{display:flex;align-items:center;gap:10px}
+.mi2-anel{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;padding:3px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
+.mi2-anel b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;border:2px solid #fff;color:var(--t2);font:900 22px "Arial Black",sans-serif}
+.mi2-perfil small{display:block;color:var(--t);font:900 11px Tahoma,sans-serif;text-transform:uppercase;letter-spacing:.6px}
+.mi2-perfil strong{display:block;font:900 16px Tahoma,sans-serif;color:#3b0a2c}
+.mi2-arroba{color:#7a1450;font-weight:700}
+.mi2-arroba em{font-weight:400;font-size:11px;color:#8a7a86}
+.mi2-link{padding:2px 8px;border:1px dashed var(--t);border-radius:999px;background:#fff;color:var(--t2);font:700 12px Tahoma,sans-serif;cursor:pointer}
+.mi2-mes{display:flex;justify-content:center;align-items:center;gap:10px}
+.mi2-mes b{min-width:150px;text-align:center;color:var(--t2)}
+.mi2-mes button{width:30px;height:26px;border:1px solid #f3a6cf;border-radius:6px;background:#fff;color:var(--t2);cursor:pointer}
+.mi2-barra{position:relative;height:22px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #f3a6cf;overflow:hidden}
+.mi2-barra i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ffd84d,var(--t));transition:width .8s}
+.mi2-barra span{position:relative;display:block;text-align:center;line-height:22px;font:700 12px Tahoma,sans-serif;color:#3b0a2c;text-shadow:0 1px #fff}
+.mi2-aprovar{justify-self:center;padding:6px 14px;border:2px solid #fff;border-radius:999px;background:linear-gradient(#ff5fae,var(--t));color:#fff;font:700 12.5px Tahoma,sans-serif;box-shadow:0 2px 0 var(--t2);cursor:pointer;animation:mi2-pulso 2s ease-in-out infinite}
+.mi2-mapa-wrap{max-height:min(62vh,640px);overflow:auto;border-radius:16px;box-shadow:inset 0 0 0 3px #fff,0 4px 14px #a4086b33}
+.mi2-mapa{display:block;width:100%;height:auto}
+.mi2-rot{font:900 12px Tahoma,sans-serif;fill:#7a1450;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.mi2-num{font:900 18px "Arial Black",sans-serif;fill:#fff;paint-order:stroke;stroke:#a4086b;stroke-width:3px}
+.mi2-ponto.is-feito .mi2-num{stroke:#a06a00}
+.mi2-ponto{cursor:pointer}
+.mi2-ponto:focus-visible circle:first-of-type,.mi2-mary:focus-visible .mi2-cabeca{outline:none;filter:drop-shadow(0 0 4px #fb0790)}
+.mi2-ponto.is-atual > circle{animation:mi2-brilha 1.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.mi2-trilha{transition:stroke-dasharray .6s}
+.mi2-nuvens{animation:mi2-nuvem 18s ease-in-out infinite alternate}
+.mi2-fim.is-ok circle{filter:drop-shadow(0 0 8px #ffd84d)}
+/* a Mary: respira parada, balança andando, pula na chegada, aponta, espera e comemora */
+.mi2-mary{cursor:pointer;outline:none}
+.mi2-mary .mi2-cabeca{transform-box:fill-box;transform-origin:50% 90%;animation:mi2-respira 2.6s ease-in-out infinite;filter:drop-shadow(0 2px 2px #0004)}
+.mi2-mary.is-andando .mi2-cabeca{animation:mi2-balanca .36s ease-in-out infinite}
+.mi2-mary.is-andando .mi2-perna-e{animation:mi2-perna .36s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.mi2-mary.is-andando .mi2-perna-d{animation:mi2-perna .36s ease-in-out infinite reverse;transform-box:fill-box;transform-origin:50% 0}
+.mi2-mary.is-chegou{animation:none}
+.mi2-mary.is-chegou .mi2-corpo,.mi2-mary.is-chegou .mi2-cabeca{animation:mi2-pulo .5s ease-out 3}
+.mi2-mary[data-humor="festa"] .mi2-braco-e,.mi2-mary[data-humor="festa"] .mi2-braco-d{transform-box:fill-box;transform-origin:0 0;animation:mi2-acena .5s ease-in-out infinite alternate}
+.mi2-mary[data-humor="aponta"] .mi2-braco-d{transform-box:fill-box;transform-origin:0 0;transform:rotate(-120deg)}
+.mi2-mary[data-humor="trabalho"] .mi2-braco-e,.mi2-mary[data-humor="trabalho"] .mi2-braco-d{transform-box:fill-box;animation:mi2-trabalha .4s ease-in-out infinite alternate}
+.mi2-balaozinho{animation:mi2-pulso 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.mi2-painel{position:relative}
+.mi2-painel[hidden]{display:none}
+.mi2-bolha,.mi2-detalhe{position:relative;display:flex;gap:10px;padding:12px 36px 12px 12px;border:2px solid var(--t);border-radius:16px;background:#fff;box-shadow:0 6px 18px #a4086b33}
+.mi2-detalhe{display:block}
+.mi2-bolha img{width:64px;height:64px;object-fit:contain;flex:none}
+.mi2-diz{margin:0 0 6px;font:900 14px Tahoma,sans-serif;color:var(--t2)}
+.mi2-bolha dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:0 0 8px;font-size:12px}
+.mi2-bolha dt{color:#8a7a86}.mi2-bolha dd{margin:0;font-weight:700}
+.mi2-detalhe h4{margin:0 0 6px;color:var(--t2)}
+.mi2-etapas{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;padding:0;list-style:none}
+.mi2-etapas li{display:flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;background:#f6eef2;color:#8a7a86;font-size:11.5px}
+.mi2-etapas li.is-ok{background:#fff3b0;color:#7a4a00;font-weight:700}
+.mi2-sem-acao{margin:6px 0 0;color:#6b5a66;font-size:11.5px}
+.mi2-btn{padding:6px 14px;border:0;border-radius:999px;background:linear-gradient(#ff5fae,var(--t));color:#fff;font:700 12.5px Tahoma,sans-serif;cursor:pointer;box-shadow:0 2px 0 var(--t2)}
+.mi2-x{position:absolute;right:8px;top:8px;width:24px;height:24px;border:0;border-radius:6px;background:#fbe3ef;color:var(--t2);font:900 15px Tahoma,sans-serif;cursor:pointer}
+.mi2-festa{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);display:grid;gap:4px;justify-items:center;padding:14px 20px;border:4px solid #fff;border-radius:18px;background:linear-gradient(#ff5fae,#fb0790);color:#fff;text-align:center;box-shadow:0 10px 30px #a4086b66;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+.mi2-festa.is-on{opacity:1;transform:translate(-50%,-50%) scale(1);animation:mi2-some 5s ease-in 2.5s forwards}
+.mi2-festa b{font:900 26px "Arial Black",sans-serif;color:#feffc7;text-shadow:2px 2px 0 #a4086b}
+.mi2-nota{margin:0;color:#8a7a86;font-size:11px;text-align:center}
+@keyframes mi2-respira{50%{transform:translateY(-1.5px) scale(1.02)}}
+@keyframes mi2-balanca{25%{transform:rotate(-5deg) translateY(-2px)}75%{transform:rotate(5deg) translateY(-2px)}}
+@keyframes mi2-perna{50%{transform:rotate(14deg)}}
+@keyframes mi2-pulo{40%{transform:translateY(-12px)}}
+@keyframes mi2-acena{to{transform:rotate(-140deg)}}
+@keyframes mi2-trabalha{to{transform:translateY(-3px)}}
+@keyframes mi2-pulso{50%{transform:scale(1.06)}}
+@keyframes mi2-brilha{50%{transform:scale(1.12)}}
+@keyframes mi2-nuvem{to{transform:translateX(18px)}}
+@keyframes mi2-some{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mi2 *{animation:none!important;transition:none!important}.mi2-festa.is-on{opacity:1}}
+@media (max-width:560px){.mi2-mapa-wrap{max-height:58vh}.mi2-bolha{flex-direction:column}.mi2-perfil strong{font-size:14px}}
+.client-os .mi2 .mi2-x,.mi2 .mi2-x{width:26px;height:26px;min-width:0;padding:0;border:0;border-radius:6px;background:#fbe3ef;color:#a4086b;font:900 16px/1 Tahoma,sans-serif;box-shadow:none}
+.client-os .mi2 .mi2-mes button{width:32px;height:28px;padding:0;min-width:0}
+
+/* bonequinha: pernas da calça cargo balançam ao andar; braços sobem na festa */
+.mi2-mary .mi2-perna-e,.mi2-mary .mi2-perna-d{transform-box:fill-box;transform-origin:50% 0}
+.mi2-mary .mi2-braco-e,.mi2-mary .mi2-braco-d{transform-box:fill-box;transform-origin:50% 0}
+.mi2-mary[data-humor="festa"] .mi2-braco-e{animation:mi2-acena-e .5s ease-in-out infinite alternate}
+.mi2-mary[data-humor="festa"] .mi2-braco-d{animation:mi2-acena .5s ease-in-out infinite alternate}
+@keyframes mi2-acena-e{to{transform:rotate(140deg)}}
+
+/* ilustração oficial da Mary: animações na imagem inteira (sem pernas/braços separados) */
+.mi2-mary .mi2-boneca{transform-box:fill-box;transform-origin:50% 100%;animation:mi2-respira2 2.8s ease-in-out infinite;filter:drop-shadow(0 3px 2px #0004)}
+.mi2-mary.is-andando .mi2-boneca{animation:mi2-anda .42s ease-in-out infinite}
+.mi2-mary.is-chegou .mi2-boneca{animation:mi2-pulo2 .5s ease-out 3}
+.mi2-mary[data-humor="festa"] .mi2-boneca{animation:mi2-festa .9s ease-in-out infinite}
+.mi2-mary[data-humor="espera"] .mi2-boneca{animation:mi2-espera 3s ease-in-out infinite}
+.mi2-mary[data-humor="aponta"] .mi2-boneca{animation:mi2-aponta 2.4s ease-in-out infinite}
+.mi2-mary:focus-visible .mi2-boneca{filter:drop-shadow(0 0 5px #fb0790)}
+.mi2-bolha img{width:70px;height:86px;object-fit:contain}
+@keyframes mi2-respira2{50%{transform:scale(1.015,.985)}}
+@keyframes mi2-anda{0%,100%{transform:rotate(-4deg) translateY(0)}25%{transform:rotate(0) translateY(-5px)}50%{transform:rotate(4deg) translateY(0)}75%{transform:rotate(0) translateY(-5px)}}
+@keyframes mi2-pulo2{40%{transform:translateY(-16px) scale(1.03)}}
+@keyframes mi2-festa{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-12px) rotate(-6deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-12px) rotate(6deg)}}
+@keyframes mi2-espera{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}60%{transform:rotate(3deg)}}
+@keyframes mi2-aponta{50%{transform:translateX(3px) rotate(2deg)}}
+
+/* fogos de artifício da conclusão do mês: tela inteira, por cima de tudo; um clique fecha */
+.mi2-fogos{position:fixed;inset:0;z-index:400500;width:100vw;height:100vh;pointer-events:auto;cursor:pointer;background:radial-gradient(ellipse at 50% 120%,#b03d9f33,transparent 60%);transition:opacity .6s}
+.mi2-fogos.is-sai{opacity:0}
+.mi2-festa{pointer-events:auto}
+.mi2-festa.is-on{animation:none}
+.mi2-de-novo{margin-top:4px;border:2px solid #feffc7}
+
+/* mapa em formato de M (paisagem): número em rosa no disco creme, parada atual brilhando */
+.mi2-mapa-wrap{max-height:none;overflow:hidden}
+.mi2 .mi2-num{fill:#d81b80;stroke:#fff;stroke-width:2px;paint-order:stroke;font-family:"Arial Black",sans-serif}
+.mi2-ponto.is-feito .mi2-num{fill:#8a5a00}
+.mi2-ponto.is-atual .mi2-disco{animation:mi2-disco 1.6s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px #fb0790)}
+@keyframes mi2-disco{50%{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 16px #fb0790)}}
+
+/* refinos: Instagram como pílula rosa, "voltar para este mês", legenda das paradas e dica ao passar o mouse */
+.client-os .mi2 .mi2-link,.mi2 .mi2-link{margin-top:2px;padding:3px 10px;min-width:0;border:1.5px dashed var(--t);border-radius:999px;background:#fff;color:var(--t2);font:700 12px Tahoma,sans-serif;box-shadow:none;cursor:pointer;transition:background .2s}
+.mi2 .mi2-link:hover{background:#ffe3f1}
+.client-os .mi2 .mi2-hoje,.mi2 .mi2-hoje{width:auto;height:auto;min-width:0;padding:3px 10px;border:1px solid #f3a6cf;border-radius:999px;background:#fff;color:var(--t2);font:700 11.5px Tahoma,sans-serif;box-shadow:none;cursor:pointer}
+.mi2-mes{flex-wrap:wrap}
+.mi2-legenda{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin:-2px 0 0;color:#6b5a66;font-size:11.5px}
+.mi2-legenda span{display:inline-flex;align-items:center;gap:5px}
+.mi2-legenda i{width:13px;height:10px;border-radius:50%;background:#fff1dc;border:1.5px solid #f0cfa0}
+.mi2-legenda i.is-feito{background:#ffd84d;border-color:#c98a00}
+.mi2-legenda i.is-atual{background:#fff1dc;border-color:#fff;box-shadow:0 0 0 1.5px #fb0790,0 0 6px #fb0790}
+.mi2-ponto:hover .mi2-disco{filter:brightness(1.06) drop-shadow(0 0 4px #fff)}
+.mi2-ponto:focus-visible{outline:none}
+.mi2-ponto:focus-visible .mi2-disco{stroke:#fb0790;stroke-width:3}
+
+/* paradas com ícones ilustrados no lugar dos números; brilhinhos no trecho já percorrido */
+.mi2-icone{pointer-events:none}
+.mi2-ponto.is-futuro .mi2-icone{opacity:.8;filter:saturate(.75)}
+.mi2-ponto.is-atual .mi2-icone{animation:mi2-icone 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.mi2-brilho{animation:mi2-cintila 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.mi2-brilho:nth-of-type(2n){animation-delay:.6s}
+@keyframes mi2-icone{50%{transform:translateY(-1.5px) scale(1.04)}}
+@keyframes mi2-cintila{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}

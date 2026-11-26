@@ -1,0 +1,51 @@
+# Site MA RY em produção: Node (site) + Caddy (HTTPS automático com Let's Encrypt).
+# Na VM: cd /srv/ma-ry/app && docker compose up -d --build
+#
+# Pastas no servidor (fora do Git):
+#   /srv/ma-ry/producao.env  → variáveis e chaves (modelo: deploy/producao.env.exemplo)
+#   /srv/ma-ry/dados         → banco ma-ry.db, uploads/, .chave-integracoes, backups/
+#   /srv/ma-ry/backups       → pacotes de backup diários (deploy/backup.sh)
+
+services:
+  site:
+    build: .
+    image: ma-ry-site:latest
+    restart: unless-stopped
+    init: true                     # repassa o sinal de parada ao Node (desliga limpo)
+    env_file:
+      - ${MARY_ENV_FILE:-/srv/ma-ry/producao.env}
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /data
+      PORT: "3000"
+      TRUST_PROXY: "1"             # o IP real do visitante vem do Caddy (limites de login/Nena por pessoa)
+    volumes:
+      - ${MARY_DADOS:-/srv/ma-ry/dados}:/data
+    expose:
+      - "3000"                     # só o Caddy enxerga; a porta 3000 NÃO fica aberta na internet
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - site
+    env_file:
+      - ${MARY_ENV_FILE:-/srv/ma-ry/producao.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data           # certificados HTTPS (não apagar)
+      - caddy_config:/config
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+volumes:
+  caddy_data:
+  caddy_config:

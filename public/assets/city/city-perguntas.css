@@ -1,0 +1,180 @@
+/* MA RY City · perguntas interativas (motor v2). Mesma linguagem visual dos balões da cidade. */
+.cq{display:grid;gap:.55rem}
+.cq-corpo{display:grid;gap:.5rem;max-height:min(46dvh,420px);overflow:auto;padding:.15rem .2rem .3rem}
+.city-dialog-layout.cq-largo{grid-template-columns:minmax(230px,.55fr) minmax(320px,780px)}
+.city-dialog-layout.cq-largo .city-question{max-width:none}
+.cq-intro{margin:0 0 .25rem;font-size:.9rem;color:#7a2a62;font-style:italic}
+.cq-busca{width:100%;padding:.5rem .7rem;border:2px solid #d283a8;border-radius:999px;background:#fffdf5;color:#4e133c}
+.cq-grupo h3{margin:.3rem 0 .25rem;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#B03D9F}
+.cq-grupo[hidden],.cq-card[hidden]{display:none}
+.cq-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:.45rem}
+.cq-cards.cq-lista{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.cq-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:72px;padding:.5rem .4rem;border:2px solid #efb8c9;border-radius:14px;background:#fff9ec;color:#5a1645;font:700 .84rem/1.2 inherit;text-align:center;cursor:pointer;transition:transform .12s,border-color .12s,background .12s}
+.cq-lista .cq-card{flex-direction:row;justify-content:flex-start;min-height:46px;text-align:left}
+.cq-card:hover{transform:translateY(-2px);border-color:#FB0790}
+.cq-card:focus-visible,.cq button:focus-visible{outline:3px solid #B03D9F;outline-offset:2px}
+.cq-card[aria-pressed=true],.cq-card[aria-checked=true]{border-color:#FB0790;background:linear-gradient(#ffe0f0,#ffd0e8);box-shadow:0 0 0 2px #fb079055 inset}
+.cq-card{position:relative}
+.cq-card[aria-pressed=true]::after,.cq-card[aria-checked=true]::after{content:'✓';position:absolute;top:3px;right:8px;color:#FB0790;font-weight:900}
+.cq-lista .cq-card[aria-pressed=true]::after,.cq-lista .cq-card[aria-checked=true]::after{position:static;margin:0 0 0 auto}
+.cq-card small{font-weight:400;font-size:.72rem;color:#8a4a78}
+.cq-emoji{font-size:1.55rem;line-height:1}
+.cq-imagens .cq-card{min-height:96px}
+.cq-imagens .cq-emoji{font-size:2rem}
+.cq-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
+.cq-dica{margin:0;font-size:.78rem;color:#8a4a78}
+.cq-fonte-serifada{font-family:Georgia,'Times New Roman',serif;font-size:1rem}
+.cq-fonte-sem_serifa{font-family:'Segoe UI',Arial,sans-serif}
+.cq-fonte-manuscrita{font-family:'Brush Script MT','Segoe Script',cursive;font-size:1.1rem}
+.cq-fonte-display{font-family:Impact,'Arial Black',sans-serif;letter-spacing:.02em}
+.cq-fonte-mono{font-family:'Courier New',monospace}
+.cq-fonte-arredondada{font-family:'Trebuchet MS','Comic Sans MS',sans-serif;border-radius:999px}
+.cq-par{display:grid;grid-template-columns:1fr auto 1fr;gap:.4rem;align-items:center}
+.cq-par>span{font-size:.75rem;color:#B03D9F;font-weight:900}
+.cq-par button,.cq-par-extra button,.cq-escala button,.cq-reacoes button,.cq-motivos button,.cq-evidencia button,.cq-especiais button,.cq-ordem button,.cq-resumo button{border:2px solid #efb8c9;border-radius:12px;background:#fff9ec;color:#5a1645;font:700 .84rem inherit;padding:.5rem;cursor:pointer}
+.cq-par>button{min-height:54px}
+.cq-par-extra{grid-column:1/-1;display:flex;gap:.3rem;justify-content:center}
+.cq-par-extra button{font-size:.72rem;padding:.2rem .6rem;border-radius:999px}
+.cq [aria-pressed=true],.cq-escala [aria-checked=true]{border-color:#FB0790;background:#ffd6ea;color:#7a0646}
+.cq-escala{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:.35rem}
+.cq-escala button{display:grid;gap:.15rem;min-height:64px}
+.cq-escala strong{font-size:1.3rem}
+.cq-escala small{font-size:.66rem;font-weight:600}
+.cq-slider{display:flex;align-items:center;gap:.6rem;font-weight:800}
+.cq-slider input,.cq-par-slider input{flex:1;accent-color:#FB0790;min-height:32px}
+.cq-slider output{min-width:2.5ch;text-align:right;font-size:1.3rem;color:#B03D9F}
+.cq-par-slider{display:grid;grid-template-columns:7.5rem 1fr 7.5rem;gap:.5rem;align-items:center;font-size:.82rem}
+.cq-par-slider span:last-child{text-align:right}
+.cq-par-slider.cq-intocado input{opacity:.45}
+.cq-ordem{margin:0;padding-left:1.4rem;display:grid;gap:.3rem}
+.cq-ordem li{display:flex;align-items:center;gap:.3rem;padding:.3rem .4rem;border:2px solid #FB0790;border-radius:12px;background:#fff0f7;font-weight:700;font-size:.86rem}
+.cq-ordem li span{flex:1}
+.cq-ordem button{padding:.15rem .45rem;border-radius:8px}
+.cq-banco .cq-card{opacity:.85}
+.cq-add{display:flex;gap:.4rem}
+.cq-add input{flex:1}
+.cq-swipe{display:grid;gap:.55rem;justify-items:center}
+.cq-estilo{width:min(300px,100%);aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;align-content:center;gap:.2rem;border:4px solid #fff;box-shadow:0 0 0 3px #a52b68,0 8px 18px #26001655;color:#2b1030;text-align:center}
+.cq-estilo-arte{font-size:3rem}
+.cq-estilo strong{font-size:1.15rem}
+.cq-estilo small{font-size:.72rem;opacity:.7}
+.cq-estilo-minimalista{background:#fafafa;font-family:'Segoe UI',Arial,sans-serif;letter-spacing:.08em}
+.cq-estilo-y2k{background:linear-gradient(135deg,#c7f0ff,#ffc7f3 50%,#e2ffc7);font-family:'Trebuchet MS',sans-serif}
+.cq-estilo-luxo{background:linear-gradient(135deg,#1b1410,#3a2a17);color:#f3d58a;font-family:Georgia,serif}
+.cq-estilo-artesanal{background:repeating-linear-gradient(45deg,#f2e2c4 0 10px,#ead6b2 10px 20px);font-family:'Segoe Script',cursive;color:#5a3a1a}
+.cq-estilo-corporativo{background:linear-gradient(#e8f0ff,#c9d9ff);color:#13306b;font-family:'Segoe UI',sans-serif}
+.cq-estilo-organico{background:radial-gradient(circle at 30% 30%,#e6f2d8,#b9d8a2);color:#2c4a1f;font-family:Georgia,serif}
+.cq-estilo-pop{background:radial-gradient(#ffe14d 18%,transparent 19%) 0 0/22px 22px,#ff6fb5;color:#fff;font-family:Impact,sans-serif;text-shadow:2px 2px #6b00ff}
+.cq-estilo-editorial{background:#f4f0ea;font-family:Georgia,serif;font-style:italic;color:#1d1d1d}
+.cq-estilo-vintage{background:#e9d5b0;color:#6b2d1a;font-family:'Courier New',monospace;filter:sepia(.25)}
+.cq-estilo-brutalista{background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000;font-family:'Arial Black',sans-serif;text-transform:uppercase}
+.cq-estilo-aquarela{background:radial-gradient(circle at 20% 30%,#ffd1e8aa,transparent 50%),radial-gradient(circle at 80% 70%,#c9e7ffaa,transparent 50%),#fffaf3;font-family:Georgia,serif;color:#6b4a7a}
+.cq-estilo-neon{background:#12001f;color:#ff4fd8;font-family:'Trebuchet MS',sans-serif;text-shadow:0 0 8px #ff4fd8,0 0 16px #00e5ff}
+.cq-reacoes,.cq-motivos,.cq-nav,.cq-evidencia,.cq-especiais{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;align-items:center}
+.cq-reacoes button{min-width:7rem;min-height:44px}
+.cq-motivos span,.cq-evidencia span{font-size:.75rem;font-weight:800;color:#8a4a78;width:100%;text-align:center}
+.cq-motivos button,.cq-evidencia button{font-size:.72rem;padding:.25rem .55rem;border-radius:999px}
+.cq-resumo{display:flex;flex-wrap:wrap;gap:.2rem;justify-content:center}
+.cq-resumo button{padding:.15rem .3rem;font-size:1rem;opacity:.45}
+.cq-resumo .cq-r-gostei{opacity:1;border-color:#e7a061}.cq-resumo .cq-r-amei{opacity:1;border-color:#FB0790;background:#ffd6ea}.cq-resumo .cq-r-nao{opacity:.9;filter:grayscale(1)}
+.cq-matriz,.cq-registros{display:grid;gap:.5rem}
+.cq-matriz fieldset,.cq-registros fieldset{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.35rem;border:2px solid #efb8c9;border-radius:14px;background:#fffaf0;padding:.5rem}
+.cq-matriz legend,.cq-registros legend{font-weight:900;color:#B03D9F;padding:0 .3rem}
+.cq-matriz label,.cq-registros label{display:grid;gap:.15rem;font-size:.74rem}
+.cq-matriz select,.cq-registros select,.cq-registros input,.cq-matriz input{padding:.35rem!important;font-size:.82rem}
+.cq-tirar{justify-self:start;border:0;background:none;color:#a1135f;text-decoration:underline;cursor:pointer;font-size:.75rem}
+.cq-acoes-registro{display:flex;flex-wrap:wrap;gap:.4rem}
+.cq-importar,.cq-arquivo{cursor:pointer;display:inline-flex;align-items:center}
+.cq-unidade{font-size:.8rem;color:#8a4a78}
+.cq-evidencia{padding:.35rem;border-radius:12px;background:#fff3d6}
+.cq-especiais{justify-content:flex-start;padding-top:.35rem;border-top:1px dashed #e6a5b8}
+.cq-especiais button{font-size:.7rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;background:#fffdf5;border-width:1px}
+.cq-outro{display:flex;gap:.3rem;width:100%}
+.cq-outro[hidden]{display:none}
+.cq-outro input{flex:1}
+.cq-reuso{margin:0;padding:.4rem .6rem;border-radius:10px;background:#e9ffe9;color:#245a24;font-size:.8rem}
+.cq-pedido{margin:0;padding:.45rem .6rem;border-radius:10px;background:#fff0c2;border-left:4px solid #FB0790;font-size:.82rem}
+.cq-ajuda{font-size:.8rem}
+.cq-ajuda summary{cursor:pointer;color:#B03D9F;font-weight:800}
+.cq-ajuda ul{margin:.3rem 0 0;padding-left:1.1rem}
+.cq-topo{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;justify-content:space-between}
+.cq-modo{display:inline-flex;border:2px solid #e8ad83;border-radius:999px;overflow:hidden}
+.cq-modo button{border:0;background:#fff9e6;color:#6b164c;font:800 .72rem inherit;padding:.3rem .6rem;cursor:pointer}
+.cq-modo button[aria-pressed=true]{background:#FB0790;color:#fff}
+.cq-barra{height:6px;border-radius:9px;background:#f6d3e3;overflow:hidden}
+.cq-barra span{display:block;height:100%;background:linear-gradient(90deg,#FB0790,#B03D9F)}
+/* painéis: Nany, dossiê, revisão */
+.cq-gavetas{display:grid;gap:.6rem}
+.cq-gavetas details{border:2px solid #efb8c9;border-radius:14px;background:#fffaf2;padding:.4rem .7rem}
+.cq-gavetas summary{cursor:pointer;font-weight:900;color:#8c1f63}
+.cq-gavetas dl{margin:.3rem 0}
+.cq-gavetas dt{font-size:.78rem;color:#B03D9F;font-weight:800;margin-top:.35rem}
+.cq-gavetas dd{margin:0 0 .2rem;font-size:.88rem}
+.cq-exportar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.cq-exportar a{text-decoration:none;display:inline-flex;align-items:center}
+.cq-sinal{padding:.45rem .6rem;border-radius:10px;margin:.3rem 0;font-size:.86rem}
+.cq-sinal.contradicao{background:#ffe1e1;border-left:4px solid #d0103a}
+.cq-sinal.sinal{background:#fff3cf;border-left:4px solid #e7a061}
+.cq-sinal.recomendacao{background:#e9f8ff;border-left:4px solid #3b8fd0}
+.cq-insight{display:grid;gap:.3rem;padding:.5rem;border-radius:12px;background:#f5ecff;border-left:4px solid #B03D9F;margin:.35rem 0}
+.cq-insight div{display:flex;gap:.3rem;flex-wrap:wrap}
+.cq-revisao li{margin:.15rem 0}
+.cq-revisao button{border:0;background:none;color:#a1135f;text-decoration:underline;cursor:pointer;font-weight:700}
+.cq-escolha{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.cq-escolha a{text-decoration:none}
+.city-escolha{min-height:100dvh;display:grid;place-content:center;gap:.6rem;background:#2e1032}
+.city-escolha h1{color:#FEFFC7;font:900 2.4rem Georgia,serif;margin:0}
+@media (max-width:760px){
+  .cq-corpo{max-height:52dvh}
+  .city-dialog-layout.cq-largo{grid-template-columns:1fr}
+  .cq-par-slider{grid-template-columns:5rem 1fr 5rem;font-size:.74rem}
+  .cq-cards{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.cq-card{transition:none}.cq-card:hover{transform:none}}
+/* editor da Mary (city-admin.js) */
+.cqa-abas{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0 .7rem}
+.cqa-filtros,.cqa-linha,.cqa-construtor{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.city-admin .cqa-filtros select,.city-admin .cqa-filtros input[type=search],.city-admin .cqa-construtor input,.city-admin .cqa-construtor select{width:auto!important;flex:1 1 170px}
+.city-admin input[type=checkbox],.city-admin input[type=radio]{width:auto!important;accent-color:#FB0790}
+.city-admin .cqa-filtros label,.city-admin .cqa-linha label,.city-admin fieldset label{display:inline-flex;gap:.3rem;align-items:center;margin:0 .7rem .2rem 0;font-weight:600}
+.city-admin fieldset{border:1px dashed #e6a5b8;border-radius:12px;padding:.4rem .6rem}
+.cqa-tabela{width:100%;border-collapse:collapse;font-size:.84rem;margin:.6rem 0;background:#fffdf7}
+.cqa-tabela th,.cqa-tabela td{text-align:left;vertical-align:top;padding:.4rem;border-bottom:1px solid #f3d3e8}
+.cqa-tabela th{background:#FEFFC7;color:#8c1f63}
+.cqa-tabela code{font-size:.72rem;color:#B03D9F}
+.cqa-tabela td>button,.cqa-acoes button,.cqa-review button,.cqa-tabela td button{border:1px solid #e6a5b8;border-radius:8px;background:#fff9ec;color:#6b164c;font:700 .72rem inherit;padding:.2rem .45rem;margin:1px;cursor:pointer}
+.cqa-acoes{white-space:nowrap}
+.cqa-tag{display:inline-block;padding:0 .45rem;border-radius:999px;background:#ffe0f0;color:#8c1f63;font-size:.7rem;margin:1px}
+.cqa-inativa{opacity:.55}
+.cqa-sel{background:#fff0c2}
+.cqa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.5rem}
+.cqa-form{display:grid;gap:.5rem;border:2px solid #efb8c9;border-radius:14px;padding:.8rem;background:#fffaf2;margin:.6rem 0}
+.cqa-form h3,.cqa-form h4{margin:.1rem 0}
+.cqa-review{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.4rem;margin:.5rem 0}
+.cqa-review>div{border:1px solid #efb8c9;border-radius:12px;padding:.4rem;background:#fffaf2;display:grid;gap:.2rem}
+/* texto livre opcional em toda pergunta */
+.cq-palavras{font-size:.8rem}
+.cq-palavras summary{cursor:pointer;color:#B03D9F;font-weight:800}
+.cq-palavras textarea{width:100%;min-height:54px!important;margin-top:.3rem}
+/* locais bloqueados até terminar o anterior */
+.city-stamp[data-state="bloqueado"],.city-hotspot[data-status="bloqueado"] .city-sign{filter:grayscale(.85);opacity:.6}
+.city-stamp[data-state="bloqueado"]::after{content:'🔒';position:absolute;top:2px;right:4px;font-size:.75rem}
+.city-stamp{position:relative}
+.city-hotspot[data-status="bloqueado"] .city-sign::before{content:'🔒 '}
+/* pedido da fundadora (25/11): sem placas/quadrados sobre os locais; logo da MA RY + "City" */
+.city-sign{display:none!important}
+.city-hotspot:before,.city-hotspot:hover:before{border-color:transparent!important;background:transparent!important}
+.city-hotspot:focus-visible:before{border-color:#fff5c7!important}
+.city-editor-active .city-hotspot:before{border-color:#ffe477!important;background:#f4067c33!important}
+.city-brand{gap:.35rem;align-items:center}
+.city-brand img{width:auto!important;height:2.4rem!important;max-width:8rem;object-fit:contain;filter:drop-shadow(0 2px 2px #2e0021)}
+.city-brand span{font-size:1.5em;line-height:1}
+@media (max-width:760px){.city-brand img{height:1.7rem!important}.city-brand span{font-size:1.2em}}
+.city-brand img{background:#FEFFC7;border-radius:12px;padding:.2rem .45rem;box-shadow:inset 0 0 0 2px #f4c966;filter:none}
+/* logo do jogo "The Mary City" (enviada pela fundadora em 25/11) */
+.city-brand.city-brand-logo{background:none;border:0;box-shadow:none;padding:0}
+.city-brand.city-brand-logo img{height:4.6rem!important;max-width:none;background:none;box-shadow:none;padding:0;border-radius:0;filter:drop-shadow(0 4px 6px #31001d99)}
+@media (max-width:760px){.city-brand.city-brand-logo img{height:3rem!important}}
+.city-escolha-logo{width:min(320px,70vw);height:auto;filter:drop-shadow(0 6px 10px #0008)}
+/* número da ordem em que os locais abrem, no passaporte */
+.city-stamp-num{position:absolute;top:2px;left:4px;min-width:15px;height:15px;padding:0 3px;border-radius:999px;background:#FB0790;color:#fff;font:800 .62rem/15px sans-serif;text-align:center}

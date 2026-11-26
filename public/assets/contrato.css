@@ -1,0 +1,23 @@
+/* Contrato pronto para imprimir / salvar em PDF */
+body.contrato{margin:0;background:#f3eef1;color:#1d1d1d;font:12pt/1.55 Georgia,"Times New Roman",serif}
+.contrato-barra{position:sticky;top:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;background:#fb0790;color:#fff;font:14px Tahoma,Verdana,sans-serif}
+.contrato-barra button{padding:8px 16px;border:2px solid #fff;border-radius:6px;background:#fff;color:#a4086b;font-weight:700;cursor:pointer}
+.contrato-folha{box-sizing:border-box;max-width:210mm;margin:16px auto;padding:22mm 20mm;background:#fff;box-shadow:0 4px 18px #0002}
+.contrato-folha h1{font-size:15pt;text-align:center;margin:0 0 18px;letter-spacing:.02em}
+.contrato-folha h2{font-size:12pt;margin:18px 0 6px}
+.contrato-folha p,.contrato-folha li{text-align:justify}
+.contrato-folha ol{margin:6px 0 10px 1.2em}
+.preencher{background:#fff3a6;color:#8a0000;font-weight:700;padding:0 3px}
+.contrato-data{margin-top:24px;text-align:right}
+.assinaturas{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;text-align:center}
+.assinaturas .linha{display:block;border-top:1px solid #000;margin-bottom:6px}
+.assinaturas small{display:block}
+@media (max-width:700px){.contrato-folha{padding:18px}.assinaturas{grid-template-columns:1fr}}
+@media print{
+  .no-print{display:none!important}
+  body.contrato{background:#fff}
+  .contrato-folha{margin:0;padding:0;box-shadow:none;max-width:none}
+  @page{size:A4;margin:22mm 20mm}
+  h2{break-after:avoid}
+  .assinaturas{break-inside:avoid}
+}

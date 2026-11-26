@@ -1,0 +1,69 @@
+{
+  "id": "briefing_social_media",
+  "label": "Briefing Social Media",
+  "version": "1.0",
+  "audience": "cliente",
+  "requires_authentication": true,
+  "fields": [
+    {
+      "key": "perfis",
+      "label": "Perfis de redes sociais",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "prioridades",
+      "label": "Produtos/serviços prioritários",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "perguntas_frequentes",
+      "label": "Perguntas frequentes do público",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "publico",
+      "label": "Público prioritário",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "conversao",
+      "label": "Como o cliente compra/agencia?",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "identidade",
+      "label": "Possui manual e arquivos da marca?",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "material",
+      "label": "Quem produz fotos e vídeos?",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "datas",
+      "label": "Datas importantes do negócio",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "restricoes",
+      "label": "Regras específicas do setor",
+      "type": "textarea",
+      "required": false
+    }
+  ],
+  "submit": {
+    "action": "create_or_update_record",
+    "record_type": "briefing_social_media",
+    "requires_permission": true,
+    "audit": true
+  }
+}

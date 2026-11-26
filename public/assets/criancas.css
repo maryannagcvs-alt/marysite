@@ -1,0 +1,132 @@
+/* Cantinho das Crianças: o mesmo visual do site da MA RY (site.css), com acréscimos.
+   Paleta: #FEFFC7, #FB0790, #B03D9F. A cor escolhida no Personalizar entra em --kid-cor / --msn-cor. */
+:root{--kid-creme:#FEFFC7;--kid-rosa:#FB0790;--kid-roxo:#B03D9F;--kid-tinta:#3a0a2c;--kid-cor:#FB0790}
+.kid-carregando{text-align:center;padding:2rem;font-size:1.1rem}
+.kid-erro{color:#b00045;font-weight:700;min-height:1.2em;margin:.4rem 0}
+.kid-dica{color:#7a4a6c;font-size:12px;margin:.3rem 0}
+.kid-body .kid-bt{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--kid-cor);color:#fff;font:700 13px Tahoma,sans-serif;box-shadow:0 3px 0 var(--kid-roxo);text-decoration:none}
+.kid-body .kid-bt:hover{filter:brightness(1.08)}
+.kid-body .kid-bt-grande{padding:12px 22px;font-size:17px}
+.kid-body .kid-bt.kid-bt-leve{background:#fff;color:var(--kid-roxo);box-shadow:0 3px 0 #e3c3dc}
+
+/* entrar */
+body.kid-fora{margin:0;min-height:100dvh;background:linear-gradient(180deg,#fb07905c 0%,#ffb3dd40 24%,#feffc733 42%,transparent 58%),url("/assets/fundos/colinas.webp") center 62%/cover no-repeat fixed,#7cc64e}
+.kid-login{min-height:100dvh;display:grid;place-items:center;padding:16px;box-sizing:border-box}
+.kid-login-card{width:min(400px,100%);background:#fffdf6;border:4px solid var(--kid-rosa);border-radius:24px;padding:24px;box-shadow:0 10px 0 var(--kid-roxo),0 20px 40px #0004;text-align:center}
+.kid-login-logo{width:120px;height:auto}
+.kid-login h1{margin:.3rem 0 0;color:var(--kid-rosa);font-size:1.7rem}
+.kid-login-sub{margin:.2rem 0 1rem;color:var(--kid-roxo);font-weight:700}
+.kid-login form{display:grid;gap:10px;text-align:left}
+.kid-login label{display:grid;gap:4px;font-weight:700}
+.kid-login input{font:inherit;font-size:18px;padding:10px 12px;border:3px solid #f3b6d8;border-radius:14px;background:#fff}
+.kid-login input:focus{outline:none;border-color:var(--kid-rosa)}
+.kid-login-dica{font-size:13px;color:#7a4a6c;margin:.8rem 0 0}
+
+/* fundo escolhido no Personalizar ("site" = o fundo normal do site) */
+.kid-fundo{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.kid-fundo[class*="wallpaper-"]{background-size:cover!important;background-attachment:fixed}
+.kid-body .home-shell .card{position:relative}
+/* a cor escolhida pinta os detalhes do perfil */
+.kid-body .classic-strip,.kid-body .panel-title{color:var(--kid-cor)}
+.kid-body header .button{background:var(--kid-cor);border-color:var(--kid-cor)}
+.kid-body .kid-nav-chat,.kid-body header a{position:relative}
+
+/* perfil */
+.kid-avatar-grande{display:grid!important;place-items:center;aspect-ratio:1;width:100%;max-width:180px;margin:0 auto;border-radius:14px;background:radial-gradient(circle at 30% 25%,#fff,var(--kid-creme) 60%,color-mix(in srgb,var(--cor) 30%,#fff));box-shadow:inset 0 0 0 4px var(--cor);font-size:clamp(64px,9vw,110px);line-height:1}
+.kid-editar{display:grid;gap:8px;margin:10px 0;padding:10px;border-radius:10px;background:#fff6fb;border:1px solid #f3b6d8}
+.kid-editar label{display:grid;gap:3px;font-weight:700}
+.kid-editar textarea{font:inherit;padding:6px 8px;border:1px solid #d9a8c8;border-radius:6px;resize:vertical}
+.kid-materias{display:flex;flex-wrap:wrap;gap:6px}
+.kid-materias span{padding:4px 10px;border-radius:999px;background:#fff6fb;box-shadow:inset 0 0 0 1px #f3b6d8;font-size:13px}
+.kid-materias b{color:var(--kid-cor)}
+.kid-conq{display:flex;flex-wrap:wrap;gap:6px}
+.kid-conq span{padding:6px 12px;border-radius:12px;background:var(--kid-creme);box-shadow:inset 0 0 0 2px var(--kid-cor);font-weight:700;font-size:13px}
+.kid-amigo-capa{display:grid!important;place-items:center;background:radial-gradient(circle at 30% 25%,#fff,var(--kid-creme) 55%,color-mix(in srgb,var(--cor) 35%,#fff))!important}
+.kid-amigo-capa span{font-size:64px;line-height:1}
+.kid-mini-av{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border-radius:8px;background:var(--kid-creme);box-shadow:inset 0 0 0 2px var(--cor,#FB0790);font-size:22px;line-height:1}
+.kid-mini-amigos a{display:flex;align-items:center;gap:8px}
+.kid-cidade-card img{display:block;width:100%;max-width:220px;margin:4px auto}
+.kid-cidade-card p{text-align:center;font-size:13px}
+
+/* capas dos jogos (imagens reais de cada jogo; sem imagem, um degradê com o nome) */
+.kid-capa{background:linear-gradient(135deg,var(--kid-creme),#ffd1ea)}
+.kid-capa img{width:100%;height:100%;object-fit:cover}
+.kid-capa.sem-capa{background:linear-gradient(135deg,var(--kid-cor),var(--kid-roxo))}
+.kid-menu-capa{width:24px;height:24px;object-fit:cover;border-radius:5px;box-shadow:0 0 0 1px #0002}
+.kid-foto{display:grid!important;place-items:center;font-size:30px;background:#fff}
+
+/* janelas (mesmas do site) */
+.kid-xp .pub-win{z-index:100020}
+.kid-xp .kid-win-cidade{left:12px!important;top:12px!important;width:calc(100vw - 24px)!important;max-width:none!important;height:calc(100dvh - 64px)!important;min-height:calc(100dvh - 64px);max-height:calc(100dvh - 64px)!important}
+.kid-cidade-frame{flex:1;display:block;width:100%;min-height:0;border:0;background:#2e1032}
+@media (max-width:760px){.kid-xp .kid-win-cidade{left:4px!important;width:calc(100vw - 8px)!important;top:4px!important;height:calc(100dvh - 52px)!important;min-height:0}}
+.kid-body .kid-xp .xp-taskbar .kid-bandeja{all:unset;flex:none;background:none;border:0;box-shadow:none;min-width:0;cursor:pointer;position:relative;display:grid;place-items:center;width:34px;height:34px;font-size:18px}
+.kid-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ffde00;color:#3a0a2c;font:700 11px Tahoma,sans-serif}
+.kid-badge[hidden]{display:none}
+.kid-body .kid-bandeja .kid-badge{position:absolute;top:0;right:-4px}
+.kid-xp .kid-menu[hidden]{display:none!important}
+@keyframes kid-tremer{0%,100%{translate:0}20%{translate:-8px 2px}40%{translate:7px -3px}60%{translate:-6px 3px}80%{translate:5px -2px}}
+.kid-tremer{animation:kid-tremer .45s 2}
+
+/* bate-papo: a mesma janela do MSN da Nena e da Nany (flutuantes.css + chat.css) */
+.kid-float{z-index:100030}
+.kid-float .msn-window{border-color:color-mix(in srgb,var(--kid-cor) 70%,#000)}
+.kid-float .msn-bar img[hidden]{display:none}
+.kid-body .kid-chat-open{position:relative}
+.kid-chat-open .kid-badge{position:absolute;top:-4px;right:-4px}
+.kid-chat{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
+.kid-chat-contatos{display:flex;gap:4px;padding:6px;overflow-x:auto;background:linear-gradient(#fff6fb,#ffe3f1);border-bottom:1px solid #f0d7e6;flex:none}
+.kid-body .kid-contato{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:66px;padding:4px 2px;border-radius:8px;font:11px Tahoma,sans-serif;color:#3a0a2c;text-align:center}
+.kid-body .kid-contato:hover{background:#fff}
+.kid-body .kid-contato.is-atual{background:#fff;box-shadow:inset 0 0 0 2px var(--kid-cor)}
+.kid-contato .kid-mini-av{width:40px;height:40px;font-size:24px}
+.kid-contato .kid-dot{position:absolute;top:34px;left:44px;border:2px solid #fff}
+.kid-contato .kid-badge{position:absolute;top:0;right:2px}
+.kid-contato-nome{max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kid-dot{width:10px;height:10px;flex:none;border-radius:50%;background:#bbb}
+.kid-dot.is-on{background:#2ecc40}
+.kid-chat-conversa{flex:1;min-height:0;display:flex;flex-direction:column}
+.kid-chat-vazio{margin:auto;padding:20px;text-align:center;color:#7a4a6c}
+.kid-chat-conversa .msn-corpo{flex:1;min-height:0}
+.kid-chat-conversa .mary-chat-log{min-height:120px}
+.kid-msn-av{width:40px;height:40px;font-size:26px}
+.kid-msn-foto{display:grid!important;place-items:center;font-size:52px;line-height:1;background:var(--kid-creme)!important;box-shadow:inset 0 0 0 3px var(--cor,#FB0790);overflow:hidden}
+.kid-msn-foto img,.kid-mini-av img,.kid-avatar-grande img,.kid-amigo-capa img,.kid-foto img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.kid-mini-av{overflow:hidden}
+.kid-amigo-capa span{display:grid;place-items:center;width:100%;height:100%}
+.kid-avatar-grande{overflow:hidden}
+.kid-emojis{display:flex;flex-wrap:wrap;gap:2px;padding:4px;border:1px solid #f0d7e6;border-radius:6px;background:#fff}
+.kid-emojis[hidden]{display:none}
+.kid-body .kid-emojis button{all:unset;cursor:pointer;font-size:20px;padding:2px 4px;border-radius:4px}
+.kid-body .kid-emojis button:hover{background:#ffe3f1}
+.mary-msg.from-mary b{color:#B03D9F}
+/* botão do topo com a logo da The Mary City */
+.kid-body header .kid-btn-cidade{display:inline-flex;align-items:center;padding:0 4px;background:none!important;border:0!important;box-shadow:none!important}
+.kid-btn-cidade img{height:46px;width:auto;display:block;filter:drop-shadow(0 2px 3px #a4086b55);transition:transform .15s}
+.kid-btn-cidade:hover img{transform:scale(1.06) rotate(-2deg)}
+/* foto no Personalizar */
+.kid-foto-envio{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kid-foto-grande{width:72px!important;height:72px!important;font-size:44px!important;border-radius:16px!important}
+.kid-foto-envio input[type=file]{display:none}
+
+/* personalizar */
+.kid-win-perso{width:min(560px,calc(100vw - 16px))}
+.kid-perso{padding:10px 14px 16px;background:#fffdf6;overflow:auto;max-height:calc(100dvh - 120px)}
+.kid-perso h3{margin:12px 0 6px;font-size:14px;color:var(--kid-roxo)}
+.kid-avatares,.kid-cores,.kid-cursores,.kid-fundos{display:flex;flex-wrap:wrap;gap:6px}
+.kid-body .kid-av{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:28px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px #f3b6d8}
+.kid-body .kid-av.is-atual{box-shadow:inset 0 0 0 3px var(--kid-cor);background:var(--kid-creme)}
+.kid-body .kid-cor{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff,0 0 0 3px #0002}
+.kid-body .kid-cor.is-atual{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--c)}
+.kid-body .kid-fundo-op{all:unset;cursor:pointer;display:grid;gap:4px;width:110px;font:12px Tahoma,sans-serif;text-align:center;color:#3a0a2c}
+.kid-fundo-amostra{display:block;height:62px;border-radius:8px;background-size:cover!important;background-position:center!important;box-shadow:inset 0 0 0 2px #f3b6d8}
+.kid-amostra-site{background:#f9e0ed radial-gradient(#e6aec9 1px,transparent 1px) 0 0/8px 8px!important}
+.kid-body .kid-fundo-op.is-atual .kid-fundo-amostra{box-shadow:inset 0 0 0 3px var(--kid-cor)}
+.kid-body .kid-cursores button{all:unset;cursor:pointer;padding:5px 10px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #f3b6d8;font:12px Tahoma,sans-serif;color:#3a0a2c}
+.kid-body .kid-cursores button.is-atual{background:var(--kid-cor);color:#fff;box-shadow:none}
+
+/* avisos */
+.kid-toast{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);z-index:300000;padding:10px 18px;border-radius:999px;background:var(--kid-roxo);color:#fff;font:700 15px Tahoma,sans-serif;box-shadow:0 6px 16px #0005;transition:opacity .5s,transform .5s;max-width:calc(100vw - 32px);text-align:center}
+.kid-toast.is-conquista{background:linear-gradient(90deg,var(--kid-rosa),var(--kid-roxo));bottom:110px}
+.kid-toast.is-sai{opacity:0;transform:translate(-50%,10px)}
+.kid-editar[hidden]{display:none!important}

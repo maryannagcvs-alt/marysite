@@ -1,0 +1,22 @@
+# O que NÃO entra na imagem Docker (dados, segredos, coisas de desenvolvimento)
+.git
+.github
+.claude
+node_modules
+dist
+data
+data-*
+**/*.db
+**/*.db-wal
+**/*.db-shm
+.env
+.env.*
+*.env
+deploy
+documentacao
+paginas
+backup
+test
+LEIA-ME.*
+ESTADO-DO-PROJETO.md
+npm-debug.log*

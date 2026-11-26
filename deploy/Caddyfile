@@ -1,0 +1,29 @@
+# Caddy: recebe a internet nas portas 80/443, emite e renova o certificado HTTPS sozinho
+# (Let's Encrypt) e repassa tudo para o site (contêiner "site", porta 3000).
+# DOMINIO e EMAIL_CERTIFICADO vêm de /srv/ma-ry/producao.env.
+
+{
+	email {$EMAIL_CERTIFICADO}
+}
+
+{$DOMINIO}, www.{$DOMINIO} {
+	# www → endereço principal
+	@www host www.{$DOMINIO}
+	redir @www https://{$DOMINIO}{uri} permanent
+
+	# o maior envio do site é de ~22 MB (winks/arquivos); acima disso o Caddy já recusa
+	request_body {
+		max_size 25MB
+	}
+
+	header {
+		# obriga HTTPS por 1 ano neste domínio (só vale depois que o HTTPS estiver funcionando)
+		Strict-Transport-Security "max-age=31536000"
+		# a cabine de fotos usa a câmera do próprio site; microfone, localização e pagamento ficam bloqueados
+		Permissions-Policy "camera=(self), microphone=(), geolocation=(), payment=()"
+		-Server
+	}
+
+	encode zstd gzip
+	reverse_proxy site:3000
+}
