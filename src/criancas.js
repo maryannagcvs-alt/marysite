@@ -11,7 +11,7 @@ import { fail, readBody, sendJson, sendHtml, redirect, sendFile } from './http.j
 import { saveUpload, uploadPath, deleteUpload, IMAGES, MB } from './storage.js';
 import { createUser, createSession, sessionCookie, login, hashPassword, normalizeEmail } from './auth.js';
 import { newId, now, audit } from './db.js';
-import { MATERIAS, NIVEIS, bancoInicial, bancoArquivo } from './criancas-banco.js';
+import { MATERIAS, NIVEIS, bancoInicial, bancoArquivo, quiz11a14 } from './criancas-banco.js';
 import { CITY_BUILDINGS, CITY_ROUTES } from './city-catalog.js';
 import { JOGOS_PONTOS } from './pontos.js';
 import { ocultarContato } from './contato.js';
@@ -156,7 +156,8 @@ export function createCriancas({ db, dataDir }) {
     const upd = db.prepare('UPDATE criancas_perguntas SET enunciado = ?, opcoes = ?, correta = ?, explicacao = ?, fonte = ?, atualizado = ? WHERE id = ? AND editado = 0');
     const get = db.prepare('SELECT enunciado, opcoes, correta, explicacao, fonte, editado FROM criancas_perguntas WHERE id = ?');
     const doArquivo = bancoArquivo(path.join(import.meta.dirname, '..', 'conteudo', 'criancas'));
-    for (const q of [...bancoInicial(), ...doArquivo]) {
+    const quizNovo = quiz11a14(path.join(import.meta.dirname, '..', 'conteudo', 'criancas'));
+    for (const q of [...bancoInicial(), ...doArquivo, ...quizNovo]) {
       const atual = get.get(q.id), op = JSON.stringify(q.opcoes);
       if (!atual) ins.run(q.id, q.materia, q.nivel, q.enunciado, op, q.correta, q.explicacao, q.fonte, now());
       else if (!atual.editado && (atual.enunciado !== q.enunciado || atual.opcoes !== op || atual.correta !== q.correta || atual.explicacao !== q.explicacao || atual.fonte !== q.fonte)) upd.run(q.enunciado, op, q.correta, q.explicacao, q.fonte, now(), q.id);
@@ -165,7 +166,7 @@ export function createCriancas({ db, dataDir }) {
     db.exec("CREATE TABLE IF NOT EXISTS criancas_config (chave TEXT PRIMARY KEY, valor TEXT NOT NULL)");
     if (doArquivo.length && !db.prepare("SELECT 1 FROM criancas_config WHERE chave = 'banco1600'").get()) {
       const materias = [...new Set(doArquivo.map(q => q.materia))];
-      db.prepare(`UPDATE criancas_perguntas SET ativo = 0, atualizado = ? WHERE origem = 'banco' AND editado = 0 AND id NOT LIKE 'arq.%' AND materia IN (${materias.map(() => '?').join(',')})`).run(now(), ...materias);
+      db.prepare(`UPDATE criancas_perguntas SET ativo = 0, atualizado = ? WHERE origem = 'banco' AND editado = 0 AND id NOT LIKE 'arq.%' AND id NOT LIKE 'arq2.%' AND materia IN (${materias.map(() => '?').join(',')})`).run(now(), ...materias);
       db.prepare("INSERT INTO criancas_config (chave, valor) VALUES ('banco1600', ?)").run(now());
     }
   }

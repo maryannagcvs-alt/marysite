@@ -1,5 +1,5 @@
 // Banco inicial de perguntas da Cidade do Saber (perfil infantil). Só dados.
-// Níveis: 1 = 6 a 8 anos · 2 = 9 a 11 anos · 3 = 12 a 14 anos.
+// Níveis: 1 = 6 a 8 anos · 2 = 9 a 10 anos · 3 = 11 a 14 anos.
 // Cada linha: [enunciado, [alternativas], índice da correta, explicação curta].
 // O id de cada pergunta é materia.nivel.posição: para acrescentar, coloque SEMPRE no fim da lista do nível
 // (mudar a ordem troca os ids). A Mary pode editar, desativar e criar perguntas pela Central; as que ela
@@ -21,7 +21,7 @@ export const MATERIAS = [
   { id: 'espanhol', nome: 'Espanhol', local: 'Casa del Detective', emoji: '💃', predio: 'investigacao', cor: '#c8102e' },
 ];
 
-export const NIVEIS = { 1: '6 a 8 anos', 2: '9 a 11 anos', 3: '12 a 14 anos' };
+export const NIVEIS = { 1: '6 a 8 anos', 2: '9 a 10 anos', 3: '11 a 14 anos' }; // 01/12/2026: o nível 3 passou a ser 11 a 14 (pedido da Mary, com o quiz novo)
 
 const B = {
   matematica: {
@@ -305,4 +305,17 @@ export function bancoArquivo(pasta) {
   return (Array.isArray(lista) ? lista : []).filter(x => ids.has(x.disciplina) && Array.isArray(x.alternativas) && x.alternativas[x.indice_correto] === x.resposta_correta)
     .map(x => ({ id: 'arq.' + x.id, materia: x.disciplina, nivel: NIVEL_DO_ARQUIVO[x.dificuldade] || 2, enunciado: acertarTexto(x.pergunta), opcoes: x.alternativas.map(String), correta: Number(x.indice_correto),
       explicacao: `Resposta: ${x.resposta_correta}.`, fonte: x.disciplina === 'atualidades' ? 'Banco enviado pela Mary (30/11/2026).' : '' }));
+}
+
+// Quiz para 11 a 14 anos (enviado pela Mary em 01/12/2026), arquivo original sem alteração:
+// conteudo/criancas/quiz_1600_11_a_16.json. Todas entram no nível 3 (11 a 14 anos); ficam de fora as marcadas
+// só para 15 e 16 anos (idade_min 15). O id de cada pergunta é "arq2." + o id do arquivo (ex.: arq2.MAT-A001).
+export const ARQUIVO_QUIZ_11_14 = 'quiz_1600_11_a_16.json';
+export function quiz11a14(pasta) {
+  let lista;
+  try { lista = JSON.parse(fs.readFileSync(path.join(pasta, ARQUIVO_QUIZ_11_14), 'utf8')); } catch { return []; }
+  const ids = new Set(MATERIAS.map(m => m.id));
+  return (Array.isArray(lista) ? lista : []).filter(x => ids.has(x.disciplina) && Number(x.idade_min || 11) <= 14 && Array.isArray(x.alternativas) && x.alternativas[x.indice_correto] === x.resposta_correta)
+    .map(x => ({ id: 'arq2.' + x.id, materia: x.disciplina, nivel: 3, enunciado: acertarTexto(x.pergunta), opcoes: x.alternativas.map(String), correta: Number(x.indice_correto),
+      explicacao: `Resposta: ${x.resposta_correta}.`, fonte: x.disciplina === 'atualidades' ? 'Quiz 11 a 14 anos enviado pela Mary (01/12/2026).' : '' }));
 }

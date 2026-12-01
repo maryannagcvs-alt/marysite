@@ -393,3 +393,9 @@ test('chamada de vídeo e voz: o servidor só repassa sinais entre quem já conv
   assert.equal((await agent().post('/api/criancas/conversas/_sinal', { para: 'tia-mary', tipo: 'oferta', id: 'c4' })).status, 403);
   void kSol;
 });
+
+test('quiz de 11 a 14 anos entra no nível 3 (sem as perguntas só para 15 e 16)', () => {
+  const n = db.prepare("SELECT COUNT(*) n FROM criancas_perguntas WHERE id LIKE 'arq2.%' AND nivel = 3 AND ativo = 1").get().n;
+  assert.equal(n, 1300);
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM criancas_perguntas WHERE id LIKE 'arq2.%' AND nivel <> 3").get().n, 0);
+});

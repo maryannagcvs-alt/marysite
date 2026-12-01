@@ -186,7 +186,7 @@
       ${avatars.map(a => `<button type="button" data-avatar="${a.id}" aria-pressed="${a.id === avatarId}"><span class="city-avatar-preview" style="background-position:${a.position}"></span><span>${esc(a.name)}</span></button>`).join('')}</div>
       <p><button class="city-pill" data-action="sound">${sound ? 'Desligar som' : 'Ligar som'}</button>
       <button class="city-pill" data-action="motion" aria-pressed="${fastWalk}">${reduced.matches ? 'Movimento reduzido ativo' : fastWalk ? 'Ligar caminhada' : 'Desligar caminhada (modo rápido)'}</button></p>
-      ${st.previa ? `<p><label>Prévia · idade das perguntas <select data-ck-nivel>${[1, 2, 3].map(n => `<option value="${n}" ${n === nivelPrevia ? 'selected' : ''}>${['', '6 a 8', '9 a 11', '12 a 14'][n]} anos</option>`).join('')}</select></label></p>` : ''}
+      ${st.previa ? `<p><label>Prévia · idade das perguntas <select data-ck-nivel>${[1, 2, 3].map(n => `<option value="${n}" ${n === nivelPrevia ? 'selected' : ''}>${['', '6 a 8', '9 a 10', '11 a 14'][n]} anos</option>`).join('')}</select></label></p>` : ''}
       <p>Arraste o mapa para passear e use + e − para ver de perto. Toque num prédio para entrar.</p>`);
     root.querySelector('[data-ck-nivel]')?.addEventListener('change', async e => { nivelPrevia = Number(e.target.value); st = { ...(await api('cidade?nivel=' + nivelPrevia)) }; root.querySelector('.ck-faixa').textContent = st.faixa + ' · prévia, nada é salvo'; toast('Prévia: perguntas de ' + st.faixa + '.'); });
   }
