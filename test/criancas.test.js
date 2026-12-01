@@ -349,7 +349,7 @@ test('bate-papo: winks e chamar atenção como no da Nena; a criança só lê a 
 test('banco de 1600 perguntas da Mary: tudo carregado nas matérias certas e nenhuma pergunta se repete para a criança', async () => {
   const porMateria = Object.fromEntries(db.prepare("SELECT materia, COUNT(*) n FROM criancas_perguntas WHERE id LIKE 'arq.%' AND ativo = 1 GROUP BY materia").all().map(r => [r.materia, r.n]));
   for (const m of ['ciencias', 'matematica', 'historia', 'geografia', 'ingles', 'portugues', 'espanhol', 'atualidades']) assert.equal(porMateria[m], 200, m);
-  assert.equal(db.prepare("SELECT COUNT(*) n FROM criancas_perguntas WHERE origem = 'banco' AND id NOT LIKE 'arq.%' AND materia = 'historia' AND ativo = 1").get().n, 0, 'as antigas da mesma matéria saem de uso');
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM criancas_perguntas WHERE origem = 'banco' AND id NOT LIKE 'arq.%' AND id NOT LIKE 'arq2.%' AND materia = 'historia' AND ativo = 1").get().n, 0, 'as antigas da mesma matéria saem de uso');
   assert.ok(db.prepare("SELECT COUNT(*) n FROM criancas_perguntas WHERE materia = 'anime' AND ativo = 1").get().n > 0, 'anime continua');
   assert.equal(db.prepare("SELECT enunciado FROM criancas_perguntas WHERE id = 'arq.GEO-046'").get().enunciado, 'Qual é a capital do Paquistão?');
   assert.equal(db.prepare("SELECT COUNT(*) n FROM criancas_perguntas WHERE enunciado LIKE '%(Questão%'").get().n, 0);
@@ -357,14 +357,17 @@ test('banco de 1600 perguntas da Mary: tudo carregado nas matérias certas e nen
   await mary.post('/api/criancas/admin/contas', { nome: 'Vivi', usuario: 'vivizinha', senha: 'girafa123', nivel: 3 });
   const k = agent(); await k.post('/api/criancas/entrar', { usuario: 'vivizinha', senha: 'girafa123' });
   const vistas = new Set();
-  for (let i = 0; i < 200; i++) {
+  // nível 3 também tem as do quiz de 11 a 14 anos (arq2.)
+  // (perguntas iguais no texto e nas alternativas contam uma vez só, como no sorteio)
+  const total = new Set(db.prepare("SELECT enunciado, opcoes FROM criancas_perguntas WHERE materia = 'atualidades' AND ativo = 1").all().map(q => q.enunciado.toLowerCase() + '|' + [...JSON.parse(q.opcoes)].sort().join('|'))).size;
+  for (let i = 0; i < total; i++) {
     const r = await k.get('/api/criancas/pergunta?materia=atualidades');
     assert.equal(r.status, 200, 'pergunta ' + i);
     const q = r.data.pergunta;
     assert.ok(!vistas.has(q.id), 'repetiu ' + q.id); vistas.add(q.id);
     await k.post('/api/criancas/responder', { id: q.id, resposta: q.opcoes[0] });
   }
-  assert.equal(vistas.size, 200);
+  assert.equal(vistas.size, total);
   const fim = await k.get('/api/criancas/pergunta?materia=atualidades');
   assert.equal(fim.status, 404); assert.match(fim.data.error, /respondeu todas/);
 });
