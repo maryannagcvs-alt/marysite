@@ -3,16 +3,19 @@
 (function verSenha() {
   if (window.__maryVerSenha) return; window.__maryVerSenha = true;
   const estilo = document.createElement('style');
-  estilo.textContent = '.vs-caixa{position:relative;display:block}.vs-caixa>input{width:100%;box-sizing:border-box;padding-right:2.6rem!important}' +
-    '.vs-olho{all:unset;position:absolute;right:.35rem;top:50%;transform:translateY(-50%);width:2rem;height:2rem;display:grid;place-items:center;cursor:pointer;border-radius:50%;font-size:1.05rem;line-height:1}' +
-    '.vs-olho:hover,.vs-olho:focus-visible{background:#fb07901f;outline:2px solid #fb0790;outline-offset:1px}';
+  estilo.textContent = '.vs-caixa{position:relative;display:block}.vs-caixa>input{width:100%;box-sizing:border-box;padding-right:2rem!important}' +
+    '.vs-olho{all:unset;position:absolute;right:.4rem;top:50%;transform:translateY(-50%);width:1.25rem;height:1.25rem;display:grid;place-items:center;cursor:pointer;color:#8a6a7e;opacity:.7;border-radius:4px;transition:opacity .15s,color .15s}' +
+    '.vs-olho svg{width:16px;height:16px;display:block}' +
+    '.vs-olho:hover{opacity:1;color:#b03d9f}.vs-olho:focus-visible{opacity:1;outline:2px solid #fb0790;outline-offset:1px}';
   document.head.append(estilo);
   function preparar(campo) {
     if (campo.dataset.vs) return; campo.dataset.vs = '1';
     const caixa = document.createElement('span'); caixa.className = 'vs-caixa';
     campo.parentNode.insertBefore(caixa, campo); caixa.append(campo);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'vs-olho';
-    const marcar = vis => { b.textContent = vis ? '🙈' : '👁️'; b.setAttribute('aria-label', vis ? 'Esconder senha' : 'Mostrar senha'); b.setAttribute('aria-pressed', String(vis)); b.title = b.getAttribute('aria-label'); };
+    const OLHO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>';
+    const FECHADO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 20 20 4"/></svg>';
+    const marcar = vis => { b.innerHTML = vis ? FECHADO : OLHO; b.setAttribute('aria-label', vis ? 'Esconder senha' : 'Mostrar senha'); b.setAttribute('aria-pressed', String(vis)); b.title = b.getAttribute('aria-label'); };
     marcar(false);
     b.addEventListener('click', () => { const vis = campo.type === 'password'; campo.type = vis ? 'text' : 'password'; marcar(vis); campo.focus(); });
     // ao enviar o formulário, volta a esconder
