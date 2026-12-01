@@ -57,6 +57,14 @@ function inserirPergunta(db, q, origin, stamp) {
       q.guidance, JSON.stringify(q.examples), q.weight, q.sensitivity, q.nature, JSON.stringify(q.specials), q.askEvidence ? 1 : 0, JSON.stringify(q.config), JSON.stringify(q.journeys), origin);
 }
 
+export const MAPA_V2 = '/assets/city/mapa-v2.png';
+// posição de cada prédio na arte nova (% da imagem 1672×941): x, y, largura, altura
+const POSICOES_MAPA_V2 = {
+  investigacao: [1.2, 22.8, 21.8, 20.2], fabrica: [27.2, 9.6, 20.9, 16.5], mercado: [23.9, 25, 15.9, 20.7], cafeteria: [42.5, 26, 14, 18],
+  boutique: [61.6, 28.7, 15.5, 21.3], banco: [11.4, 39.9, 15, 17.5], prefeitura: [14, 58, 18.8, 18.6], lanhouse: [12.9, 73.3, 12.9, 18.6],
+  estudio: [63.4, 67, 11.4, 17], sede: [76, 50, 24, 41.4]
+};
+
 // [id, nomes antigos, nome novo, subtítulo novo, subtítulos antigos]
 const NOMES_MARY_CITY = [
   ['prefeitura', ['Prefeitura'], 'Mary Hall', 'Registro empresarial', ['Registro empresarial']],
@@ -92,6 +100,12 @@ function migrate(db) {
   for (const q of CITY_QUESTIONS) insertV1.run(q.id, q.building, q.position, q.prompt, q.type, JSON.stringify(q.options), JSON.stringify(q.condition), JSON.stringify(q.services), q.required ? 1 : 0, stamp);
   db.prepare("INSERT OR IGNORE INTO city_settings (key,value,updated_at) VALUES ('map','/assets/city/mapa-v1.webp',?)").run(stamp);
   db.prepare("UPDATE city_settings SET value='/assets/city/mapa-v1.webp' WHERE key='map' AND value='/assets/city/mapa-v1.png'").run();
+  // 01/12/2026: arte nova da The Mary City (placas pintadas). Só troca se o mapa ainda for o padrão antigo
+  // (um mapa enviado pela Mary fica); junto, os prédios vão para onde estão desenhados na arte.
+  if (db.prepare("UPDATE city_settings SET value=?, updated_at=? WHERE key='map' AND value='/assets/city/mapa-v1.webp'").run(MAPA_V2, stamp).changes) {
+    const pos = db.prepare('UPDATE city_buildings SET x=?, y=?, w=?, h=?, entrance_json=?, updated_at=? WHERE id=?');
+    for (const [id, [x, y, w, h]] of Object.entries(POSICOES_MAPA_V2)) pos.run(x, y, w, h, JSON.stringify([+(x + w / 2).toFixed(1), +(y + h).toFixed(1)]), stamp, id);
+  }
 
   // ---- v2: motor de perguntas ----
   db.exec(fs.readFileSync(path.join(dir, '20261125_city_motor.sql'), 'utf8'));

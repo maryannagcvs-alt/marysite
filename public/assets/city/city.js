@@ -60,7 +60,7 @@
     root.innerHTML=`<div class="city-shell">
       <div class="city-viewport" id="city-viewport" aria-label="Mapa da MA RY City">
         <img class="city-map-backdrop" src="${esc(state.map)}" alt="" aria-hidden="true">
-        <div class="city-scene" id="city-scene">
+        <div class="city-scene${pintado()?' mapa-pintado':''}" id="city-scene">
           <img class="city-map" src="${esc(state.map)}" alt="Cidade isométrica da MA RY com dez estabelecimentos ao redor de uma praça">
           <!-- 01/12: a fundadora não quer caminho no mapa em nenhum login (sem tracejado e sem números de etapa) -->
           ${bs.map(b=>`<button type="button" class="city-hotspot" data-building="${esc(b.id)}" data-status="${esc(state.state[b.id])}" aria-label="${esc(b.name)}: ${esc(b.subtitle)}; etapa ${journey.indexOf(b.id)+1}; ${esc(statusLabel(state.state[b.id]))}" aria-disabled="${state.state[b.id]==='nao_aplicavel'}"
@@ -329,10 +329,13 @@
   }
   // Cinema MA RY (26/11/2026): onde o cliente aprova o que a MA RY produziu. Fica fora da jornada do briefing
   // (não entra no passaporte nem na ordem dos locais). Desenho próprio em SVG, sem imagem de terceiros.
+  const pintado=()=>/mapa-v2/.test(state?.map||''); // arte nova: Cine Mary, Mary Gym, Mary School e Mary Copy já estão desenhados no mapa
+  const noMapa=(antigo,novo)=>pintado()?`left:${novo.x}%;top:${novo.y}%;width:${novo.w}%;height:${novo.h}%`:`left:${antigo.x}%;top:${antigo.y}%;width:${antigo.w}%`;
+  const CINEMA_V2={x:56.2,y:10.6,w:18.5,h:18},ACADEMIA_V2={x:81.9,y:34,w:18,h:16},ESCOLA_V2={x:79.5,y:9,w:19.7,h:25},COPIADORA_V2={x:64,y:47.8,w:12.3,h:19};
   const CINEMA_POS={x:13.5,y:10.5,w:8.5}; // no bosque acima da Delegacia e do Mercado, fora das placas e dos painéis
   function cinemaSpot(){
     const luzes=Array.from({length:9},(_,i)=>`<circle class="cin-bulb" cx="${16+i*11}" cy="19" r="2.2" fill="#FEFFC7"/>`).join('');
-    return `<button type="button" class="city-cinema-spot" data-action="cinema" style="left:${CINEMA_POS.x}%;top:${CINEMA_POS.y}%;width:${CINEMA_POS.w}%" aria-label="Cinema MA RY: o que preciso aprovar?">
+    return `<button type="button" class="city-cinema-spot" data-action="cinema" style="${noMapa(CINEMA_POS,CINEMA_V2)}" aria-label="Cinema MA RY: o que preciso aprovar?">
       <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M8 40h104v52H8z" fill="#f6c3e0" stroke="#6d1254" stroke-width="2"/><path d="M4 36h112v8H4z" fill="#B03D9F"/>
       <path d="M10 36 18 8h84l8 28z" fill="#FB0790" stroke="#FEFFC7" stroke-width="2.5"/>${luzes}<text x="60" y="31" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="11" font-weight="900" fill="#FEFFC7" letter-spacing="1.5">CINEMA</text>
       <rect x="14" y="50" width="18" height="26" rx="2" fill="#FEFFC7" stroke="#B03D9F" stroke-width="2"/><path d="M18 56h10M18 61h10M18 66h6" stroke="#FB0790" stroke-width="2"/>
@@ -360,7 +363,7 @@
   // Também fica fora da jornada do briefing. Desenho próprio em SVG (halteres), sem imagem de terceiros.
   const ACADEMIA_POS={x:61.5,y:63,w:8}; // no canteiro entre a praça e a Agência, longe dos botões do topo
   function academiaSpot(){
-    return `<button type="button" class="city-academia-spot" data-action="academia" style="left:${ACADEMIA_POS.x}%;top:${ACADEMIA_POS.y}%;width:${ACADEMIA_POS.w}%" aria-label="Academia MA RY: o que eu preciso fazer?">
+    return `<button type="button" class="city-academia-spot" data-action="academia" style="${noMapa(ACADEMIA_POS,ACADEMIA_V2)}" aria-label="Academia MA RY: o que eu preciso fazer?">
       <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 38h100v54H10z" fill="#FEFFC7" stroke="#6d1254" stroke-width="2"/><path d="M4 30h112v10H4z" fill="#B03D9F"/>
       <rect x="22" y="6" width="76" height="24" rx="6" fill="#FB0790" stroke="#FEFFC7" stroke-width="2.5"/><text x="60" y="23" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="11" font-weight="900" fill="#FEFFC7" letter-spacing="1">ACADEMIA</text>
       <g fill="#6d1254"><rect x="30" y="49" width="60" height="5" rx="2"/><rect x="24" y="42" width="8" height="19" rx="2"/><rect x="16" y="45" width="7" height="13" rx="2"/><rect x="88" y="42" width="8" height="19" rx="2"/><rect x="97" y="45" width="7" height="13" rx="2"/></g>
@@ -390,7 +393,7 @@
   // Escola MA RY ("Como eu devo fazer?") e Copiadora MA RY ("O que posso utilizar?") · 01/12/2026. Fora da jornada do briefing, como Cinema e Academia.
   const ESCOLA_POS={x:29,y:79,w:8},COPIADORA_POS={x:45,y:81,w:7.5}; // calçada e parque ao sul da praça, sem cobrir nenhum prédio
   function escolaSpot(){
-    return `<button type="button" class="city-escola-spot city-extra-spot" data-action="escola" style="left:${ESCOLA_POS.x}%;top:${ESCOLA_POS.y}%;width:${ESCOLA_POS.w}%" aria-label="Escola MA RY: como eu devo fazer?">
+    return `<button type="button" class="city-escola-spot city-extra-spot" data-action="escola" style="${noMapa(ESCOLA_POS,ESCOLA_V2)}" aria-label="Escola MA RY: como eu devo fazer?">
       <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M8 44h104v52H8z" fill="#FEFFC7" stroke="#6d1254" stroke-width="2"/><path d="M2 46L60 14l58 32z" fill="#B03D9F" stroke="#6d1254" stroke-width="2"/>
       <rect x="30" y="24" width="60" height="18" rx="5" fill="#FB0790" stroke="#FEFFC7" stroke-width="2"/><text x="60" y="37" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="10" font-weight="900" fill="#FEFFC7" letter-spacing="1">ESCOLA</text>
       <circle cx="60" cy="58" r="7" fill="#fff" stroke="#6d1254" stroke-width="2"/><path d="M60 54v4l3 2" stroke="#6d1254" stroke-width="1.6" fill="none"/>
@@ -398,7 +401,7 @@
       <span class="city-sign">Mary School<small>Revisão e orientação</small></span></button>`;
   }
   function copiadoraSpot(){
-    return `<button type="button" class="city-copiadora-spot city-extra-spot" data-action="copiadora" style="left:${COPIADORA_POS.x}%;top:${COPIADORA_POS.y}%;width:${COPIADORA_POS.w}%" aria-label="Copiadora MA RY: o que posso utilizar?">
+    return `<button type="button" class="city-copiadora-spot city-extra-spot" data-action="copiadora" style="${noMapa(COPIADORA_POS,COPIADORA_V2)}" aria-label="Copiadora MA RY: o que posso utilizar?">
       <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 36h100v56H10z" fill="#FEFFC7" stroke="#6d1254" stroke-width="2"/><path d="M4 28h112v10H4z" fill="#FB0790"/>
       <rect x="20" y="6" width="80" height="22" rx="6" fill="#B03D9F" stroke="#FEFFC7" stroke-width="2.5"/><text x="60" y="21" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="10" font-weight="900" fill="#FEFFC7" letter-spacing="1">COPIADORA</text>
       <rect x="34" y="50" width="52" height="22" rx="4" fill="#6d1254"/><rect x="42" y="42" width="36" height="12" fill="#fff" stroke="#6d1254" stroke-width="2"/><rect x="42" y="66" width="36" height="14" fill="#fff" stroke="#6d1254" stroke-width="2"/><path d="M47 71h26M47 75h18" stroke="#FB0790" stroke-width="2"/></svg>

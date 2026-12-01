@@ -155,3 +155,5 @@ body.tem-barra-pub .ar-botao-a{bottom:56px}
 .ar-botao-a.ar-botao-xp{bottom:60px;right:14px;z-index:99990}
 /* pedido da fundadora (26/11): nada do player na barra de tarefas, só o círculo do "M" */
 .client-os #music-task-controls,.client-os .xp-taskbar [data-xp-task="music"]{display:none!important}
+/* 01/12: na administração, o estilo dos botões do XP deixava uma moldura quadrada em volta do "M". Só o M, sem borda. */
+button.ar-botao-a,button.ar-botao-a.ar-botao-xp,button.ar-botao-a:hover,button.ar-botao-a:focus{border:0!important;border-radius:50%!important;background:none!important;box-shadow:none!important;outline-offset:2px}

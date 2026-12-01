@@ -130,3 +130,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .city-sign{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:2.6em;padding:.32rem .75rem .32rem 2.75em;border:2px solid #fff;border-radius:999px;background:linear-gradient(180deg,#ff4fb4,#d4087f);box-shadow:0 0 0 2px #b0006a,0 4px 0 #8a0053,0 8px 18px #50002e99;color:#fff;font-family:'Trebuchet MS',Verdana,sans-serif;letter-spacing:.01em}
 .city-sign small{margin-top:.15rem;padding:.08rem .5rem;border-radius:999px;background:#fff6fb;color:#a3005f;font-weight:800;text-shadow:none}
 .city-sign::before{content:'Ma\A Ry';white-space:pre;position:absolute;left:-.35em;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:2.75em;height:2.75em;border:2px solid #fff;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7cc8,#e0007f 70%);box-shadow:0 0 0 2px #b0006a,0 3px 6px #50002e80;color:#fff;font-size:.78em;font-weight:900;line-height:.9;text-align:center}
+/* arte nova (mapa-v2): as placas já estão pintadas no mapa. As placas do site e os desenhos dos lugares extras
+   ficam invisíveis (continuam para leitores de tela); ao passar o mouse, o prédio ganha um brilho */
+.mapa-pintado .city-sign{opacity:0}
+.mapa-pintado .city-cinema-spot svg,.mapa-pintado .city-academia-spot svg,.mapa-pintado .city-extra-spot svg{visibility:hidden}
+.mapa-pintado .city-cinema-spot,.mapa-pintado .city-academia-spot,.mapa-pintado .city-extra-spot{filter:none}
+.mapa-pintado .city-hotspot,.mapa-pintado .city-cinema-spot,.mapa-pintado .city-academia-spot,.mapa-pintado .city-extra-spot{border-radius:18px;transition:box-shadow .2s,background .2s}
+.mapa-pintado .city-hotspot:hover,.mapa-pintado .city-hotspot:focus-visible,.mapa-pintado .city-cinema-spot:hover,.mapa-pintado .city-cinema-spot:focus-visible,.mapa-pintado .city-academia-spot:hover,.mapa-pintado .city-academia-spot:focus-visible,.mapa-pintado .city-extra-spot:hover,.mapa-pintado .city-extra-spot:focus-visible{background:#ffffff26;box-shadow:0 0 0 3px #fff8,0 0 24px #ff4fb4}
+.mapa-pintado .city-hotspot[data-status=bloqueado]{background:#3a00221f}
