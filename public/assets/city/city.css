@@ -138,3 +138,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .mapa-pintado .city-hotspot,.mapa-pintado .city-cinema-spot,.mapa-pintado .city-academia-spot,.mapa-pintado .city-extra-spot{border-radius:18px;transition:box-shadow .2s,background .2s}
 .mapa-pintado .city-hotspot:hover,.mapa-pintado .city-hotspot:focus-visible,.mapa-pintado .city-cinema-spot:hover,.mapa-pintado .city-cinema-spot:focus-visible,.mapa-pintado .city-academia-spot:hover,.mapa-pintado .city-academia-spot:focus-visible,.mapa-pintado .city-extra-spot:hover,.mapa-pintado .city-extra-spot:focus-visible{background:#ffffff26;box-shadow:0 0 0 3px #fff8,0 0 24px #ff4fb4}
 .mapa-pintado .city-hotspot[data-status=bloqueado]{background:#3a00221f}
+/* 01/12/2026 · celular: botões do topo numa fileira que desliza de lado, aviso abaixo deles,
+   e os botões de baixo sem ficar embaixo do "M" do player */
+@media(max-width:600px){
+  .city-hud.top{flex-wrap:nowrap}
+  .city-top-actions{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;flex:1;padding-bottom:2px}
+  .city-top-actions::-webkit-scrollbar{display:none}
+  .city-top-actions .city-pill{flex:0 0 auto;white-space:nowrap}
+  .city-toast{top:3.4rem;left:.5rem;right:.5rem;max-width:none;font-size:.85rem;padding:.55rem .7rem}
+  .city-hud.bottom{right:4.4rem;flex-wrap:wrap}
+  .city-bottom-actions{justify-content:flex-start}
+}

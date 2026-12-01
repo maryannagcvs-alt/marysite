@@ -157,3 +157,5 @@ body.tem-barra-pub .ar-botao-a{bottom:56px}
 .client-os #music-task-controls,.client-os .xp-taskbar [data-xp-task="music"]{display:none!important}
 /* 01/12: na administração, o estilo dos botões do XP deixava uma moldura quadrada em volta do "M". Só o M, sem borda. */
 button.ar-botao-a,button.ar-botao-a.ar-botao-xp,button.ar-botao-a:hover,button.ar-botao-a:focus{border:0!important;border-radius:50%!important;background:none!important;box-shadow:none!important;outline-offset:2px}
+/* celular: o "M" um pouco menor para não cobrir botões */
+@media (max-width:600px){.ar-botao-a{width:46px;height:46px;right:10px}}

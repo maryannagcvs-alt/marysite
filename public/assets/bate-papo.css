@@ -85,3 +85,9 @@
 .bp-raiz .bp-busca input{all:unset;flex:1;min-width:0;padding:5px 8px;font:13px "Segoe UI",Tahoma,sans-serif;color:#3a0a2c}
 .bp-raiz .bp-busca input::placeholder{color:#b597aa}
 .bp-raiz .bp-eu-nome b{font-weight:700;color:#3a0a2c}
+/* 01/12/2026 · celular: as 6 ferramentas (com Vídeo e Voz) cabem numa linha */
+@media (max-width:620px){
+  .bp-conversa .msn-ferramentas{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;overflow:hidden}
+  .bp-conversa .msn-ferramentas button{min-width:0;padding:4px 1px;font-size:1.05rem;line-height:1.1}
+  .bp-conversa .msn-ferramentas small{display:block;font-size:9.5px;white-space:normal;line-height:1.1}
+}
