@@ -25,6 +25,8 @@
     <button type="button" class="nena-open" aria-controls="nena-window" aria-expanded="false"><img src="${AVATAR}" alt=""><span>Fale com a Nena</span></button>
     <a class="wa-float" href="https://wa.me/5511942796857" target="_blank" rel="noopener noreferrer" aria-label="Conversar com a MA RY pelo WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4C9.4 4 4 9 4 15.2c0 2.3.7 4.4 2 6.2L4.6 27l5.9-1.6c1.6.8 3.5 1.3 5.5 1.3 6.6 0 12-5 12-11.3S22.6 4 16 4z" fill="#fff"/><path d="M12.2 10.3c.3 0 .6 0 .8.6l1 2.4c.1.3 0 .6-.2.8l-.8.9c-.2.2-.2.5 0 .8.9 1.5 2 2.6 3.6 3.4.3.2.6.1.8-.1l.9-1.1c.2-.3.5-.3.8-.2l2.4 1.1c.4.2.5.4.5.7 0 1.4-1.2 2.6-2.7 2.6-3.9-.3-8.4-4.6-8.7-8.5 0-1.6 1-3.2 1.6-3.3z" fill="#fb0790"/></svg><span>WhatsApp</span></a>`;
   document.body.append(wrap);
+  // Nena desligada (window.MARY_IA = false, vindo de /config.js): só fica o WhatsApp
+  if (window.MARY_IA === false) { wrap.querySelector('#nena-window')?.remove(); wrap.querySelector('.nena-open')?.remove(); document.querySelectorAll('[data-pub-nena]').forEach(b => { b.hidden = true; }); return; }
   const win = wrap.querySelector('#nena-window'), openBtn = wrap.querySelector('.nena-open');
   const chat = MaryChat.create({
     assistant: 'nena', onAbrir: () => open(), mount: wrap.querySelector('.msn-body'), avatar: AVATAR, name: 'Nena', subtitle: 'Online · assistente de IA da MA RY', storageKey: 'mary-nena-conversa',

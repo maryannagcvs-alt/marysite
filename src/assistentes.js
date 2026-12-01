@@ -323,7 +323,7 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
       }
       if (internal && (!apiClient || countUsage() > DAILY_LIMIT)) return { ...out([mine, addEntry(row, 'sistema', AGENTES[assistant].nome + ' está indisponível: falta a chave da API do Claude ou o limite diário foi atingido.')]), offline: true };
       // 01/12/2026: enquanto a Nena e a Nany não estão ligadas (sem chave da IA), a conversa vai direto para a Mary
-      if (!apiClient) {
+      if (!apiClient || process.env.ASSISTENTES_LIGADAS === '0') {
         const primeira = row.status !== 'humano';
         db.prepare("UPDATE atendimentos SET status = 'humano', unread_admin = 1 WHERE id = ?").run(row.id);
         avisarMary();

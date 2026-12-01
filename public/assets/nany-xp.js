@@ -2,15 +2,25 @@
 (function nanyXp() {
   const win = document.querySelector('#xp-nany');
   if (!win || !window.MaryChat) return;
-  const AVATAR = '/assets/nany.png';
+  const SEM_IA = window.MARY_IA === false; // Nany desligada: a conversa é direto com a Mary
+  const AVATAR = SEM_IA ? '/assets/mary-cabeca.webp' : '/assets/nany.png';
+  if (SEM_IA) {
+    win.setAttribute('aria-label', 'Bate-papo com a Mary');
+    const tit = win.querySelector('.xp-window-bar strong'); if (tit) tit.textContent = 'Bate-papo com a Mary';
+    document.querySelectorAll('[data-xp-action="nany"]').forEach(b => {
+      const nome = b.querySelector('b') || b.querySelector('span'); if (nome) nome.textContent = 'Bate-papo com a Mary';
+      const sub = b.querySelector('small'); if (sub) sub.textContent = 'Fale direto comigo';
+      const ic = b.querySelector('img'); if (ic) { ic.src = '/assets/mary-cabeca.webp'; ic.style.borderRadius = '50%'; }
+    });
+  }
   // Abre janelas pelo mesmo caminho do menu Iniciar (o gerenciador de janelas decide se a opção está disponível).
   const OPENERS = { projects: '[data-xp-action="projects"]', personalize: '[data-xp-action="personalize"]', testimonials: '[data-xp-action="testimonials"]', profile: '[data-xp-action="profile"]', help: '[data-xp-action="help"]',
     materiais: '[data-xp-section="materiais"]', solicitacoes: '[data-xp-section="solicitacoes"]', aprovacoes: '[data-xp-section="aprovacoes"]', briefing: '[data-xp-section="briefing"]', contrato: '[data-xp-section="contrato"]' };
   const chat = MaryChat.create({
     onAbrir: () => document.querySelector('#xp-start-menu [data-xp-action="nany"]')?.click(),
-    assistant: 'nany', mount: win.querySelector('.xp-nany-content'), avatar: AVATAR, name: 'Nany', subtitle: 'Online · assistente de IA da MA RY', storageKey: 'mary-nany-conversa',
-    greeting: 'Oiii! 💗 Eu sou a Nany, sua assistente virtual aqui no computador da Ma Ry. Precisa encontrar um arquivo, conferir uma entrega ou saber como anda seu projeto? Pode me chamar!',
-    note: 'A Nany é uma inteligência artificial e pode errar. Ela só vê os dados da sua conta. A conversa fica guardada por até 180 dias para a Mary acompanhar o atendimento. <a href="/privacidade#ia" target="_blank" rel="noopener">Privacidade</a>',
+    assistant: 'nany', mount: win.querySelector('.xp-nany-content'), avatar: AVATAR, name: SEM_IA ? 'Mary' : 'Nany', subtitle: SEM_IA ? 'Fala direto com a Mary · seg. a sex., 10h às 18h' : 'Online · assistente de IA da MA RY', storageKey: SEM_IA ? 'mary-direto-conversa' : 'mary-nany-conversa',
+    greeting: SEM_IA ? 'Oi! 💗 Aqui você fala direto comigo, a Mary. Me conta o que precisa que eu respondo assim que puder (seg. a sex., das 10h às 18h).' : 'Oiii! 💗 Eu sou a Nany, sua assistente virtual aqui no computador da Ma Ry. Precisa encontrar um arquivo, conferir uma entrega ou saber como anda seu projeto? Pode me chamar!',
+    note: SEM_IA ? 'Conversa direta com a Mary. Ela fica guardada para o seu atendimento. <a href="/privacidade" target="_blank" rel="noopener">Privacidade</a>' : 'A Nany é uma inteligência artificial e pode errar. Ela só vê os dados da sua conta. A conversa fica guardada por até 180 dias para a Mary acompanhar o atendimento. <a href="/privacidade#ia" target="_blank" rel="noopener">Privacidade</a>',
     onActions(actions) {
       for (const a of actions) {
         const el = a.type === 'open' && document.querySelector('#xp-start-menu ' + (OPENERS[a.window] || '[data-none]'));
@@ -53,6 +63,7 @@
     });
   }
   function chegada() {
+    if (SEM_IA) return;
     try { if (localStorage.getItem('mary-nany-aviso-off') || sessionStorage.getItem('mary-nany-aviso')) return; sessionStorage.setItem('mary-nany-aviso', '1'); } catch {}
     const pronto = window.MaryWinks?.preparar ? MaryWinks.preparar() : Promise.resolve();
     const inicio = Date.now(), em = (ms, fn) => setTimeout(() => pronto.then(fn), Math.max(0, ms - (Date.now() - inicio)));

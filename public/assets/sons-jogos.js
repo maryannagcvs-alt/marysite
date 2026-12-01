@@ -3,10 +3,11 @@
 (function () {
   if (window.MarySons) return;
   let ctx = null;
+  const destravar = c => { if (c && c.state === 'suspended' && !destravar.armado) { destravar.armado = true; ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { c.resume?.(); destravar.armado = false; }, { once: true, capture: true })); } };
   const ligado = () => !(window.MaryWinks?.prefs && window.MaryWinks.prefs().som === false);
   const audio = () => {
     if (!ligado()) return null;
-    try { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = ctx || new C(); if (ctx.state === 'suspended') ctx.resume(); return ctx; } catch { return null; }
+    try { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = ctx || new C(); if (ctx.state === 'suspended') { ctx.resume(); destravar(ctx); } return ctx; } catch { return null; }
   };
   // notas: [frequência, início (s), duração (s), frequência final opcional]
   function tom(notas, { tipo = 'square', vol = .06 } = {}) {

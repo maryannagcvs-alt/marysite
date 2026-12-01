@@ -117,8 +117,8 @@
     let ja = false; try { ja = sessionStorage.getItem('mary-kid-abriu') === '1'; sessionStorage.setItem('mary-kid-abriu', '1'); } catch {}
     if (ja) return;
     const o = telaLogo('Oi, ' + conta.nome.split(' ')[0] + '! 👋', 'is-entrada');
-    const tocar = () => window.MaryWinks?.startupSound?.();
-    if (window.MaryWinks) tocar(); else setTimeout(tocar, 900);
+    let tentativas = 0; const tocar = () => { if (window.MaryWinks) window.MaryWinks.startupSound(); else if (++tentativas < 15) setTimeout(tocar, 200); };
+    tocar();
     const sai = () => { o.classList.add('is-saindo'); setTimeout(() => o.remove(), 400); };
     o.addEventListener('click', sai); setTimeout(sai, 2600);
   }

@@ -5,6 +5,7 @@ import { openDatabase, newId, now } from './src/db.js';
 import { HttpError, sendJson, sendHtml, serveStatic, redirect, parseCookies, readBody } from './src/http.js';
 import { createPush } from './src/push.js';
 import { limparContasTeste } from './src/limpeza-teste.js';
+import { configJs } from './src/ia-config.js';
 import { currentUser, destroySession, clearCookie, createUser, createInvite } from './src/auth.js';
 import { handleApi } from './src/api.js';
 import { createPages } from './src/pages.js';
@@ -95,6 +96,8 @@ export function createApp({ dataDir = path.join(root, 'data'), baseUrl, aiClient
     const url = new URL(req.url, 'http://local');
     const isApi = url.pathname.startsWith('/api/');
     try {
+      // liga/desliga da Nena e da Nany para as páginas (window.MARY_IA)
+      if (url.pathname === '/config.js') { res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(configJs()); }
       // verificação de saúde (Railway/Docker): responde rápido, sem sessão, e confere se o banco abre
       // envio dos dados do computador (só com IMPORTAR_TOKEN definida; ver src/importar.js)
       if (await receberImportacao(req, res, url, dataDir)) return;

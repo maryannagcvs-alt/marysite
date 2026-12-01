@@ -40,7 +40,9 @@
 
   // ---------- Áudio (liberado no primeiro toque/clique, como os navegadores exigem) ----------
   let ctx = null;
-  const audio = () => { try { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = ctx || new C(); if (ctx.state === 'suspended') ctx.resume(); } catch {} return ctx; };
+  // se o navegador ainda não deixou tocar (ninguém tocou na tela), o som fica guardado e sai no primeiro toque
+  const destravar = c => { if (c && c.state === 'suspended' && !destravar.armado) { destravar.armado = true; ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { c.resume?.(); destravar.armado = false; }, { once: true, capture: true })); } };
+  const audio = () => { try { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = ctx || new C(); if (ctx.state === 'suspended') { ctx.resume(); destravar(ctx); } } catch {} return ctx; };
   ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, audio, { once: true, capture: true }));
   function tone(seq, { type = 'sine', vol = 0.25 } = {}) {
     const c = audio(); if (!c) return;

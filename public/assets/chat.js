@@ -1,6 +1,9 @@
 // Componente de conversa compartilhado pela Nena (site) e pela Nany (Área do Cliente).
 (function () {
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Nena e Nany desligadas (window.MARY_IA = false): quem fala é a Mary
+  const semIA = () => window.MARY_IA === false;
+  const rotulo = de => (semIA() && (de === 'nany' || de === 'nena')) ? 'Mary' : LABEL[de];
   const LABEL = { visitante: 'Você', cliente: 'Você', fundadora: 'Você', nena: 'Nena', nany: 'Nany', nana: 'Nana', mary_ia: 'Mary (IA)', mary: 'Mary', sistema: '' };
 
   /** Som de "chamar atenção" criado na hora (Web Audio): um chacoalhão grave e um sininho.
@@ -96,7 +99,7 @@
       <div class="msn-ferramentas mary-chat-tools" role="toolbar" aria-label="Ferramentas da conversa"><button type="button" data-wk-btn="wink" title="Winks"><span>😉</span><small>Winks</small></button><button type="button" data-wk-btn="nudge" title="Chamar atenção"><span>📳</span><small>Chamar atenção</small></button><button type="button" data-wk-btn="emoji" title="Emoticons"><span>😊</span><small>Emoticons</small></button><button type="button" data-wk-btn="cor" title="Cor da janela"><span>🎨</span><small>Cores</small></button></div>
       <div class="msn-corpo">
         <div class="msn-esq">
-          <div class="msn-para">Para: <b>${name}</b> &lt;${assistant === 'nena' ? 'assistente de IA do site' : 'sua assistente de IA'}&gt;</div>
+          <div class="msn-para">Para: <b>${name}</b> &lt;${semIA() ? 'atendimento direto' : assistant === 'nena' ? 'assistente de IA do site' : 'sua assistente de IA'}&gt;</div>
           <div class="mary-chat-log" role="log" aria-live="polite"></div>
           <div class="msn-entrada">
             <div class="msn-entrada-barra mary-chat-tools"><button type="button" data-wk-btn="emoji" aria-label="Inserir emoticon" title="Emoticons">😊 <small>▾</small></button><button type="button" data-wk-btn="wink" aria-label="Enviar um wink" title="Winks">😉 <small>Winks</small></button><button type="button" data-wk-btn="nudge" aria-label="Chamar atenção" title="Chamar atenção">📳</button><button type="button" data-wk-btn="cor" aria-label="Cor da janela" title="Cor da janela">🎨 <small>Fundos</small></button></div>
@@ -127,6 +130,7 @@
     function armIdle() {
       clearTimeout(idle);
       if (!['nena', 'nany'].includes(assistant) || status === 'humano' || status === 'encerrado') return;
+      if (semIA() && ['nena', 'nany'].includes(assistant)) return; // sem chamar atenção sozinha quando é a Mary
       idle = setTimeout(() => { if (visible()) wink({ name, avatar }); }, IDLE_MS);
     }
     const stopIdle = () => clearTimeout(idle);
@@ -143,17 +147,17 @@
       if (entry.n) last = Math.max(last, entry.n);
       const p = document.createElement('div');
       p.className = 'mary-msg from-' + entry.from;
-      if (LABEL[entry.from]) { const who = document.createElement('b'); who.textContent = LABEL[entry.from] + (entry.text ? ' diz:' : ''); p.append(who); }
+      if (rotulo(entry.from)) { const who = document.createElement('b'); who.textContent = rotulo(entry.from) + (entry.text ? ' diz:' : ''); p.append(who); }
       if (entry.text) { const t = document.createElement('p'); t.textContent = entry.text; p.append(t); }
       const deFora = entry.from === assistant || entry.from === 'mary';
       if (entry.nudge) {
         const t = document.createElement('p'); t.className = 'mary-nudge-linha'; t.textContent = '📳 ' + (deFora ? (LABEL[entry.from] || 'Alguém') + ' chamou sua atenção!' : 'Você chamou a atenção.'); p.append(t);
-        if (fresh && deFora) wink({ name: LABEL[entry.from] || name, avatar: entry.from === 'mary' ? '/assets/ma-ry-logo-transparente.png' : avatar });
+        if (fresh && deFora) wink({ name: rotulo(entry.from) || name, avatar: entry.from === 'mary' ? '/assets/ma-ry-logo-transparente.png' : avatar });
       }
       if (entry.wink && window.MaryWinks) MaryWinks.linha(entry.wink, LABEL[entry.from] || 'Alguém', box, { tocar: fresh && deFora }).then(el => { p.append(el); log.scrollTop = log.scrollHeight; });
       if (fresh && deFora && !entry.nudge && window.MaryWinks) MaryWinks.messageSound();
       if (fresh && deFora && !entry.nudge && (entry.text || entry.wink) && (!visible() || !document.hasFocus()))
-        aviso({ nome: LABEL[entry.from] || name, texto: entry.text || '😉 enviou um wink', avatar: entry.from === 'mary' ? '/assets/ma-ry-logo-transparente.png' : avatar, abrir: () => { window.focus(); onAbrir?.(); box.querySelector('textarea')?.focus(); } });
+        aviso({ nome: rotulo(entry.from) || name, texto: entry.text || '😉 enviou um wink', avatar: entry.from === 'mary' ? '/assets/ma-ry-logo-transparente.png' : avatar, abrir: () => { window.focus(); onAbrir?.(); box.querySelector('textarea')?.focus(); } });
       if (deFora && entry.at) statusBar.textContent = 'Última mensagem recebida em ' + new Date(entry.at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + '.';
       log.append(p); log.scrollTop = log.scrollHeight;
       if (entry.from === assistant || entry.from === 'mary') armIdle();
@@ -246,7 +250,7 @@
           if (!had) {
             // A Nena abre a conversa mandando o wink "Oiii!" (se estiver ativo na Biblioteca de Winks).
             let oi = null;
-            if (['nena', 'nany'].includes(assistant) && window.MaryWinks) oi = (await MaryWinks.load()).items.find(w => w.nativo === 'oi')?.id || null;
+            if (['nena', 'nany'].includes(assistant) && !semIA() && window.MaryWinks) oi = (await MaryWinks.load()).items.find(w => w.nativo === 'oi')?.id || null;
             bubble({ from: assistant, text: greeting, ...(oi ? { wink: oi } : {}) }, Boolean(oi));
           }
         }
