@@ -127,7 +127,7 @@
     const foto = conversa.querySelector('[data-bp-foto]'); if (k.foto) { foto.src = k.foto; foto.hidden = false; } else foto.hidden = true;
     const eu = dados.eu, conv = conversa.querySelector('.bp-conversa');
     conv.innerHTML = `<div class="mary-chat-contact">${moldura(k)}<div><strong>${esc(k.nome)}</strong><small><span class="mary-chat-dot"></span><span class="mary-chat-state">${NOME_STATUS[k.status] || 'Offline'}${k.recado ? ' · ' + esc(k.recado) : ''}</span></small></div></div>
-      <div class="msn-ferramentas mary-chat-tools" role="toolbar" aria-label="Ferramentas da conversa"><button type="button" data-wk-btn="wink" title="Winks"><span>😉</span><small>Winks</small></button><button type="button" data-wk-btn="nudge" title="Chamar atenção"><span>📳</span><small>Chamar atenção</small></button><button type="button" data-wk-btn="emoji" title="Emoticons"><span>😊</span><small>Emoticons</small></button><button type="button" data-wk-btn="cor" title="Cor da janela"><span>🎨</span><small>Cores</small></button></div>
+      <div class="msn-ferramentas mary-chat-tools" role="toolbar" aria-label="Ferramentas da conversa"><button type="button" data-wk-btn="wink" title="Winks"><span>😉</span><small>Winks</small></button><button type="button" data-wk-btn="nudge" title="Chamar atenção"><span>📳</span><small>Chamar atenção</small></button><button type="button" data-wk-btn="emoji" title="Emoticons"><span>😊</span><small>Emoticons</small></button><button type="button" data-wk-btn="cor" title="Cor da janela"><span>🎨</span><small>Cores</small></button><button type="button" data-ch-chamar="video" title="Chamada de vídeo"><span>📹</span><small>Vídeo</small></button><button type="button" data-ch-chamar="voz" title="Chamada de voz"><span>📞</span><small>Voz</small></button></div>
       <div class="msn-corpo"><div class="msn-esq"><div class="msn-para">Para: <b>${esc(k.nome)}</b> &lt;${esc(k.sub || 'MA RY Messenger')}&gt;</div><div class="mary-chat-log" role="log" aria-live="polite"></div>
         <div class="msn-entrada"><div class="msn-entrada-barra mary-chat-tools"><button type="button" data-wk-btn="emoji" aria-label="Inserir emoticon" title="Emoticons">😊 <small>▾</small></button><button type="button" data-wk-btn="wink" aria-label="Enviar um wink" title="Winks">😉 <small>Winks</small></button><button type="button" data-wk-btn="nudge" aria-label="Chamar atenção" title="Chamar atenção">📳</button><button type="button" data-wk-btn="cor" aria-label="Cor da janela" title="Cor da janela">🎨 <small>Fundos</small></button></div>
           <form class="mary-chat-form"><label class="mary-sr" for="bp-texto">Sua mensagem</label><textarea id="bp-texto" rows="3" maxlength="500" placeholder="Escreva aqui…" required></textarea><button type="submit" aria-label="Enviar">Enviar</button></form></div></div>
@@ -139,6 +139,8 @@
     const enviar = corpo => api('/' + encodeURIComponent(chave), corpo).then(puxar);
     // mesmas ferramentas da Nena e da Nany
     conv.addEventListener('click', e => {
+      const ch = e.target.closest('[data-ch-chamar]');
+      if (ch) { const alvo = dados.contatos.find(x => x.chave === chave) || k; if (!alvo.online) return aviso(alvo.nome + ' não está online agora. Chame quando a bolinha ficar verde. 💗'); if (!window.MaryChamada) return aviso('A chamada ainda está carregando.'); return MaryChamada.iniciar(alvo, ch.dataset.chChamar === 'video'); }
       const bt = e.target.closest('.mary-chat-tools [data-wk-btn]'); if (!bt) return;
       if (bt.dataset.wkBtn === 'nudge') {
         bt.disabled = true; setTimeout(() => { bt.disabled = false; }, 20000);
@@ -187,6 +189,12 @@
 
   window.MaryBatePapo = { abrir: chave => abrir(chave), atualizar };
   (async () => {
-    try { const d = await api(''); if (!d.participa) return; dados = d; montar(); atualizar(); setInterval(atualizar, 15000); } catch {}
+    try {
+      const d = await api(''); if (!d.participa) return; dados = d; montar(); atualizar(); setInterval(atualizar, 15000);
+      // chamadas de vídeo e voz: carrega e fica ouvindo quem chamar
+      css('/assets/chamada.css');
+      await carregar('/assets/chamada.js');
+      window.MaryChamada?.vigiar(ch => (dados?.contatos || []).find(k => k.chave === ch));
+    } catch {}
   })();
 })();

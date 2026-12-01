@@ -175,6 +175,12 @@ export function createCriancas({ db, dataDir }) {
   const TIA = 'tia-mary';
   const adminIds = () => db.prepare("SELECT id FROM users WHERE role = 'admin' ORDER BY created_at").all().map(r => r.id);
   let adminVistoEm = 0;
+  const sinais = new Map(); // chave de quem recebe → sinais de chamada pendentes (só na memória)
+  const servidoresIce = () => {
+    const lista = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+    if (process.env.TURN_URL) lista.push({ urls: process.env.TURN_URL.split(',').map(x => x.trim()).filter(Boolean), username: process.env.TURN_USER || '', credential: process.env.TURN_PASS || '' });
+    return lista;
+  };
   const vistoEm = new Map(); // presença no bate-papo de quem não é criança (Mary = 'tia-mary', adultos = id)
   // amizades autorizadas pela Mary (guardadas nos dois sentidos)
   const autorizados = uid => new Set(db.prepare('SELECT b FROM criancas_contatos WHERE a = ?').all(uid).map(r => r.b));
@@ -462,6 +468,29 @@ export function createCriancas({ db, dataDir }) {
         if (!isAdmin) recado = ocultarContato(recado);
         db.prepare('INSERT INTO criancas_bp_status (chave, status, recado, atualizado) VALUES (?, ?, ?, ?) ON CONFLICT(chave) DO UPDATE SET status = excluded.status, recado = excluded.recado, atualizado = excluded.atualizado').run(isAdmin ? TIA : eu, status, recado, now());
         return ok({ status, recado });
+      }
+      // chamada de vídeo e voz (01/12/2026): o servidor só repassa os "sinais" do WebRTC (oferta, resposta, candidatos)
+      // entre contatos que já podem conversar. Áudio e vídeo vão direto entre os navegadores; nada é gravado.
+      if (b === '_sinal') {
+        const minha = isAdmin ? TIA : eu;
+        if (m === 'GET') {
+          const fila = (sinais.get(minha) || []).filter(x => Date.now() - x.em < 60e3);
+          sinais.delete(minha);
+          return ok({ sinais: fila, ice: servidoresIce() });
+        }
+        if (m === 'POST') {
+          const body = await readBody(req, 96 * 1024);
+          const para = String(body.para || ''), tipo = String(body.tipo || ''), id = String(body.id || '').slice(0, 40);
+          if (!['oferta', 'resposta', 'ice', 'recusar', 'encerrar', 'ocupado'].includes(tipo) || !id) fail(400, 'Sinal inválido.');
+          const contato = contatos().find(k => k.chave === para);
+          if (!contato) fail(404, 'Esse contato ainda não está liberado. Peça para a tia Mary. 💗');
+          if (tipo === 'oferta' && !contato.online) fail(409, contato.nome + ' não está online agora.');
+          const fila = (sinais.get(para) || []).filter(x => Date.now() - x.em < 60e3);
+          if (fila.length > 300) fail(429, 'Calma! Tente de novo em instantes.');
+          fila.push({ de: minha, id, tipo, video: Boolean(body.video), dados: body.dados ?? null, em: Date.now() });
+          sinais.set(para, fila);
+          return ok({ ok: true });
+        }
       }
       // conversa com um contato
       const chave = String(b);

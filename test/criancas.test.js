@@ -368,3 +368,28 @@ test('banco de 1600 perguntas da Mary: tudo carregado nas matérias certas e nen
   const fim = await k.get('/api/criancas/pergunta?materia=atualidades');
   assert.equal(fim.status, 404); assert.match(fim.data.error, /respondeu todas/);
 });
+
+test('chamada de vídeo e voz: o servidor só repassa sinais entre quem já conversa', async () => {
+  const mary = await admin();
+  const lua = (await mary.post('/api/criancas/admin/contas', { nome: 'Lua', usuario: 'lua', senha: 'estrela12', nivel: 1 })).data.conta;
+  const sol = (await mary.post('/api/criancas/admin/contas', { nome: 'Sol', usuario: 'sol', senha: 'raios123', nivel: 1 })).data.conta;
+  const kLua = agent(); await kLua.post('/api/criancas/entrar', { usuario: 'lua', senha: 'estrela12' });
+  const kSol = agent(); await kSol.post('/api/criancas/entrar', { usuario: 'sol', senha: 'raios123' });
+  await mary.get('/api/criancas/conversas'); await kLua.get('/api/criancas/conversas'); // ficam online
+  // a Lua chama a Tia Mary; a Mary recebe a oferta com quem chamou
+  assert.equal((await kLua.post('/api/criancas/conversas/_sinal', { para: 'tia-mary', tipo: 'oferta', id: 'c1', video: true, dados: { type: 'offer', sdp: 'v=0' } })).status, 200);
+  const recebidos = (await mary.get('/api/criancas/conversas/_sinal')).data;
+  assert.equal(recebidos.sinais.length, 1);
+  assert.deepEqual([recebidos.sinais[0].de, recebidos.sinais[0].tipo, recebidos.sinais[0].video], [lua.id, 'oferta', true]);
+  assert.ok(recebidos.ice.length >= 1, 'manda os servidores STUN');
+  assert.equal((await mary.get('/api/criancas/conversas/_sinal')).data.sinais.length, 0, 'cada sinal é entregue uma vez');
+  // a Mary responde; a Lua recebe
+  await mary.post('/api/criancas/conversas/_sinal', { para: lua.id, tipo: 'resposta', id: 'c1', dados: { type: 'answer', sdp: 'v=0' } });
+  assert.equal((await kLua.get('/api/criancas/conversas/_sinal')).data.sinais[0].de, 'tia-mary');
+  // crianças que não são amigas não se chamam; sinal desconhecido é recusado
+  assert.equal((await kLua.post('/api/criancas/conversas/_sinal', { para: sol.id, tipo: 'oferta', id: 'c2', dados: {} })).status, 404);
+  assert.equal((await kLua.post('/api/criancas/conversas/_sinal', { para: 'tia-mary', tipo: 'qualquer', id: 'c3' })).status, 400);
+  // ninguém fora do bate-papo usa a rota
+  assert.equal((await agent().post('/api/criancas/conversas/_sinal', { para: 'tia-mary', tipo: 'oferta', id: 'c4' })).status, 403);
+  void kSol;
+});
