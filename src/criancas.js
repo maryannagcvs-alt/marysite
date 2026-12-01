@@ -120,7 +120,7 @@ function conquistasDe(stats) {
   return lista;
 }
 
-export function createCriancas({ db, dataDir }) {
+export function createCriancas({ db, dataDir, push = null }) {
   let ativo = true;
   try { migrarPapelCrianca(db, dataDir); } catch (e) { ativo = false; console.error(e.message); }
   db.exec(`
@@ -247,7 +247,7 @@ export function createCriancas({ db, dataDir }) {
     const leitura = !req || ['GET', 'HEAD'].includes(req.method);
     if (leitura && (p === '/api/winks' || p.startsWith('/api/winks/') || p.startsWith('/winks/swf/'))) return false;
     if (p.startsWith('/api/')) {
-      if (p === '/api/criancas' || p.startsWith('/api/criancas/') || p === '/api/music') return false;
+      if (p === '/api/criancas' || p.startsWith('/api/criancas/') || p === '/api/music' || p.startsWith('/api/push/')) return false;
       fail(403, 'Esta conta é do Cantinho das Crianças. 🧸');
     }
     if (p === '/criancas' || p === '/criancas/cidade' || p.startsWith('/musicas/arquivo/') || p === '/sair' || p.startsWith('/assets/') || p === '/favicon.ico' || p === '/manifest.webmanifest') return false;
@@ -395,6 +395,13 @@ export function createCriancas({ db, dataDir }) {
       // a criança não manda contatos (telefone, e-mail, link, @); a Mary pode
       const texto = isAdmin ? original : ocultarContato(original);
       const r = db.prepare('INSERT INTO criancas_chat (de, para, texto, original, chamar, wink, criado_em) VALUES (?, ?, ?, ?, ?, ?, ?)').run(de, para, texto, original, chamar ? 1 : 0, wink, now());
+      // aviso no celular de quem recebe (se a Mary recebe, avisa todas as contas de administração)
+      if (push) {
+        const admins = adminIds(), paraMary = admins.includes(para);
+        const nome = isAdmin ? 'Tia Mary' : (crianca?.nome || user.name || 'Bate-papo');
+        const paraCrianca = !paraMary && db.prepare("SELECT 1 FROM users WHERE id = ? AND role = 'crianca'").get(para);
+        push.notificar(paraMary ? admins : [para], { titulo: '💬 ' + nome, texto: texto || (wink ? '😉 mandou um wink' : '📳 chamou sua atenção'), url: paraCrianca ? '/criancas' : '/cliente', tag: 'bp-' + de }).catch(() => {});
+      }
       return Number(r.lastInsertRowid);
     };
     const conversaComTia = (kid, depois) => {

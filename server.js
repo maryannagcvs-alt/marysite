@@ -2,7 +2,8 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { openDatabase, newId, now } from './src/db.js';
-import { HttpError, sendJson, sendHtml, serveStatic, redirect, parseCookies } from './src/http.js';
+import { HttpError, sendJson, sendHtml, serveStatic, redirect, parseCookies, readBody } from './src/http.js';
+import { createPush } from './src/push.js';
 import { currentUser, destroySession, clearCookie, createUser, createInvite } from './src/auth.js';
 import { handleApi } from './src/api.js';
 import { createPages } from './src/pages.js';
@@ -53,10 +54,11 @@ function seedGallery(db, dataDir) {
   }
 }
 
-export function createApp({ dataDir = path.join(root, 'data'), baseUrl, aiClient, googleFetch, asaasFetch, checarSite } = {}) {
+export function createApp({ dataDir = path.join(root, 'data'), baseUrl, aiClient, googleFetch, asaasFetch, checarSite, pushEnviar } = {}) {
   const db = openDatabase(dataDir);
   const membros = createMembros({ db, dataDir });
-  const criancas = createCriancas({ db, dataDir }); // Cantinho das Crianças (papel 'crianca')
+  const push = createPush(db, dataDir, pushEnviar ? { enviar: pushEnviar } : {}); // avisos no celular (Web Push)
+  const criancas = createCriancas({ db, dataDir, push }); // Cantinho das Crianças (papel 'crianca')
   seedGallery(db, dataDir);
   const handlePage = createPages(path.join(root, 'views'));
   const google = createGoogle({ db, dataDir, fetchImpl: googleFetch });
@@ -76,7 +78,7 @@ export function createApp({ dataDir = path.join(root, 'data'), baseUrl, aiClient
   const copiadora = createCopiadora(db); // Copiadora MA RY: o que posso utilizar
   const academia = createAcademia(db, { city, escola }); // Academia MA RY: o que o cliente precisa fazer
   const maryOs = createMaryOs(db, { coord, asaasFetch, dataDir, checarSite, gerarRecorrencias: negocios.gerarRecorrencias });
-  const assistentes = createAssistentes({ lixeira, winks, db, viewsDir: path.join(root, 'views'), promptsDir: path.join(root, 'prompts'), client: aiClient, google, coord, negocios });
+  const assistentes = createAssistentes({ lixeira, winks, db, viewsDir: path.join(root, 'views'), promptsDir: path.join(root, 'prompts'), client: aiClient, google, coord, negocios, push });
   const publicDir = path.join(root, 'public');
   // em produção, scripts e estilos minificados (npm run build) têm prioridade; o resto vem de public/
   const distDir = process.env.NODE_ENV === 'production' && fs.existsSync(path.join(root, 'dist')) ? path.join(root, 'dist') : null;
@@ -125,6 +127,7 @@ export function createApp({ dataDir = path.join(root, 'data'), baseUrl, aiClient
       if (await maryOs.asaasWebhook(ctx) !== false) return;
       if (await maryOs.automacaoWebhook(ctx) !== false) return;
       if (await maryOs.resultadosCliente(ctx) !== false) return;
+      if (await push.rota(ctx, readBody)) return;
       if (await criancas.handle(ctx) !== false) return;
       if (await maryOs.handle(ctx) !== false) return;
       if (await city.handle(ctx) !== false) return;

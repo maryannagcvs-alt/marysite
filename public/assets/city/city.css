@@ -179,3 +179,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .cel-mais{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem}
 .cel-mais .city-pill{justify-content:center;text-align:center}
 .city-celular ~ .ar-botao-a,body:has(.city-celular) .ar-botao-a{display:none}
+.cel-nav .cel-m{background:#fff!important;border-color:#fb0790!important;box-shadow:0 0 0 3px #ffd86b,0 4px 12px #4a002f88!important}
+.cel-nav .cel-m img{width:46px;height:auto;display:block}
+.cel-selo .cin-pill-n[hidden]{display:none!important}

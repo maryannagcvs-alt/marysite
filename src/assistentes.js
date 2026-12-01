@@ -22,6 +22,7 @@ const OFFLINE = {
   nena: 'Ops, deu um tilt aqui do meu lado e não consegui te responder agora. 😅 Sua mensagem ficou guardada para a Mary, que atende de segunda a sexta, das 10h às 18h. Se preferir, chama no WhatsApp (botão rosa)!',
   nany: 'A Nany está indisponível agora. 😴 Deixei sua mensagem guardada para a Mary, que atende de segunda a sexta, das 10h às 18h.',
 };
+const MARY_DIRETO = 'Oi! Quem te responde por aqui é a Mary em pessoa. 💗 Ela já foi avisada e responde assim que puder (seg. a sex., das 10h às 18h).';
 const clip = (v, max) => String(v ?? '').trim().slice(0, max);
 
 const TOOL_TRANSFER = {
@@ -107,7 +108,7 @@ export function projectSummaryFor(db, user, projectId) {
   };
 }
 
-export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, google, coord: coordIn, negocios, winks }) {
+export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, google, coord: coordIn, negocios, winks, push = null }) {
   migrateAgents(db);
   const coord = coordIn || createCoordenacao(db);
   db.exec(`
@@ -312,15 +313,25 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
       // Só um wink, sem texto: fica na conversa (e avisa a Mary se ela estiver atendendo), sem gastar a IA.
       if (!message) { if (row.status !== 'ia' || chamar) db.prepare('UPDATE atendimentos SET unread_admin = 1 WHERE id = ?').run(row.id); return out([mine]); }
 
+      // avisa a Mary no celular quando a conversa é com ela (sem a IA ou depois que ela assumiu)
+      const avisarMary = () => { if (push && !internal) push.notificar(push.admins(), { titulo: '💬 ' + (assistant === 'nany' ? (user?.name || user?.email || 'Cliente') : 'Visitante do site'), texto: message || '😉', url: '/cliente', tag: 'at-' + row.id }).catch(() => {}); };
       // Mary assumiu: a IA não responde.
-      if (!internal && row.status === 'humano') { db.prepare('UPDATE atendimentos SET unread_admin = 1 WHERE id = ?').run(row.id); return out([mine]); }
+      if (!internal && row.status === 'humano') { db.prepare('UPDATE atendimentos SET unread_admin = 1 WHERE id = ?').run(row.id); avisarMary(); return out([mine]); }
       if (row.user_turns >= MAX_USER_TURNS) {
         db.prepare("UPDATE atendimentos SET status = 'aguardando_mary', unread_admin = 1 WHERE id = ?").run(row.id);
         return { ...out([mine, addEntry(row, 'sistema', 'Nossa conversa ficou longa! Deixei tudo guardado para a Mary continuar daqui.')]), status: 'aguardando_mary' };
       }
       if (internal && (!apiClient || countUsage() > DAILY_LIMIT)) return { ...out([mine, addEntry(row, 'sistema', AGENTES[assistant].nome + ' está indisponível: falta a chave da API do Claude ou o limite diário foi atingido.')]), offline: true };
-      if (!apiClient || countUsage() > DAILY_LIMIT) {
+      // 01/12/2026: enquanto a Nena e a Nany não estão ligadas (sem chave da IA), a conversa vai direto para a Mary
+      if (!apiClient) {
+        const primeira = row.status !== 'humano';
+        db.prepare("UPDATE atendimentos SET status = 'humano', unread_admin = 1 WHERE id = ?").run(row.id);
+        avisarMary();
+        return { ...out(primeira ? [mine, addEntry(row, 'sistema', MARY_DIRETO)] : [mine]), status: 'humano' };
+      }
+      if (countUsage() > DAILY_LIMIT) {
         db.prepare("UPDATE atendimentos SET status = CASE WHEN status = 'ia' THEN 'aguardando_mary' ELSE status END, unread_admin = 1 WHERE id = ?").run(row.id);
+        avisarMary();
         return { ...out([mine, addEntry(row, 'sistema', OFFLINE[assistant])]), status: 'aguardando_mary', offline: true };
       }
 
