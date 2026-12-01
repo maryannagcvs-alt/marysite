@@ -130,3 +130,26 @@ body.kid-fora{margin:0;min-height:100dvh;background:linear-gradient(180deg,#fb07
 .kid-toast.is-conquista{background:linear-gradient(90deg,var(--kid-rosa),var(--kid-roxo));bottom:110px}
 .kid-toast.is-sai{opacity:0;transform:translate(-50%,10px)}
 .kid-editar[hidden]{display:none!important}
+/* ===== 01/12/2026 · página inicial (sobre o fundo escolhido), abertura e fechamento ===== */
+.kid-casa{padding:.6rem .2rem 1rem}
+.kid-casa-oi{margin:.2rem 0 0;font:900 clamp(1.6rem,5vw,2.4rem)/1.1 "Trebuchet MS",Verdana,sans-serif;color:#c80d79;text-shadow:0 0 6px #fff,0 2px 0 #fff}
+.kid-casa-sub{margin:.2rem 0 .9rem;color:#6d1254;font-weight:700;text-shadow:0 0 4px #fff}
+.kid-atalhos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:.7rem}
+.kid-atalho{display:grid;justify-items:center;gap:.35rem;padding:.6rem .4rem;border-radius:18px;background:#ffffffd9;box-shadow:0 4px 0 #f3a6cf,0 8px 18px #4a002f33;color:#6d1254;font-weight:800;font-size:.82rem;text-align:center;text-decoration:none;transition:transform .15s}
+.kid-atalho:hover{transform:translateY(-3px)}
+.kid-atalho img{width:64px;height:64px;object-fit:cover;border-radius:14px}
+.kid-atalho-ico{display:grid;place-items:center;width:64px;height:64px;border-radius:14px;background:#fff0f8;font-size:2rem}
+.kid-atalho-ico svg{width:46px;height:46px}
+.kid-atalho-grande{grid-column:span 2;grid-template-columns:auto 1fr;align-items:center;justify-items:start;font-size:1rem}
+.kid-abertura{position:fixed;inset:0;z-index:200000;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#ff7cc8,#d4087f 60%,#7a0049);color:#fff;animation:kid-entra .35s ease-out}
+.kid-abertura.is-saindo{opacity:0;transition:opacity .35s}
+.kid-abertura-in{display:grid;justify-items:center;gap:.5rem;text-align:center}
+.kid-abertura img{width:min(220px,60vw);filter:brightness(0) invert(1);animation:kid-pula 1.2s ease-in-out infinite alternate}
+.kid-abertura p{margin:0;font:900 1.6rem 'Trebuchet MS',Verdana,sans-serif;text-shadow:0 2px 0 #7a0049}
+.kid-abertura small{opacity:.85;font-weight:700}
+@keyframes kid-entra{from{opacity:0;transform:scale(1.04)}}
+@keyframes kid-pula{to{transform:translateY(-8px) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.kid-abertura,.kid-abertura img{animation:none}}
+/* símbolo do bate-papo das crianças no botão */
+.kid-body .bp-abrir img{display:none}
+.kid-body .bp-abrir .bp-simbolo{display:inline-grid;width:30px;height:30px}

@@ -456,13 +456,13 @@ export function createCriancas({ db, dataDir, push = null }) {
       };
       const naoLidas = () => {
         const q = admins.map(() => '?').join(',') || "''";
-        const rows = isAdmin ? db.prepare(`SELECT de, COUNT(*) n FROM criancas_chat WHERE lida = 0 AND para IN (${q}) GROUP BY de`).all(...admins) : db.prepare('SELECT de, COUNT(*) n FROM criancas_chat WHERE para = ? AND lida = 0 GROUP BY de').all(eu);
-        const out = {}; for (const r of rows) { const k = admins.includes(r.de) ? TIA : r.de; out[k] = (out[k] || 0) + r.n; } return out;
+        const rows = isAdmin ? db.prepare(`SELECT de, COUNT(*) n, SUM(chamar) c FROM criancas_chat WHERE lida = 0 AND para IN (${q}) GROUP BY de`).all(...admins) : db.prepare('SELECT de, COUNT(*) n, SUM(chamar) c FROM criancas_chat WHERE para = ? AND lida = 0 GROUP BY de').all(eu);
+        const out = {}; for (const r of rows) { const k = admins.includes(r.de) ? TIA : r.de; out[k] = (out[k] || 0) + r.n; if (r.c) out[k + ':chamou'] = true; } return out;
       };
       if (!b && m === 'GET') {
         const nao = naoLidas();
         const me = crianca ? { nome: crianca.nome, avatar: crianca.avatar, foto: fotoUrl(crianca), cor: tema(crianca).cor } : isAdmin ? { nome: 'Tia Mary', avatar: '👑', foto: '/assets/mary-cabeca.webp', cor: '#FB0790' } : { nome: user.name || 'Convidado', avatar: '🧑', foto: null, cor: '#B03D9F' };
-        const lista = contatos().map(k => ({ ...k, naoLidas: nao[k.chave] || 0 }));
+        const lista = contatos().map(k => ({ ...k, naoLidas: nao[k.chave] || 0, chamou: Boolean(nao[k.chave + ':chamou']) }));
         const st = lerStatus(isAdmin ? TIA : eu);
         return ok({ participa: true, eu: { ...me, status: st.status, recado: st.recado }, souMary: isAdmin, contatos: lista, total: lista.reduce((t, k) => t + k.naoLidas, 0) });
       }

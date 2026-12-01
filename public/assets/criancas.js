@@ -16,6 +16,8 @@
     return d;
   }
   const CAPA = id => `/assets/capas-jogos/${id}.webp`;
+  // símbolo do bate-papo das crianças: dois amiguinhos (desenho próprio, nas cores da MA RY)
+  const ICONE_MSN = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="14" r="8" fill="#FB0790"/><path d="M4 40c0-9 6-15 14-15s14 6 14 15z" fill="#FB0790"/><circle cx="32" cy="18" r="7" fill="#B03D9F"/><path d="M20 42c1-8 6-13 12-13s12 5 12 13z" fill="#B03D9F"/><path d="M38 6c2-3 7-2 7 2 0 4-7 7-7 7s-7-3-7-7c0-4 5-5 7-2z" fill="#2e8b57"/></svg>';
   // foto enviada pela criança (ou, sem foto, o avatar escolhido)
   const fotoOu = x => x?.foto ? `<img src="${esc(x.foto)}" alt="">` : esc(x?.avatar || '🙂');
   // jogos do site (mesmos arquivos). [id, contêiner, nome, descrição, script, classes]
@@ -67,7 +69,7 @@
   }
 
   // ---------- página no jeito do site ----------
-  const ABAS = [['inicio', 'perfil'], ['amigos', 'amigos'], ['jogos', 'jogos'], ['conquistas', 'conquistas']];
+  const ABAS = [['casa', 'início'], ['inicio', 'perfil'], ['amigos', 'amigos'], ['jogos', 'jogos'], ['conquistas', 'conquistas']];
   const capaMenu = id => `<img class="xp-ico kid-menu-capa" src="${CAPA(id)}" alt="" onerror="this.outerHTML='<span class=&quot;xp-ico pub-emoji&quot;>🎮</span>'">`;
   function montar() {
     document.body.className = 'kid-body public-page tem-barra-pub';
@@ -102,7 +104,29 @@
     os.onload = () => { if (window.MaryApps) window.MaryApps.pontuar = pontuarJogo; };
     document.body.append(os);
     const qs = new URLSearchParams(location.search);
-    mostrarPerfil(qs.get('perfil') || conta.usuario, qs.get('aba') || 'inicio');
+    mostrarPerfil(qs.get('perfil') || conta.usuario, qs.get('aba') || 'casa');
+    abertura();
+  }
+  // ---------- abertura e fechamento (como a área da Mary): logo, recado e som ----------
+  function telaLogo(texto, classe) {
+    const o = document.createElement('div'); o.className = 'kid-abertura ' + classe; o.setAttribute('role', 'status');
+    o.innerHTML = '<div class="kid-abertura-in"><img src="/assets/ma-ry-logo-transparente.png" alt="MA RY"><p></p><small>Cantinho das Crianças</small></div>';
+    o.querySelector('p').textContent = texto; document.body.append(o); return o;
+  }
+  function abertura() {
+    let ja = false; try { ja = sessionStorage.getItem('mary-kid-abriu') === '1'; sessionStorage.setItem('mary-kid-abriu', '1'); } catch {}
+    if (ja) return;
+    const o = telaLogo('Oi, ' + conta.nome.split(' ')[0] + '! 👋', 'is-entrada');
+    const tocar = () => window.MaryWinks?.startupSound?.();
+    if (window.MaryWinks) tocar(); else setTimeout(tocar, 900);
+    const sai = () => { o.classList.add('is-saindo'); setTimeout(() => o.remove(), 400); };
+    o.addEventListener('click', sai); setTimeout(sai, 2600);
+  }
+  function fechamento(destino) {
+    try { sessionStorage.removeItem('mary-kid-abriu'); } catch {}
+    telaLogo('Até logo, ' + conta.nome.split(' ')[0] + '! 💗', 'is-saida');
+    try { window.MaryWinks?.shutdownSound?.(); } catch {}
+    setTimeout(() => { location.href = destino; }, 1800);
   }
 
   // ---------- perfil (o da criança ou o de um amigo) ----------
@@ -126,6 +150,13 @@
       </aside>
       <div class="profile-center">
         <nav class="home-tabs" aria-label="Abas do perfil">${links}</nav>
+        ${p.eu ? `<section class="kid-casa" id="casa"><h1 class="kid-casa-oi">Oi, ${esc(p.nome.split(' ')[0])}! 💗</h1><p class="kid-casa-sub">O que vamos fazer hoje?</p>
+          <div class="kid-atalhos">
+            <a href="#" class="kid-atalho kid-atalho-grande" data-kid-acao="cidade"><img src="/assets/city/mary-city-icone.png" alt=""><span>The Mary City</span></a>
+            <a href="#" class="kid-atalho" data-kid-acao="chat"><span class="kid-atalho-ico">${ICONE_MSN}</span><span>Bate-papo</span></a>
+            <a href="#" class="kid-atalho" data-kid-acao="personalizar"><span class="kid-atalho-ico">🎨</span><span>Personalizar</span></a>
+            ${JOGOS.map(j => `<a href="#" class="kid-atalho" data-kid-jogo="${j.id}"><img src="${CAPA(j.id)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;kid-atalho-ico&quot;>🎮</span>'"><span>${esc(j.nome)}</span></a>`).join('')}
+          </div></section>` : ''}
         <section class="card classic-profile" id="inicio">
           <h1>${esc(p.nome)}</h1>
           <div class="classic-counts"><a href="#" data-kv="conquistas">estrelas <strong>${p.estrelas}</strong></a><a href="#" data-kv="amigos">amigos <strong>${d.amigos.length}</strong></a><a href="#" data-kv="conquistas">conquistas <strong>${p.conquistas.length}</strong></a></div>
@@ -196,6 +227,8 @@
   }
 
   function ligarEventos() {
+    // Sair com a tela de despedida e o som de desligar
+    app.addEventListener('click', e => { const sair = e.target.closest('a[href="/sair"]'); if (!sair) return; e.preventDefault(); e.stopPropagation(); fechamento('/sair'); }, true);
     const raiz = app.querySelector('.kid-xp'), menu = raiz.querySelector('#kid-menu'), iniciarBt = raiz.querySelector('.pub-iniciar');
     const fecharMenu = () => { menu.hidden = true; iniciarBt.setAttribute('aria-expanded', 'false'); };
     app.addEventListener('click', e => {

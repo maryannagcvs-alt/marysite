@@ -9,6 +9,8 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const som = n => { try { window.MarySons?.tocar(n); } catch {} };
   const fotoOu = x => x?.foto ? `<img src="${esc(x.foto)}" alt="">` : `<span>${esc(x?.avatar || '🙂')}</span>`;
+  // símbolo do bate-papo das crianças: dois amiguinhos (desenho próprio, nas cores da MA RY)
+  const SIMBOLO = '<span class="bp-simbolo" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="18" cy="14" r="8" fill="#FB0790"/><path d="M4 40c0-9 6-15 14-15s14 6 14 15z" fill="#FB0790"/><circle cx="32" cy="18" r="7" fill="#B03D9F"/><path d="M20 42c1-8 6-13 12-13s12 5 12 13z" fill="#B03D9F"/><path d="M38 6c2-3 7-2 7 2 0 4-7 7-7 7s-7-3-7-7c0-4 5-5 7-2z" fill="#2e8b57"/></svg></span>';
   const NOME_STATUS = { disponivel: 'Disponível', ocupado: 'Ocupado', ausente: 'Ausente', invisivel: 'Invisível', offline: 'Offline' };
   async function api(caminho, corpo) {
     const r = await fetch('/api/criancas/conversas' + caminho, { method: corpo === undefined ? 'GET' : 'POST', cache: 'no-store', headers: corpo === undefined ? {} : { 'Content-Type': 'application/json' }, body: corpo === undefined ? undefined : JSON.stringify(corpo) });
@@ -28,7 +30,7 @@
   function montar() {
     css('/assets/chat.css'); css('/assets/flutuantes.css'); css('/assets/bate-papo.css');
     raiz = document.createElement('div');
-    raiz.className = 'bp-raiz' + (document.body.classList.contains('client-os') ? ' bp-no-xp' : '');
+    raiz.className = 'bp-raiz' + (document.body.classList.contains('client-os') ? ' bp-no-xp' : '') + (dados?.souMary && !document.body.classList.contains('kid-body') ? ' bp-so-cabeca' : '');
     raiz.innerHTML = `
       <section class="bp-lista" hidden aria-label="MA RY Messenger">
         <header class="bp-titulo"><span class="bp-logo" aria-hidden="true">m</span><strong>MA RY Messenger</strong><button type="button" class="bp-x" data-bp-fechar-lista aria-label="Minimizar">_</button><button type="button" class="bp-x bp-x-fechar" data-bp-fechar-lista aria-label="Fechar">×</button></header>
@@ -43,7 +45,7 @@
         <div class="msn-menu" aria-hidden="true"><span>Arquivo</span><span>Editar</span><span>Ações</span><span>Ajuda</span></div>
         <div class="msn-body"><section class="mary-chat msn-estilo bp-conversa" aria-label="Conversa"></section></div>
       </section>
-      <button type="button" class="nena-open bp-abrir" aria-expanded="false"><img src="/assets/mary-cabeca.webp" alt=""><span>Bate-papo</span><b class="bp-badge" hidden></b></button>`;
+      <button type="button" class="nena-open bp-abrir" aria-expanded="false" aria-label="Bate-papo"><img src="/assets/mary-cabeca.webp" alt="">${document.body.classList.contains('kid-body') ? SIMBOLO : ''}<span>Bate-papo</span><b class="bp-badge" hidden></b></button>`;
     document.body.append(raiz);
     lista = raiz.querySelector('.bp-lista'); conversa = raiz.querySelector('.bp-conversa-win');
     raiz.querySelector('.bp-abrir').addEventListener('click', () => (listaAberta() ? fecharLista() : abrir()));
@@ -63,6 +65,7 @@
       addEventListener('pointermove', mover); addEventListener('pointerup', soltar);
     });
   }
+  function trazerParaFrente() { try { window.focus(); } catch {} if (conversa) conversa.style.zIndex = String(100040); if (lista) lista.style.zIndex = String(100039); }
   function fecharLista() { lista.hidden = true; raiz.querySelector('.bp-abrir').setAttribute('aria-expanded', 'false'); }
 
   // ---------- lista de contatos ----------
@@ -96,7 +99,10 @@
       const total = d.contatos.reduce((t, k) => t + (com === k.chave && conversaAberta() ? 0 : k.naoLidas), 0);
       const badge = raiz.querySelector('.bp-abrir .bp-badge'); badge.hidden = !total; badge.textContent = total;
       document.dispatchEvent(new CustomEvent('bate-papo-total', { detail: total }));
-      for (const k of d.contatos) if (k.naoLidas > (antes.get(k.chave) || 0) && !(com === k.chave && conversaAberta())) avisarNova(k);
+      for (const k of d.contatos) if (k.naoLidas > (antes.get(k.chave) || 0) && !(com === k.chave && conversaAberta())) {
+        // chamou a atenção: a conversa abre sozinha e vem para a frente da página
+        if (k.chamou) { trazerParaFrente(); abrir(k.chave); } else avisarNova(k);
+      }
       if (listaAberta()) desenharLista();
     } catch {}
   }
@@ -177,6 +183,7 @@
       if (m.chamar) {
         const t = document.createElement('p'); t.className = 'mary-nudge-linha'; t.textContent = '📳 ' + (m.meu ? 'Você chamou a atenção.' : quem + ' chamou sua atenção!'); p.append(t);
         if (fresca && window.MaryChat) { MaryChat.wink({ name: quem, avatar: d.contato.foto || '/assets/icones/visitante.svg' }); MaryChat.attentionSound(); }
+        if (fresca) { conversa.hidden = false; trazerParaFrente(); }
       }
       if (m.wink && window.MaryWinks) MaryWinks.linha(m.wink, quem, conv, { tocar: fresca }).then(el => { p.append(el); log.scrollTop = log.scrollHeight; });
       if (fresca && !m.chamar && window.MaryWinks) MaryWinks.messageSound();
@@ -190,7 +197,7 @@
   window.MaryBatePapo = { abrir: chave => abrir(chave), atualizar };
   (async () => {
     try {
-      const d = await api(''); if (!d.participa) return; dados = d; montar(); atualizar(); setInterval(atualizar, 15000);
+      const d = await api(''); if (!d.participa) return; dados = d; montar(); atualizar(); setInterval(atualizar, document.body.classList.contains('kid-body') ? 5000 : 15000);
       // chamadas de vídeo e voz: carrega e fica ouvindo quem chamar
       css('/assets/chamada.css');
       await carregar('/assets/chamada.js');
