@@ -95,7 +95,7 @@ img,video{max-width:100%}
   body > header{position:sticky;top:0;z-index:50;padding:0;background:linear-gradient(180deg,#e8329b,#c80d79);box-shadow:0 2px 8px #6d125440;border:0}
   body > header .nav-inner{display:flex!important;flex-direction:row!important;align-items:center;gap:.4rem!important;min-height:52px;padding:0 .4rem!important;flex-wrap:wrap;width:auto!important}
   body > header .wordmark{flex:1 1 auto!important;display:flex!important;justify-content:center;padding:0!important;margin:0!important;min-width:0}
-  body > header .wordmark img{height:30px!important;width:auto!important;padding:3px 12px;border-radius:999px;background:#fff;mix-blend-mode:normal!important;box-shadow:0 1px 4px #6d125440}
+  body > header .wordmark img{height:30px!important;width:auto!important;content:url(/assets/ma-ry-logo-transparente.png);filter:brightness(0) invert(1);mix-blend-mode:normal!important;background:none!important;padding:0!important;box-shadow:none!important}
   .cel-voltar,.cel-menu{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
   .cel-menu{background:#ffffff26}
   .cel-voltar svg,.cel-menu svg{width:24px;height:24px}
@@ -121,3 +121,9 @@ img,video{max-width:100%}
   .profile-center nav.home-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}
   .profile-center nav.home-tabs>*{flex:0 0 auto!important}
 }
+@media (max-width:600px){
+  .cel-menu{background:transparent!important}
+  *{-webkit-tap-highlight-color:transparent}
+  button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role=menuitem]:focus:not(:focus-visible){outline:none!important;box-shadow:none}
+}
+@media (max-width:600px){.cel-voltar,.cel-menu{border:0!important;box-shadow:none!important;background:transparent!important;outline:none}}

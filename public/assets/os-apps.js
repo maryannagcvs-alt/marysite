@@ -272,6 +272,7 @@
   }
   function cascata(botao, focar = true) {
     if (cascataEl) { if (focar) cascataEl.querySelector('button')?.focus(); return; }
+    if (matchMedia('(max-width:600px)').matches) return folhaCelular(botao); // 01/12: no celular, tela própria em vez das listas que saltam para o lado
     const menu = botao.closest('nav'), esq = botao.closest('.xp-start-left') || menu;
     const grupos = gruposCascata();
     const cor = getComputedStyle(botao).getPropertyValue('--xp-taskbar').trim();
@@ -300,6 +301,35 @@
     botao.setAttribute('aria-expanded', 'true'); botao.classList.add('is-aberto');
     if (focar) cascataEl.querySelector('button')?.focus();
   }
+  // ---------- celular: "Todos os programas" numa folha de tela inteira (pastas → programas, com voltar) ----------
+  function folhaCelular(botao) {
+    const grupos = gruposCascata();
+    const pastas = Object.entries(grupos).filter(([, it]) => it.length).map(([nome, itens]) => ({ ico: ICONE_GRUPO[nome] || '📁', nome, itens }));
+    const folha = el('section', 'os-folha'); folha.setAttribute('role', 'dialog'); folha.setAttribute('aria-label', 'Todos os programas');
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => folha.addEventListener(ev, e => e.stopPropagation()));
+    const desenhar = pasta => {
+      folha.innerHTML = '';
+      const topo = el('header', 'os-folha-topo');
+      const voltar = el('button', 'os-folha-voltar'); voltar.type = 'button'; voltar.setAttribute('aria-label', pasta ? 'Voltar às pastas' : 'Fechar');
+      voltar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      voltar.addEventListener('click', e => { e.stopPropagation(); if (pasta) desenhar(null); else fecharCascata(); });
+      const t = el('strong', '', pasta ? pasta.ico + ' ' + pasta.nome : 'Todos os programas');
+      const logo = el('img', 'os-folha-logo'); logo.src = '/assets/ma-ry-logo-transparente.png'; logo.alt = 'MA RY';
+      topo.append(voltar, t, logo);
+      const lista = el('div', 'os-folha-lista');
+      for (const it of (pasta ? pasta.itens : pastas)) {
+        const b = el('button', 'os-folha-item'); b.type = 'button';
+        b.innerHTML = '<span aria-hidden="true"></span><b></b>' + (pasta ? '' : '<i aria-hidden="true">›</i>');
+        b.querySelector('span').textContent = it.ico; b.querySelector('b').textContent = it.nome;
+        b.addEventListener('click', e => { e.stopPropagation(); if (pasta) { fecharCascata(); fecharMenus(); it.acao(); } else desenhar(it); });
+        lista.append(b);
+      }
+      folha.append(topo, lista);
+    };
+    desenhar(null);
+    document.body.append(folha); cascataEl = folha;
+    botao.setAttribute('aria-expanded', 'true'); botao.classList.add('is-aberto');
+  }
   function submenu(pastaBt, itens, focar) {
     subEl?.remove();
     cascataEl.querySelectorAll('.os-xp-pasta').forEach(b => b.classList.toggle('is-aberto', b === pastaBt));
@@ -314,7 +344,7 @@
     naTela(subEl, rl.right - 3, pastaBt.getBoundingClientRect().top - 3, false);
     if (focar) subEl.querySelector('button')?.focus();
   }
-  document.addEventListener('pointerdown', e => { if (cascataEl && !e.target.closest('.os-xp-lista, .os-todos')) fecharCascata(); }, true);
+  document.addEventListener('pointerdown', e => { if (cascataEl && !e.target.closest('.os-xp-lista, .os-todos, .os-folha')) fecharCascata(); }, true);
 
   // ---------- ensaio da Nena (administradora): conversa com respostas prontas, sem IA ----------
   function ensaioNena() {

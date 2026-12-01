@@ -724,3 +724,5 @@ html .client-os .xp-window-bar,html .client-os .xp-window-bar *{cursor:inherit!i
 #jogo-bichinho .bv-lcd{font-size:13px}
 #jogo-bichinho .bv-lcd .bv-linha{font-size:13px;line-height:1.3}
 @media (max-width:720px){#jogo-bichinho > .bv-casca{width:300px!important}#jogo-bichinho > .bv-extras{width:auto}}
+/* celular: sem marcação ao tocar nos botões do sistema */
+@media (max-width:600px){.client-os *{-webkit-tap-highlight-color:transparent}.client-os button:focus:not(:focus-visible),.client-os a:focus:not(:focus-visible){outline:none!important}}
