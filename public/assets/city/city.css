@@ -126,3 +126,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .city-shell:fullscreen{width:100vw;height:100dvh}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{body{overflow:visible;background:#fff}.city-shell{display:none}.city-print{display:block!important;padding:1rem;color:#111}.city-print h1{color:#90005c}.city-print section{break-inside:avoid}.city-print li{margin:.5rem 0}}
+/* 01/12/2026: placas no estilo da arte da The Mary City (selo "Ma Ry" redondo + nome "Mary ...") */
+.city-sign{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:2.6em;padding:.32rem .75rem .32rem 2.75em;border:2px solid #fff;border-radius:999px;background:linear-gradient(180deg,#ff4fb4,#d4087f);box-shadow:0 0 0 2px #b0006a,0 4px 0 #8a0053,0 8px 18px #50002e99;color:#fff;font-family:'Trebuchet MS',Verdana,sans-serif;letter-spacing:.01em}
+.city-sign small{margin-top:.15rem;padding:.08rem .5rem;border-radius:999px;background:#fff6fb;color:#a3005f;font-weight:800;text-shadow:none}
+.city-sign::before{content:'Ma\A Ry';white-space:pre;position:absolute;left:-.35em;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:2.75em;height:2.75em;border:2px solid #fff;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7cc8,#e0007f 70%);box-shadow:0 0 0 2px #b0006a,0 3px 6px #50002e80;color:#fff;font-size:.78em;font-weight:900;line-height:.9;text-align:center}

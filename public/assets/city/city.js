@@ -62,8 +62,7 @@
         <img class="city-map-backdrop" src="${esc(state.map)}" alt="" aria-hidden="true">
         <div class="city-scene" id="city-scene">
           <img class="city-map" src="${esc(state.map)}" alt="Cidade isométrica da MA RY com dez estabelecimentos ao redor de uma praça">
-          <svg class="city-route" id="city-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="display:none">${showRoute?routeSegments.map(points=>`<polyline points="${points}"/>`).join(''):''}</svg>
-          ${journey.map((id,i)=>{const b=bs.find(item=>item.id===id);return b?`<span class="city-route-stop" style="left:${b.entrance[0]}%;top:${b.entrance[1]}%" aria-hidden="true">${i+1}</span>`:'';}).join('')}
+          <!-- 01/12: a fundadora não quer caminho no mapa em nenhum login (sem tracejado e sem números de etapa) -->
           ${bs.map(b=>`<button type="button" class="city-hotspot" data-building="${esc(b.id)}" data-status="${esc(state.state[b.id])}" aria-label="${esc(b.name)}: ${esc(b.subtitle)}; etapa ${journey.indexOf(b.id)+1}; ${esc(statusLabel(state.state[b.id]))}" aria-disabled="${state.state[b.id]==='nao_aplicavel'}"
             style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%"><span class="city-sign">${esc(b.name)}<small>${esc(b.subtitle)}</small></span></button>`).join('')}
           ${cinemaSpot()}
@@ -118,8 +117,8 @@
     if(building){const p=state.progress.byBuilding[building.id];const bar=root.querySelector('#city-building-bar');if(bar&&p)bar.style.width=(p.required?Math.round(p.done/p.required*100):100)+'%';}
   }
   function updateRoute(){
-    root.querySelector('#city-route').hidden=!showRoute;
-    root.querySelectorAll('.city-route-stop').forEach(el=>el.hidden=!showRoute);
+    root.querySelector('#city-route')?.setAttribute('hidden','');
+    root.querySelectorAll('.city-route-stop').forEach(el=>el.hidden=true);
     root.querySelector('[data-action=route]')?.setAttribute('aria-pressed',String(showRoute));
   }
   function updateTransform(){
@@ -157,7 +156,7 @@
     walkControls.hidden=false;sprite.classList.add('walking');
     const start=lastBuilding?(lastBuilding.route||[]).slice().reverse():[];
     const destination=b.route||[];
-    const path=destination.length?[...start,...destination]:[b.entrance];
+    const path=[destination.at(-1)||b.entrance]; // sem percorrer trajeto na tela (01/12): vai direto à porta
     for(const point of path){
       if(token!==walkToken)return;
       if(skipWalk||fastWalk||reduced.matches){sprite.style.transition='none';setAvatar(point);break;}
@@ -339,7 +338,7 @@
       <rect x="14" y="50" width="18" height="26" rx="2" fill="#FEFFC7" stroke="#B03D9F" stroke-width="2"/><path d="M18 56h10M18 61h10M18 66h6" stroke="#FB0790" stroke-width="2"/>
       <rect x="88" y="50" width="18" height="26" rx="2" fill="#FEFFC7" stroke="#B03D9F" stroke-width="2"/><path d="m93 57 9 6-9 6z" fill="#FB0790"/>
       <path d="M42 92V58a18 18 0 0 1 36 0v34z" fill="#6d1254"/><path d="M45 92V59a15 15 0 0 1 30 0v33z" fill="#ffd86b" opacity=".85"/><path d="M60 58v34" stroke="#6d1254" stroke-width="2"/></svg>
-      <span class="city-sign">Cinema MA RY<small>O que preciso aprovar?</small></span><span class="city-cinema-badge" hidden></span></button>`;
+      <span class="city-sign">Cine Mary<small>Aprovações</small></span><span class="city-cinema-badge" hidden></span></button>`;
   }
   function carregarCinema(){
     if(!document.querySelector('link[href^="/assets/city/city-cinema.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/assets/city/city-cinema.css';document.head.append(l);}
@@ -367,7 +366,7 @@
       <g fill="#6d1254"><rect x="30" y="49" width="60" height="5" rx="2"/><rect x="24" y="42" width="8" height="19" rx="2"/><rect x="16" y="45" width="7" height="13" rx="2"/><rect x="88" y="42" width="8" height="19" rx="2"/><rect x="97" y="45" width="7" height="13" rx="2"/></g>
       <rect x="18" y="66" width="22" height="18" rx="2" fill="#f6c3e0" stroke="#B03D9F" stroke-width="2"/><rect x="80" y="66" width="22" height="18" rx="2" fill="#f6c3e0" stroke="#B03D9F" stroke-width="2"/>
       <path d="M48 92V68h24v24z" fill="#6d1254"/><path d="M51 92V71h18v21z" fill="#ffd86b" opacity=".85"/></svg>
-      <span class="city-sign">Academia MA RY<small>O que eu preciso fazer?</small></span><span class="city-academia-badge" hidden></span></button>`;
+      <span class="city-sign">Mary Gym<small>Tarefas e evolução</small></span><span class="city-academia-badge" hidden></span></button>`;
   }
   function carregarAcademia(){
     if(!document.querySelector('link[href^="/assets/city/city-academia.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/assets/city/city-academia.css';document.head.append(l);}
@@ -396,14 +395,14 @@
       <rect x="30" y="24" width="60" height="18" rx="5" fill="#FB0790" stroke="#FEFFC7" stroke-width="2"/><text x="60" y="37" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="10" font-weight="900" fill="#FEFFC7" letter-spacing="1">ESCOLA</text>
       <circle cx="60" cy="58" r="7" fill="#fff" stroke="#6d1254" stroke-width="2"/><path d="M60 54v4l3 2" stroke="#6d1254" stroke-width="1.6" fill="none"/>
       <g fill="#f6c3e0" stroke="#B03D9F" stroke-width="2"><rect x="16" y="68" width="18" height="16" rx="2"/><rect x="86" y="68" width="18" height="16" rx="2"/></g><path d="M50 96V72h20v24z" fill="#6d1254"/></svg>
-      <span class="city-sign">Escola MA RY<small>Como eu devo fazer?</small></span></button>`;
+      <span class="city-sign">Mary School<small>Revisão e orientação</small></span></button>`;
   }
   function copiadoraSpot(){
     return `<button type="button" class="city-copiadora-spot city-extra-spot" data-action="copiadora" style="left:${COPIADORA_POS.x}%;top:${COPIADORA_POS.y}%;width:${COPIADORA_POS.w}%" aria-label="Copiadora MA RY: o que posso utilizar?">
       <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 36h100v56H10z" fill="#FEFFC7" stroke="#6d1254" stroke-width="2"/><path d="M4 28h112v10H4z" fill="#FB0790"/>
       <rect x="20" y="6" width="80" height="22" rx="6" fill="#B03D9F" stroke="#FEFFC7" stroke-width="2.5"/><text x="60" y="21" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="10" font-weight="900" fill="#FEFFC7" letter-spacing="1">COPIADORA</text>
       <rect x="34" y="50" width="52" height="22" rx="4" fill="#6d1254"/><rect x="42" y="42" width="36" height="12" fill="#fff" stroke="#6d1254" stroke-width="2"/><rect x="42" y="66" width="36" height="14" fill="#fff" stroke="#6d1254" stroke-width="2"/><path d="M47 71h26M47 75h18" stroke="#FB0790" stroke-width="2"/></svg>
-      <span class="city-sign">Copiadora MA RY<small>O que posso utilizar?</small></span></button>`;
+      <span class="city-sign">Mary Copy<small>Conteúdos prontos</small></span></button>`;
   }
   function carregarLugar(qual){
     const nomes={escola:['city-escola','MaryCityEscola'],copiadora:['city-copiadora','MaryCityCopiadora']},[arq,glob]=nomes[qual];
@@ -499,7 +498,7 @@
       if(action==='closepanel')root.querySelector('#city-panel').hidden=true;
       if(action==='zoomin')changeZoom(.2);
       if(action==='zoomout')changeZoom(-.2);
-      if(action==='route'){showRoute=!showRoute;updateRoute();}
+      if(action==='route'){updateRoute();}
       if(action==='skipwalk')skipWalk=true;
       if(action==='map'){clearTimeout(saveTimer);await flush().catch(e=>toast(e.message));root.querySelector('#city-interior').hidden=true;}
       if(action==='tour'){root.querySelector('#city-360').hidden=false;tourAngle=0;rotateTour(0);}

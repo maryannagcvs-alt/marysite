@@ -31,3 +31,42 @@ test('primeiraAdmin cria a conta e o link só uma vez', () => {
     assert.equal(primeiraAdmin(db, 'mary@exemplo.com', 'https://x'), null); // já existe admin: não mexe
   } finally { console.log = log; }
 });
+
+test('importação: recebe o pacote em partes, confere e aplica ao ligar', async () => {
+  const { receberImportacao, aplicarImportacaoPendente } = await import('../src/importar.js');
+  const { execFileSync } = await import('node:child_process');
+  const http = await import('node:http');
+  const destino = fs.mkdtempSync(path.join(os.tmpdir(), 'mary-imp-'));
+  const origem = fs.mkdtempSync(path.join(os.tmpdir(), 'mary-pac-'));
+  fs.mkdirSync(path.join(origem, 'uploads', 'music'), { recursive: true });
+  fs.writeFileSync(path.join(origem, 'uploads', 'music', 'som.mp3'), 'som da mary');
+  fs.writeFileSync(path.join(origem, 'ma-ry-20261201-1200.db'), 'banco');
+  const pacote = path.join(os.tmpdir(), 'mary-pacote-' + Date.now() + '.tar.gz');
+  execFileSync('tar', ['-czf', path.basename(pacote), '-C', origem, '.'], { cwd: os.tmpdir() });
+  fs.writeFileSync(path.join(destino, 'ma-ry.db'), 'banco antigo');
+  const token = 'x'.repeat(30);
+  let reiniciou = false;
+  const srv = http.createServer((req, res) => receberImportacao(req, res, new URL(req.url, 'http://l'), destino, { token, reiniciar: () => { reiniciou = true; } }).then(h => { if (!h) { res.writeHead(404); res.end(); } }));
+  await new Promise(r => srv.listen(0, r));
+  const url = 'http://localhost:' + srv.address().port + '/importar-dados';
+  try {
+    assert.equal((await fetch(url + '?parte=1&total=1', { method: 'PUT', body: 'x', headers: { Authorization: 'Bearer errado' } })).status, 403);
+    const bytes = fs.readFileSync(pacote), meio = Math.floor(bytes.length / 2);
+    const r1 = await fetch(url + '?parte=2&total=2', { method: 'PUT', body: bytes.subarray(meio), headers: { Authorization: 'Bearer ' + token } });
+    assert.deepEqual((await r1.json()).faltam, [1]);
+    const r2 = await fetch(url + '?parte=1&total=2', { method: 'PUT', body: bytes.subarray(0, meio), headers: { Authorization: 'Bearer ' + token } });
+    assert.equal(r2.status, 200); assert.equal((await r2.json()).completo, true); assert.ok(reiniciou);
+  } finally { srv.close(); }
+  assert.equal(aplicarImportacaoPendente(destino, () => {}), true);
+  assert.equal(fs.readFileSync(path.join(destino, 'ma-ry.db'), 'utf8'), 'banco');
+  assert.equal(fs.readFileSync(path.join(destino, 'uploads', 'music', 'som.mp3'), 'utf8'), 'som da mary');
+  const guarda = fs.readdirSync(destino).find(n => n.startsWith('antes-da-restauracao-'));
+  assert.equal(fs.readFileSync(path.join(destino, guarda, 'ma-ry.db'), 'utf8'), 'banco antigo');
+  assert.equal(aplicarImportacaoPendente(destino, () => {}), false);
+  for (const p of [destino, origem, pacote]) fs.rmSync(p, { recursive: true, force: true });
+});
+
+test('importação desligada sem IMPORTAR_TOKEN', async () => {
+  const r = await fetch(base + '/importar-dados?parte=1&total=1', { method: 'PUT', body: 'x' });
+  assert.equal(r.status, 404);
+});

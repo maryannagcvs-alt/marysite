@@ -112,7 +112,7 @@ test('cidade mantém dez locais, serviços pertinentes e isolamento entre client
   const b=await get(bCookie,'/api/cidade/'+projectB);
   assert.equal(a.status,200);assert.equal(b.status,200);
   assert.equal(a.data.buildings.length,10);
-  assert.equal(a.data.buildings.find(x=>x.id==='investigacao').name,'Delegacia');
+  assert.equal(a.data.buildings.find(x=>x.id==='investigacao').name,'Mary Case');
   assert.equal(a.data.buildings.find(x=>x.id==='sede').name,'Sede MA RY');
   assert.equal(a.data.state.fabrica,'nao_aplicavel');
   assert.equal(b.data.state.fabrica,'bloqueado'); // abre depois da Prefeitura, do Mercado e do Banco
@@ -157,10 +157,10 @@ test('respostas persistem por chave, condicionais e ramos mudam a jornada e o hi
   assert.equal(idDe(s,'advocacia.estrutura'),undefined);
   // os locais abrem em sequência: a Boutique só abre depois da Prefeitura completa
   const bloq=(await get(aCookie,route)).data;
-  assert.equal(bloq.state.boutique,'bloqueado');assert.equal(bloq.unlockAfter.boutique,'Prefeitura');
+  assert.equal(bloq.state.boutique,'bloqueado');assert.equal(bloq.unlockAfter.boutique,'Mary Hall');
   assert.equal(bloq.state.prefeitura!=='bloqueado',true);
   const negado=await post(aCookie,route+'/resposta',{questionId:idDe(bloq,'conteudo.aparecer'),value:'nunca'});
-  assert.equal(negado.status,409);assert.match(negado.data.error,/Prefeitura/);
+  assert.equal(negado.status,409);assert.match(negado.data.error,/Mary Hall/);
   assert.equal((await post(aCookie,route+'/etapa',{building:'estudio',action:'complete'})).status,409);
   await liberarAte(aCookie,projectA,'estudio');
   // quem não quer aparecer: não insistir em lives e entrevistas
@@ -215,7 +215,7 @@ test('opções especiais têm efeitos diferentes, progresso real e dossiê separ
   const csv=await get(aCookie,route+'/dossie?formato=csv');
   assert.equal(csv.status,200);assert.match(csv.data,/Casa da Ana Doces/);
   const html=await get(aCookie,route+'/dossie?formato=html&predio=prefeitura');
-  assert.match(html.data,/Dossiê estratégico · Prefeitura/);
+  assert.match(html.data,/Dossiê estratégico · Mary Hall/);
   assert.equal((await get(bCookie,route+'/dossie')).status,404);
   // contradição automática, sem IA
   await responder(aCookie,projectA,'conteudo.formatos',{value:['reels','memes']});

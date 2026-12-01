@@ -659,7 +659,7 @@ ssh ma-ry "bash /srv/ma-ry/app/deploy/atualizar.sh"
 | `site` aparece *unhealthy* ou reiniciando | `docker compose logs --tail 100 site`. Normalmente é variável faltando ou dados com dono errado: `sudo chown -R 1000:1000 /srv/ma-ry/dados` e `docker compose up -d` |
 | Login some / "Origem não permitida" | Confira se `BASE_URL` usa `https://` e o mesmo domínio que você digita no navegador (com ou sem www: o site manda o www para o domínio principal) |
 | GitHub Actions falha no passo "publicar" | Confira os 4 segredos. `SERVIDOR_HOSTKEY` precisa ser a linha do `ssh-keyscan` do IP atual |
-| A VM sumiu ou foi parada pela Oracle | Veja a etapa 1.1 (Pay As You Go). Crie outra VM (etapas 3 a 9) e restaure o último backup do Object Storage (etapa 11.4) |
+| A VM sumiu ou foi parada pela Oracle | Veja a etapa 1.1 (Pay As You Go). Crie outra VM (etapas 3 a 9) e restaure o último backup da cópia externa, da Oracle ou do Cloudflare R2 (etapa 11.4) |
 
 ---
 

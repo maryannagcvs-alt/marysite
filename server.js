@@ -26,6 +26,7 @@ import { createAcademia } from './src/academia.js';
 import { createEscola } from './src/escola.js';
 import { createCopiadora } from './src/copiadora.js';
 import { createMaryOs } from './src/mary-os.js';
+import { receberImportacao, aplicarImportacaoPendente } from './src/importar.js';
 
 const root = import.meta.dirname;
 
@@ -92,6 +93,8 @@ export function createApp({ dataDir = path.join(root, 'data'), baseUrl, aiClient
     const isApi = url.pathname.startsWith('/api/');
     try {
       // verificação de saúde (Railway/Docker): responde rápido, sem sessão, e confere se o banco abre
+      // envio dos dados do computador (só com IMPORTAR_TOKEN definida; ver src/importar.js)
+      if (await receberImportacao(req, res, url, dataDir)) return;
       if (url.pathname === '/saude' && ['GET', 'HEAD'].includes(req.method)) { db.prepare('SELECT 1').get(); return sendJson(res, 200, { ok: true }); }
       // Proteção contra envio de formulários a partir de outros sites
       if (!['GET', 'HEAD'].includes(req.method) && url.pathname !== '/api/asaas/webhook' && !/^\/api\/automacoes\/[\w-]+\/execucao$/.test(url.pathname)) { // webhooks (Asaas e registro de execução das automações) são validados pelo token próprio
@@ -160,6 +163,7 @@ export function createApp({ dataDir = path.join(root, 'data'), baseUrl, aiClient
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
   const port = Number(process.env.PORT || 3000);
+  aplicarImportacaoPendente(path.resolve(root, process.env.DATA_DIR || 'data'));
   const { server, db } = createApp({ dataDir: path.resolve(root, process.env.DATA_DIR || 'data'), baseUrl: process.env.BASE_URL });
   primeiraAdmin(db);
   server.listen(port, () => console.log(`MA RY no ar em http://localhost:${port}`));

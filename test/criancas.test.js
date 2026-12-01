@@ -211,7 +211,7 @@ test('a cidade infantil é a própria The Mary City: mesmo mapa, prédios e inte
   const cid = (await k.get('/api/criancas/cidade')).data;
   assert.match(cid.mapa, /^\/assets\/city\//);
   const hist = cid.materias.find(m => m.id === 'historia');
-  assert.equal(hist.predio, 'prefeitura'); assert.equal(hist.predioNome, 'Prefeitura'); assert.match(hist.interiorUrl, /^\/assets\/city\/prefeitura\./);
+  assert.equal(hist.predio, 'prefeitura'); assert.equal(hist.predioNome, 'Mary Hall'); assert.match(hist.interiorUrl, /^\/assets\/city\/prefeitura\./);
   // a cidade dos clientes continua fechada para a criança
   assert.ok([302, 303].includes((await k.get('/cliente/cidade')).status));
   assert.equal((await k.get('/api/cidade/qualquer')).status, 403);

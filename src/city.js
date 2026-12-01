@@ -57,6 +57,20 @@ function inserirPergunta(db, q, origin, stamp) {
       q.guidance, JSON.stringify(q.examples), q.weight, q.sensitivity, q.nature, JSON.stringify(q.specials), q.askEvidence ? 1 : 0, JSON.stringify(q.config), JSON.stringify(q.journeys), origin);
 }
 
+// [id, nomes antigos, nome novo, subtítulo novo, subtítulos antigos]
+const NOMES_MARY_CITY = [
+  ['prefeitura', ['Prefeitura'], 'Mary Hall', 'Registro empresarial', ['Registro empresarial']],
+  ['boutique', ['Boutique'], 'Mary Boutique', 'Identidade da marca', ['Identidade da marca']],
+  ['cafeteria', ['Cafeteria'], 'Mary Café', 'Público-alvo', ['Público-alvo']],
+  ['mercado', ['Mercado'], 'Mary Market', 'Produtos e serviços', ['Produtos e serviços']],
+  ['banco', ['Banco'], 'Mary Bank', 'Estratégia comercial', ['Estratégia comercial']],
+  ['estudio', ['Estúdio de TV'], 'Mary Studio', 'Social media', ['Social media']],
+  ['lanhouse', ['Lan House'], 'Mary Lan House', 'Sites e lojas virtuais', ['Sites e lojas virtuais']],
+  ['fabrica', ['Fábrica'], 'Mary Factory', 'Soluções e automações', ['Sistemas e automações']],
+  ['investigacao', ['Delegacia', 'Investigação'], 'Mary Case', 'Investigação e diagnóstico', ['Investigação estratégica', 'Investigação de mercado']],
+  ['sede', ['Sede MA RY', 'Agência da MA RY'], 'Sede MA RY', 'Conclusão e validação', ['Conclusão e validação']]
+];
+
 function migrate(db) {
   const dir = path.join(import.meta.dirname, '..', 'migrations');
   db.exec(fs.readFileSync(path.join(dir, '20261124_ma_ry_city.sql'), 'utf8'));
@@ -107,6 +121,12 @@ function migrate(db) {
       db.prepare("UPDATE city_buildings SET name='Delegacia', updated_at=? WHERE id='investigacao' AND name<>'Delegacia'").run(stamp);
       db.prepare("UPDATE city_buildings SET guide='Delegada de Mercado', updated_at=? WHERE id='investigacao' AND guide='Investigadora de Mercado'").run(stamp);
       db.prepare("INSERT INTO city_settings(key,value,updated_at) VALUES('banco_versao','2',?) ON CONFLICT(key) DO UPDATE SET value='2',updated_at=excluded.updated_at").run(stamp);
+    }
+    // 01/12/2026: nomes "Mary ..." da arte da The Mary City enviada pela fundadora. Só troca o que ainda tem o nome antigo
+    // (se ela renomeou algum prédio pelo editor, fica como ela deixou).
+    for (const [id, antigos, nome, sub, subAntigos] of NOMES_MARY_CITY) {
+      db.prepare(`UPDATE city_buildings SET name=?, updated_at=? WHERE id=? AND name IN (${antigos.map(() => '?').join(',')})`).run(nome, stamp, id, ...antigos);
+      db.prepare(`UPDATE city_buildings SET subtitle=?, updated_at=? WHERE id=? AND subtitle IN (${subAntigos.map(() => '?').join(',')})`).run(sub, stamp, id, ...subAntigos);
     }
     db.exec('COMMIT');
   } catch (error) { db.exec('ROLLBACK'); throw error; }
