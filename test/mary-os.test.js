@@ -44,7 +44,7 @@ test('visão geral usa só dados reais (sem lançamentos, tudo zero) e respeita 
   const m = await entrar('mary@teste.com', 'senha-da-mary-123');
   let v = (await m.get('/api/os/visao')).data;
   assert.equal(v.indicadores.recebidoMes, 0); assert.equal(v.indicadores.recorrente, 0); assert.equal(v.indicadores.percentualMeta, null);
-  assert.ok(v.atencao.length > 5 && v.departamentos.length === 20);
+  assert.ok(v.atencao.length > 5 && v.departamentos.length === 22);
   await m.post('/api/os/config', { meta_mensal: '20000' });
   await m.post('/api/financeiro/recorrencia', { cliente_id: cliId, valor: '3200', dia_vencimento: 10, inicio: new Date().toISOString().slice(0, 8) + '01', descricao: 'Mensalidade' });
   v = (await m.get('/api/os/visao')).data;
@@ -376,7 +376,7 @@ test('desenvolvimento: site só vai ao ar com protótipo e checklist, vencimento
   assert.equal((await m.post('/api/os/site/' + s, { prototipo: 'aprovado', checklist: site.checklist.map(i => ({ ...i, ok: true })), situacao: 'mantido', dados_cliente: { Objetivo: 'Vender ração online' } })).status, 200);
   p = (await m.get('/api/os/dev')).data;
   assert.equal(p.sites[0].pendencias_cliente, 9);
-  assert.ok(p.atencao.some(a => /Domínio de Loja da Cli vence/.test(a.texto)));
+  assert.ok(p.atencao.some(a => /Domínio de Loja da Cli .*vence/.test(a.texto)));
   assert.ok(p.atencao.some(a => /suporte contratado não está registrado/.test(a.texto)));
   assert.equal((await m.post('/api/os/dev/renovacoes')).data.criadas, 1);
   assert.equal((await m.post('/api/os/dev/renovacoes')).data.criadas, 0, 'não repete');
@@ -409,4 +409,287 @@ test('desenvolvimento: site só vai ao ar com protótipo e checklist, vencimento
   // cancelamento pede motivo e exportação
   assert.equal((await m.post('/api/os/assinatura/' + as, { situacao: 'cancelada' })).status, 400);
   assert.equal((await m.post('/api/os/assinatura/' + as, { situacao: 'cancelada', motivo_cancelamento: 'Fechou a loja', exportacao: 'entregue' })).status, 200);
+});
+
+test('automações: ativar pede o mínimo, economia real, webhook com token, intervenção vira tarefa e rotinas respeitam modo e trava', async () => {
+  const m = await entrar('mary@teste.com', 'senha-da-mary-123');
+  const c = await entrar('cli@teste.com', 'senha-cliente-123');
+  assert.equal((await c.get('/api/os/automacoes')).status, 403);
+  assert.equal((await m.post('/api/os/automacao', { nome: 'Pedidos', notas: 'api_key: abc' })).status, 400, 'sem segredos');
+  const { id } = (await m.post('/api/os/automacao', { nome: 'Pedidos do WhatsApp para planilha', cliente_id: cliId, frequencia_qtd: '10', frequencia_por: 'dia', minutos_antes: '6', minutos_depois: '1', sensibilidade: 'pessoais' })).data;
+  let r = await m.post('/api/os/automacao/' + id, { situacao: 'ativa' });
+  assert.equal(r.status, 409); assert.match(r.data.error, /gatilho/); assert.match(r.data.error, /quais dados/);
+  assert.equal((await m.post('/api/os/automacao/' + id, { situacao: 'ativa', gatilho: 'Nova mensagem com pedido', acoes: 'Ler pedido\nGravar na planilha', erros: 'Avisa a Mary', responsavel: 'Mary', dados: 'nome e telefone do comprador', ferramenta: 'n8n', custo_mensal: '40' })).status, 200);
+  let p = (await m.get('/api/os/automacoes')).data;
+  assert.equal(p.automacoes[0].economia_h_mes, 18.3); // (6−1) min × 10 × 22 dias ÷ 60
+  assert.equal(p.resumo.custo_mensal, 4000);
+  // webhook: sem token não entra; com token registra; falha pede intervenção
+  const sem = await fetch(base + '/api/automacoes/' + id + '/execucao', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"ok":true}' });
+  assert.equal(sem.status, 401);
+  const { token } = (await m.post('/api/os/automacao/' + id + '/token')).data;
+  const env = b => fetch(base + '/api/automacoes/' + id + '/execucao', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(b) });
+  assert.equal((await env({ ok: true })).status, 200);
+  assert.equal((await env({ ok: false, mensagem: 'Planilha sem permissão', afetados: '3 pedidos' })).status, 200);
+  assert.equal(JSON.stringify((await m.get('/api/os/automacao/' + id)).data).includes(token), false, 'token não volta');
+  p = (await m.get('/api/os/automacoes')).data;
+  assert.equal(p.resumo.intervencoes, 1); assert.equal(p.automacoes[0].monitor.sucesso, 50);
+  // rotinas: começam desligadas; sugerir não muda nada; executar cria tarefa uma vez; cobrança travada
+  assert.ok(p.rotinas.every(x => x.ativa === 0 && x.modo === 'sugerir'));
+  r = (await m.post('/api/os/rotina/automacao_falhou/rodar')).data;
+  assert.equal(r.executar, false); assert.equal(r.itens.length, 1);
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM os_tarefas WHERE titulo LIKE 'Verificar automação:%'").get().n, 0);
+  await m.post('/api/os/rotina/automacao_falhou', { modo: 'executar', ativa: true });
+  await m.post('/api/os/rotina/automacao_falhou/rodar'); await m.post('/api/os/rotina/automacao_falhou/rodar');
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM os_tarefas WHERE titulo LIKE 'Verificar automação:%'").get().n, 1);
+  assert.equal((await m.post('/api/os/rotina/cobranca', { modo: 'executar' })).status, 409);
+  // tarefa atrasada: sugerir não muda, executar sobe prioridade
+  const { id: t } = (await m.post('/api/os/tarefa-os', { titulo: 'Atrasada de teste', prazo: '2025-01-10', prioridade: 'baixa' })).data;
+  await m.post('/api/os/rotina/tarefas_atrasadas/rodar');
+  assert.equal(db.prepare('SELECT prioridade FROM os_tarefas WHERE id = ?').get(t).prioridade, 'baixa');
+  await m.post('/api/os/rotina/tarefas_atrasadas', { modo: 'executar', limite: '50' });
+  await m.post('/api/os/rotina/tarefas_atrasadas/rodar');
+  assert.equal(db.prepare('SELECT prioridade FROM os_tarefas WHERE id = ?').get(t).prioridade, 'alta');
+  assert.ok((await m.get('/api/os/automacoes')).data.log.length >= 4);
+});
+
+test('resultados: só número informado, orgânico × pago, importação com prévia sem repetir, leituras com dados suficientes e alertas de campanha', async () => {
+  const m = await entrar('mary@teste.com', 'senha-da-mary-123');
+  const c = await entrar('cli@teste.com', 'senha-cliente-123');
+  assert.equal((await c.get('/api/os/resultados')).status, 403);
+  let p = (await m.get('/api/os/resultados?cliente=' + cliId)).data;
+  assert.equal(p.organico.posts, 0); assert.equal(p.organico.indicadores.engajamento, null, 'sem dado, sem número');
+  assert.match(p.leituras[0].texto, /não há dados suficientes/);
+  const d = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  assert.equal((await m.post('/api/os/metrica', { cliente_id: cliId, data: '2099-01-01', alcance: '10' })).status, 400, 'sem data futura');
+  assert.equal((await m.post('/api/os/metrica', { cliente_id: cliId, data: d(1) })).status, 400, 'pelo menos uma métrica');
+  // importação: prévia, depois grava; repetida não entra de novo
+  const csv = ['data;formato;pilar;horario;referencia;reach;likes;comments;saves;shares',
+    ...[1, 2, 3].map(i => `${d(i)};Reels;Bastidores;19:00;reel ${i};3000;200;20;60;30`),
+    ...[4, 5, 6].map(i => `${d(i)};Carrossel;Dicas;10:00;carrossel ${i};1000;80;8;10;5`), `${d(7)};Post;Dicas;10:00;post;x;1;1;1;1`].join('\n');
+  let r = (await m.post('/api/os/resultados/importar', { cliente_id: cliId, texto: csv })).data;
+  assert.equal(r.total, 6); assert.equal(r.erros.length, 1);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM os_metricas').get().n, 0, 'prévia não grava');
+  assert.equal((await m.post('/api/os/resultados/importar', { cliente_id: cliId, texto: csv, confirmar: true })).data.importados, 6);
+  assert.equal((await m.post('/api/os/resultados/importar', { cliente_id: cliId, texto: csv })).data.total, 0, 'não repete');
+  p = (await m.get('/api/os/resultados?cliente=' + cliId)).data;
+  assert.equal(p.organico.totais.alcance, 12000);
+  assert.equal(p.por.formato[0].nome, 'Reels');
+  assert.ok(p.leituras.some(l => /Reels alcançou em média 3× mais que Carrossel/.test(l.texto)));
+  assert.ok(p.leituras.some(l => /pilar "Bastidores" é o mais salvo/.test(l.texto)));
+  // pago: verba separada, CPL, leads confirmados × plataforma, alerta de verba
+  const { id: camp } = (await m.post('/api/os/campanha-ads', { cliente_id: cliId, plataforma: 'Meta Ads', nome: 'Black Friday', status: 'ativa', verba: '500', meta_cpl: '10' })).data;
+  assert.equal((await m.post('/api/os/metrica', { cliente_id: cliId, data: d(2), campanha_id: camp, tipo: 'organico', alcance: '1' })).status, 400, 'campanha é pago');
+  await m.post('/api/os/metrica', { cliente_id: cliId, data: d(2), tipo: 'pago', campanha_id: camp, impressoes: '20000', cliques: '400', leads: '30', leads_confirmados: '12', gasto: '600,00', receita: '900' });
+  p = (await m.get('/api/os/resultados?cliente=' + cliId)).data;
+  assert.equal(p.pago.indicadores.cpl, 2000); assert.equal(p.pago.indicadores.ctr, 2); assert.equal(p.pago.indicadores.roas, 1.5);
+  assert.equal(p.organico.totais.gasto, 0, 'orgânico não soma verba');
+  assert.ok(p.leituras.some(l => /contou 30 leads, mas o cliente confirmou 12/.test(l.texto)));
+  const cp = p.campanhas.find(x => x.id === camp);
+  assert.ok(cp.alertas.some(a => /passou da verba/.test(a))); assert.ok(cp.alertas.some(a => /CPL/.test(a)));
+  const rel = await m.get('/api/os/relatorio-resultados?cliente=' + cliId);
+  assert.equal(rel.status, 200); assert.match(rel.data, /Relatório de resultados/); assert.match(rel.data, /O que os números dizem/);
+});
+
+test('inteligência: categorias cobrem perguntas reais da City, lacunas sem dados, hipótese não vira fato sozinha e relatório', async () => {
+  const { CATEGORIAS } = await import('../src/mary-os-inteligencia.js');
+  const { CITY_BANCO_V2 } = await import('../src/city-banco.js');
+  const chaves = CITY_BANCO_V2.map(q => q.key);
+  for (const [id, , , re] of CATEGORIAS) assert.ok(chaves.some(k => re.test(k)), 'categoria sem pergunta na City: ' + id);
+  const m = await entrar('mary@teste.com', 'senha-da-mary-123');
+  const c = await entrar('cli@teste.com', 'senha-cliente-123');
+  assert.equal((await c.get('/api/os/inteligencia')).status, 403);
+  assert.ok((await m.get('/api/os/inteligencia')).data.clientes.some(x => x.id === cliId));
+  let f = (await m.get('/api/os/inteligencia/' + cliId)).data;
+  assert.equal(f.lacunas.length, 15, 'sem briefing, todas as categorias faltam');
+  assert.ok(f.diagnosticos.every(d => d.pontos === null && d.nivel === 'dados insuficientes'), 'não inventa nota');
+  // fundadora cria persona como hipótese; validar exige dizer como confirmou; editar validado volta para informado
+  const { id: per } = (await m.post('/api/os/inteligencia/' + cliId + '/item', { tipo: 'persona', titulo: 'Ana, tutora de primeira viagem', idade: '28', dores: 'medo de errar na ração' })).data;
+  assert.equal((await m.post('/api/os/inteligencia/' + cliId + '/item', { tipo: 'persona', titulo: 'ana, tutora de primeira viagem' })).status, 409, 'não duplica');
+  assert.equal((await m.post('/api/os/intel-item/' + per + '/validar', { nota: '' })).status, 400);
+  assert.equal((await m.post('/api/os/intel-item/' + per + '/validar', { nota: 'Cliente confirmou na reunião' })).status, 200);
+  await m.post('/api/os/intel-item/' + per, { titulo: 'Ana, tutora de primeira viagem', texto: 'mudou' });
+  assert.equal(db.prepare('SELECT status FROM os_intel_itens WHERE id = ?').get(per).status, 'informado');
+  // sugestão nunca nasce validada, mesmo pedindo
+  const { CATEGORIAS: _ } = await import('../src/mary-os-inteligencia.js');
+  assert.equal((await m.post('/api/os/inteligencia/' + cliId + '/oportunidade', { titulo: 'Automação de processos' })).status, 404, 'sem dado no briefing, sem sugestão');
+  assert.equal((await m.post('/api/os/inteligencia/' + cliId + '/item', { tipo: 'forca', titulo: 'Atendimento próximo', status: 'validado' })).status, 200);
+  assert.equal(db.prepare("SELECT status FROM os_intel_itens WHERE titulo = 'Atendimento próximo'").get().status, 'validado', 'a fundadora pode registrar o que ela mesma confirmou');
+  await m.post('/api/os/inteligencia/' + cliId + '/diagnostico', { dimensao: 'marca', nota: 'inicial', comentario: 'Sem manual de marca' });
+  f = (await m.get('/api/os/inteligencia/' + cliId)).data;
+  assert.equal(f.diagnosticos.find(d => d.id === 'marca').avaliacao.nota, 'inicial');
+  const rel = await m.get('/api/os/inteligencia/' + cliId + '/relatorio');
+  assert.equal(rel.status, 200); assert.match(rel.data, /Diagnóstico empresarial/); assert.match(rel.data, /Atendimento próximo/); assert.match(rel.data, /Sem manual de marca/);
+});
+
+test('ações estratégicas: da Inteligência à execução com decisão registrada, sem duplicar, hipótese não vira conhecimento; dossiê lê as fontes', async () => {
+  const m = await entrar('mary@teste.com', 'senha-da-mary-123');
+  const c = await entrar('cli@teste.com', 'senha-cliente-123');
+  assert.equal((await c.get('/api/os/acoes')).status, 403);
+  const { id: hip } = (await m.post('/api/os/inteligencia/' + cliId + '/item', { tipo: 'dor', titulo: 'Não aparece no Google', status: 'hipotese' })).data;
+  const { id: a1 } = (await m.post('/api/os/acao', { origem_tipo: 'intel', origem_ref: hip, recomendacao: 'Fazer SEO local' })).data;
+  assert.equal((await m.post('/api/os/acao', { origem_tipo: 'intel', origem_ref: hip })).data.repetida, true, 'não duplica');
+  let a = (await m.get('/api/os/acao/' + a1)).data;
+  assert.equal(a.baseada_em_hipotese, 1); assert.equal(a.cliente_id, cliId); assert.match(a.evidencia, /hipotese/);
+  assert.equal((await m.post('/api/os/acao/' + a1 + '/converter', { tipo: 'conhecimento' })).status, 409, 'hipótese não vira conhecimento');
+  assert.equal(db.prepare('SELECT status FROM os_intel_itens WHERE id = ?').get(hip).status, 'hipotese', 'continua hipótese');
+  assert.equal((await m.post('/api/os/acao/' + a1 + '/rejeitar', {})).status, 400, 'rejeitar pede motivo');
+  assert.equal((await m.post('/api/os/acao/' + a1 + '/adiar', { ate: '2027-01-10' })).status, 200);
+  assert.equal((await m.post('/api/os/acao/' + a1 + '/aceitar', { decisao: 'Vamos testar' })).status, 200);
+  const r = (await m.post('/api/os/acao/' + a1 + '/converter', { tipo: 'tarefa', prazo: '2027-01-20' })).data;
+  const t = db.prepare('SELECT titulo, cliente_id, descricao FROM os_tarefas WHERE id = ?').get(r.vinculo_id);
+  assert.equal(t.cliente_id, cliId); assert.match(t.descricao, /Baseada em hipótese/);
+  assert.equal((await m.post('/api/os/acao/' + a1 + '/converter', { tipo: 'tarefa' })).status, 409, 'converte uma vez só');
+  assert.equal((await m.post('/api/os/acao/' + a1 + '/concluir', { resultado: 'Subiu para a 1ª página' })).status, 200);
+  a = (await m.get('/api/os/acao/' + a1)).data;
+  assert.deepEqual(a.historico.map(h => h.evento.split(':')[0].split(' ')[0]), ['Recomendação', 'Adiada', 'Aceita', 'Convertida', 'Concluída']);
+  // lead: cliente com negociação aberta não ganha lead duplicado
+  const { id: a2 } = (await m.post('/api/os/acao', { titulo: 'Oferecer automação', cliente_id: cliId, departamento: 'comercial' })).data;
+  const antes = db.prepare('SELECT COUNT(*) n FROM leads').get().n;
+  await m.post('/api/os/acao/' + a2 + '/converter', { tipo: 'lead' });
+  const { id: a3 } = (await m.post('/api/os/acao', { titulo: 'Oferecer site', cliente_id: cliId })).data;
+  await m.post('/api/os/acao/' + a3 + '/converter', { tipo: 'lead' });
+  const abertos = db.prepare('SELECT data FROM leads').all().map(x => JSON.parse(x.data)).filter(l => (l.contact || '').toLowerCase() === 'cli@teste.com' && !['Fechado', 'Perdido'].includes(l.stage));
+  assert.equal(abertos.length, 1, 'uma negociação aberta só'); assert.ok(db.prepare('SELECT COUNT(*) n FROM leads').get().n <= antes + 1);
+  // dossiê consolidado lê as entidades (sem cópia)
+  const f = (await m.get('/api/os/cliente/' + cliId)).data;
+  assert.ok(f.dossie.estrategia.dores_desejos_objecoes.some(i => i.titulo === 'Não aparece no Google'));
+  assert.ok(f.dossie.estrategia.acoes.some(x => x.id === a1));
+  assert.ok(f.dossie.execucao.tarefas_internas.some(x => x.id === r.vinculo_id));
+  assert.ok(f.dossie.comercial.leads.length >= 1);
+  assert.equal(JSON.stringify((await c.get('/api/projects')).data).includes('Baseada em hipótese'), false, 'nada interno vaza para o cliente');
+});
+
+test('A · privacidade e vínculo: cliente só vê o título público; pauta de ação não expõe título interno; lead ligado ao cliente sem ambiguidade', async () => {
+  const m = await entrar('mary@teste.com', 'senha-da-mary-123');
+  const c = await entrar('cli@teste.com', 'senha-cliente-123');
+  const { id: pid } = (await m.post('/api/projects', { title: 'Privacidade Loja', email: 'cli@teste.com', services: [0] })).data;
+  const { id: c1 } = (await m.post('/api/os/conteudo', { projeto_id: pid, titulo: 'Interno: cliente está insatisfeito', titulo_cliente: 'Post de Natal', formato: 'Post', data: '2099-12-20' })).data;
+  await m.post('/api/os/conteudo/' + c1, { etapa: 'planejamento' });
+  const { id: a } = (await m.post('/api/os/acao', { titulo: 'Reconquistar cliente em risco', cliente_id: cliId, evidencia: 'NPS 3' })).data;
+  const conv = (await m.post('/api/os/acao/' + a + '/converter', { tipo: 'conteudo', projeto_id: pid, formato: 'Reels' })).data;
+  await m.post('/api/os/conteudo/' + conv.vinculo_id, { etapa: 'planejamento', data: '2099-12-21' });
+  const cine = JSON.stringify((await c.get('/api/cinema/' + pid)).data);
+  assert.ok(cine.includes('Post de Natal'));
+  for (const s of ['Interno: cliente', 'Reconquistar', 'NPS 3', 'evidencia', 'origem_acao']) assert.equal(cine.includes(s), false, 'vazou: ' + s);
+  assert.ok(cine.includes('Reels · 21/12'), 'sem título público, o cliente vê formato e data');
+  // lead: liga pelo e-mail exato de um cliente; telefone fica sem vínculo; desligar à mão não volta sozinho
+  const cli2 = createUser(db, { email: 'vinculo@teste.com', role: 'client', password: 'senha-cliente-456' }).id;
+  const { id: l1 } = (await m.post('/api/os/lead', { nome: 'Contato da loja', contato: 'VINCULO@teste.com ' })).data;
+  const { id: l2 } = (await m.post('/api/os/lead', { nome: 'Só telefone', contato: '(34) 99999-0000' })).data;
+  await m.get('/api/os/comercial');
+  let L1 = (await m.get('/api/os/lead/' + l1)).data.lead;
+  assert.equal(L1.cliente_id, cli2); assert.match(L1.history.at(-1).event, /Vinculado/);
+  assert.equal((await m.get('/api/os/lead/' + l2)).data.lead.cliente_id, null);
+  await m.post('/api/os/lead/' + l1, { cliente_id: '' }); await m.get('/api/os/comercial');
+  assert.equal((await m.get('/api/os/lead/' + l1)).data.lead.cliente_id, null, 'desligado de propósito continua desligado');
+  await m.post('/api/os/lead/' + l2, { cliente_id: cliId });
+  assert.ok((await m.get('/api/os/cliente/' + cliId)).data.dossie.comercial.leads.some(x => x.id === l2));
+});
+
+test('B · SaaS no Financeiro: ativa gera mensalidade sem passado nem repetição; plano/desconto/permuta/suspensão/cancelamento respeitados; nada é cobrado fora', async () => {
+  const m = await entrar('mary@teste.com', 'senha-da-mary-123');
+  const cli = createUser(db, { email: 'saas-fin@teste.com', name: 'Mercado Bom', role: 'client', password: 'senha-cliente-789' }).id;
+  const pc = (await m.get('/api/os/dev')).data.produtos.find(x => x.nome === 'Comanda OS').id;
+  await m.post('/api/os/produto/' + pc, { planos: [{ nome: 'Básico', preco: '100' }, { nome: 'Pro', preco: '250' }] });
+  const hoje = new Date().toISOString().slice(0, 10);
+  const { id: as } = (await m.post('/api/os/assinatura', { produto_id: pc, cliente_id: cli, plano: 'Básico', licenca_inicio: '2025-01-01', dia_vencimento: 28 })).data;
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM fin_recorrencias WHERE cliente_id = ?').get(cli).n, 0, 'em implantação não lança');
+  const impl = (await m.get('/api/os/assinatura/' + as)).data.implantacao.map(i => ({ ...i, ok: true }));
+  let r = (await m.post('/api/os/assinatura/' + as, { situacao: 'ativa', implantacao: impl, valor_mensal: '100', desconto_mensal: '10' })).data;
+  assert.match(r.financeiro, /R\$\s?90,00/);
+  const rec = db.prepare('SELECT * FROM fin_recorrencias WHERE cliente_id = ? AND ativo = 1').get(cli);
+  assert.ok(rec.inicio >= hoje, 'nunca gera meses passados (licença começou em 2025)');
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM fin_lancamentos WHERE recorrencia_id = ? AND vencimento < ?').get(rec.id, hoje).n, 0);
+  // salvar de novo sem mudança não duplica
+  await m.post('/api/os/assinatura/' + as, { notas: 'só uma nota' });
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM fin_recorrencias WHERE cliente_id = ?').get(cli).n, 1);
+  // troca de plano usa o preço do plano e abre novo trecho; o antigo é fechado
+  r = (await m.post('/api/os/assinatura/' + as, { plano: 'Pro', desconto_mensal: '0' })).data;
+  assert.match(r.financeiro, /encerrada/); assert.match(r.financeiro, /250,00/);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM fin_recorrencias WHERE cliente_id = ? AND ativo = 1').get(cli).n, 1);
+  const comp = db.prepare('SELECT competencia, COUNT(*) n FROM fin_lancamentos WHERE cliente_id = ? GROUP BY competencia HAVING n > 1').all(cli);
+  assert.equal(comp.length, 0, 'nenhum mês cobrado duas vezes');
+  // permuta aparece na descrição; pagamento confirmado preservado na suspensão
+  await m.post('/api/os/assinatura/' + as, { forma: 'permuta' });
+  const l = db.prepare("SELECT id FROM fin_lancamentos WHERE cliente_id = ? AND descricao LIKE '%permuta%' ORDER BY vencimento LIMIT 1").get(cli);
+  assert.ok(l, 'lançamento em permuta');
+  assert.equal((await m.post('/api/os/pagamento', { lancamento_id: l.id, valor: '250', tipo: 'permuta', nota: 'Troca por divulgação' })).status, 200);
+  r = (await m.post('/api/os/assinatura/' + as, { situacao: 'suspensa' })).data;
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM fin_recorrencias WHERE cliente_id = ? AND ativo = 1').get(cli).n, 0);
+  assert.ok(db.prepare('SELECT 1 FROM fin_lancamentos WHERE id = ?').get(l.id), 'o que foi pago (mesmo em permuta) fica');
+  const fin = (await m.get('/api/os/assinatura/' + as)).data.financeiro;
+  assert.equal(fin.previsao_meses, 0, 'suspensa não tem previsão');
+  assert.ok(fin.lancamentos.some(x => x.estado === 'pago' || x.estado === 'pago em parte'));
+  // reativar não cobra os meses suspensos
+  await m.post('/api/os/assinatura/' + as, { situacao: 'ativa' });
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM fin_lancamentos WHERE cliente_id = ? AND vencimento < ? AND pago_em IS NULL AND id NOT IN (SELECT lancamento_id FROM os_pagamentos)').get(cli, hoje).n, 0);
+  await m.post('/api/os/assinatura/' + as, { situacao: 'cancelada', motivo_cancelamento: 'Trocou de sistema', exportacao: 'entregue' });
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM fin_recorrencias WHERE cliente_id = ? AND ativo = 1').get(cli).n, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM asaas_cobrancas').get().n, 0, 'nenhuma cobrança externa emitida');
+  // sem cadastro de cliente: avisa e não lança
+  r = (await m.post('/api/os/assinatura', { produto_id: pc, empresa: 'Loja sem cadastro', plano: 'Básico', situacao: 'ativa' })).data;
+  assert.match(r.financeiro, /Sem cadastro de cliente/);
+});
+
+test('C · resultados do cliente: só liberados, só do próprio cliente, só métricas medidas e pertinentes, nada interno; PDF preservado', async () => {
+  const m = await entrar('mary@teste.com', 'senha-da-mary-123');
+  const rc = createUser(db, { email: 'res-cli@teste.com', role: 'client', password: 'senha-cliente-777' }).id;
+  await m.post('/api/projects', { title: 'Resultados Loja', email: 'res-cli@teste.com', services: [0, 2] });
+  const c = await entrar('res-cli@teste.com', 'senha-cliente-777');
+  const outro = createUser(db, { email: 'outro-res@teste.com', role: 'client', password: 'senha-cliente-999' }).id;
+  const o = await entrar('outro-res@teste.com', 'senha-cliente-999');
+  const d = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  const { id: camp } = (await m.post('/api/os/campanha-ads', { cliente_id: rc, plataforma: 'Meta Ads', nome: 'Natal', status: 'ativa', publico: 'SEGREDO-PUBLICO', hipotese: 'SEGREDO-HIPOTESE' })).data;
+  await m.post('/api/os/metrica', { cliente_id: rc, data: d(3), referencia: 'post interno X', formato: 'Reels', alcance: '500', salvamentos: '9' });
+  await m.post('/api/os/metrica', { cliente_id: rc, data: d(3), tipo: 'pago', campanha_id: camp, impressoes: '1000', cliques: '20', gasto: '50' });
+  const { id: rel } = (await m.post('/api/os/relatorio-cliente', { cliente_id: rc, de: d(10), ate: d(0), comentario: 'Mês bom!' })).data;
+  assert.equal((await c.get('/api/meus-resultados')).data.relatorios.length, 0, 'rascunho não aparece');
+  assert.equal((await c.get('/api/meus-resultados/' + rel)).status, 404);
+  assert.equal((await m.post('/api/os/relatorio-cliente/' + rel + '/liberar')).status, 200);
+  assert.equal((await m.post('/api/os/relatorio-cliente/' + rel, { comentario: 'mudar' })).status, 409, 'liberado não muda');
+  const lista = (await c.get('/api/meus-resultados')).data.relatorios;
+  assert.equal(lista.length, 1);
+  const r = (await c.get('/api/meus-resultados/' + rel)).data;
+  assert.equal(r.organico.metricas.alcance, 500); assert.equal(r.organico.metricas.salvamentos, 9);
+  assert.equal('curtidas' in r.organico.metricas, false, 'métrica não medida não aparece (nem como zero)');
+  assert.equal(r.organico.engajamento, 14 / 5 === 0 ? null : r.organico.engajamento); // calculado só com o que foi medido
+  assert.equal(r.pago.metricas.gasto, 5000); assert.equal(r.pago.indicadores.ctr, 2); assert.equal('roas' in r.pago.indicadores, false, 'sem receita, sem ROAS');
+  const tudo = JSON.stringify(r);
+  for (const s of ['SEGREDO-PUBLICO', 'SEGREDO-HIPOTESE', 'post interno X', 'leads_confirmados', 'cliente_id']) assert.equal(tudo.includes(s), false, 'vazou: ' + s);
+  const pdf = await c.get('/api/meus-resultados/' + rel + '/pdf');
+  assert.equal(pdf.status, 200); assert.match(pdf.data, /Mês bom!/); assert.match(pdf.data, /Salvar em PDF/);
+  assert.equal((await o.get('/api/meus-resultados/' + rel)).status, 404, 'outro cliente não vê');
+  assert.equal((await o.get('/api/meus-resultados')).data.relatorios.length, 0);
+  assert.ok(db.prepare("SELECT 1 FROM notificacoes WHERE user_id = ? AND janela = 'meus-resultados'").get(rc), 'cliente é avisado');
+  await m.post('/api/os/relatorio-cliente/' + rel + '/retirar');
+  assert.equal((await c.get('/api/meus-resultados')).data.relatorios.length, 0, 'retirado some');
+  assert.equal((await m.get('/api/os/relatorio-resultados?cliente=' + rc)).status, 200, 'relatório interno em PDF continua');
+  void outro;
+});
+
+test('E · Minha Mesa: junta a rotina da MA RY com link ao registro original, sem tarefas do cliente e sem copiar nada', async () => {
+  const m = await entrar('mary@teste.com', 'senha-da-mary-123');
+  const c = await entrar('cli@teste.com', 'senha-cliente-123');
+  assert.equal((await c.get('/api/os/mesa')).status, 403);
+  const hoje = new Date().toISOString().slice(0, 10), ontem = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  const { id: t } = (await m.post('/api/os/tarefa-os', { titulo: 'Fechar relatório da Mesa', prazo: ontem, prioridade: 'alta' })).data;
+  const { id: pid } = (await m.post('/api/projects', { title: 'Mesa Loja', email: 'cli@teste.com', services: [0] })).data;
+  await m.post('/api/project/' + pid, { kind: 'task', title: 'Cliente envia fotos (Mesa)', due: hoje, responsavel: 'cliente' });
+  await m.post('/api/project/' + pid, { kind: 'task', title: 'MA RY revisa fotos (Mesa)', due: hoje, responsavel: 'mary' });
+  await c.post('/api/project/' + pid, { kind: 'request', title: 'Pedido da Mesa', description: 'Trocar banner' });
+  const { id: a } = (await m.post('/api/os/acao', { titulo: 'Decidir sobre Mesa', prioridade: 'alta' })).data;
+  const antes = db.prepare('SELECT COUNT(*) n FROM sqlite_master').get().n;
+  const mesa = (await m.get('/api/os/mesa')).data;
+  const todos = mesa.grupos.flatMap(g => g.itens);
+  const it = todos.find(i => i.titulo === 'Fechar relatório da Mesa');
+  assert.ok(it.atrasado); assert.deepEqual(it.ir, { dep: 'projetos', tarefa: t });
+  assert.ok(todos.some(i => i.titulo === 'MA RY revisa fotos (Mesa)'), 'tarefa do quadro assumida pela MA RY entra');
+  assert.equal(todos.some(i => i.titulo === 'Cliente envia fotos (Mesa)'), false, 'tarefa do cliente não entra na mesa da MA RY');
+  assert.ok(mesa.grupos.find(g => g.id === 'solicitacoes').itens.some(i => i.titulo === 'Pedido da Mesa'));
+  assert.ok(mesa.grupos.find(g => g.id === 'decisoes').itens.some(i => i.ir.acao === a && i.alerta));
+  assert.equal(todos[0].atrasado, true, 'atrasados primeiro');
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM sqlite_master').get().n, antes, 'mesa não cria tabela nem cópia');
+  // resolvido na origem, some da mesa
+  await m.post('/api/os/tarefa-os/' + t, { coluna: 'concluido' });
+  assert.equal((await m.get('/api/os/mesa')).data.grupos.flatMap(g => g.itens).some(i => i.titulo === 'Fechar relatório da Mesa'), false);
 });

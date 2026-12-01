@@ -112,7 +112,7 @@ export function createAtendimentoOs(db, { coord } = {}) {
       } else if (b.acao === 'oportunidade') {
         if (t.encaminhado.some(e => e.para === 'crm')) fail(409, 'Já está no CRM.');
         const u = t.cliente_id ? db.prepare('SELECT email, name FROM users WHERE id = ?').get(t.cliente_id) : null;
-        const lead = { id: newId(), name: u?.name || u?.email || 'Cliente do chamado #' + t.numero, business: '', source: 'Chamado #' + t.numero, contact: u?.email || '', evidence: t.descricao.slice(0, 1200), notes: t.titulo, nextAction: '', meeting: '', proposal: '', nextDate: '', stage: 'Novo', history: [{ at: agora, event: 'Criado a partir do chamado #' + t.numero }], valorEstimado: 0, qualificacao: {} };
+        const lead = { id: newId(), cliente_id: t.cliente_id || null, name: u?.name || u?.email || 'Cliente do chamado #' + t.numero, business: '', source: 'Chamado #' + t.numero, contact: u?.email || '', evidence: t.descricao.slice(0, 1200), notes: t.titulo, nextAction: '', meeting: '', proposal: '', nextDate: '', stage: 'Novo', history: [{ at: agora, event: 'Criado a partir do chamado #' + t.numero }], valorEstimado: 0, qualificacao: {} };
         db.prepare('INSERT INTO leads (id, data, created_at) VALUES (?, ?, ?)').run(lead.id, JSON.stringify(lead), agora);
         t.encaminhado.push({ para: 'crm', ref: lead.id, em: agora }); h.push({ em: agora, por: user.email, evento: 'Virou oportunidade no CRM' });
       } else if (b.acao === 'csat') {

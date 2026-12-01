@@ -27,7 +27,7 @@
     ['bichinho', 'jogo-bichinho', 'MaryGochi', 'Cuide do seu bichinho virtual', '/assets/bichinho.js', 'xp-jogo xp-bichinho'],
   ];
   // jogos do MA RY OS (abertos pelo os-apps.js). Fora: os de nostalgia/marketing para adultos.
-  const JOGOS_APPS = [['duelo', 'Duelo de Algoritmos', 'Batalha de cartas'], ['aventura', 'Caça aos Diamantes', 'Corra, pule e cumpra missões'], ['cobrinha', 'Jogo das Amigas', 'Coma os coraçõezinhos'], ['labirinto', 'Labirinto Viral', 'Pegue as curtidas'], ['stop', 'Stop', 'Adedonha com 8 categorias'], ['forca', 'Forca', 'Adivinhe a palavra']];
+  const JOGOS_APPS = [['duelo', 'Duelo de Algoritmos', 'Batalha de cartas'], ['aventura', 'Caça aos Diamantes', 'Corra, pule e cumpra missões'], ['cobrinha', 'Jogo das Amigas', 'Coma os coraçõezinhos'], ['labirinto', 'Labirinto Viral', 'Pegue as curtidas'], ['stop', 'Stop', 'Adedonha com 8 categorias'], ['forca', 'Forca', 'Adivinhe a palavra'], ['navinha', 'Ma Ry Space', 'Navinha com 20 fases']];
   const JOGOS = [...JOGOS_JANELA.map(([id, , nome, desc]) => ({ id, nome, desc })), ...JOGOS_APPS.map(([id, nome, desc]) => ({ id, nome, desc }))];
   const NOMES_CURSOR = { 'pink-glitter': 'Pink Glitter ✦', 'pink-fade': 'Pink Fade ♡', 'rgb-dark': 'RGB Dark ◈', 'bow-hearts': 'Lacinho e corações 🎀', 'maple-finger': 'MapleStory ☞', iori: 'Iori ➤', 'cat-paw': 'Patinha de gato 🐾', 'stick-man': 'Bonequinho 🕺', system: 'Normal do computador ↖' };
   const NOMES_FUNDO = { site: 'Igual ao site da MA RY', 'colinas-mary': 'Colinas MA RY', colinas: 'Colinas', mary: 'MA RY rosa', cream: 'Creme', classic: 'Campo clássico' };

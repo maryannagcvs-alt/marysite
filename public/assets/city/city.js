@@ -67,11 +67,14 @@
           ${bs.map(b=>`<button type="button" class="city-hotspot" data-building="${esc(b.id)}" data-status="${esc(state.state[b.id])}" aria-label="${esc(b.name)}: ${esc(b.subtitle)}; etapa ${journey.indexOf(b.id)+1}; ${esc(statusLabel(state.state[b.id]))}" aria-disabled="${state.state[b.id]==='nao_aplicavel'}"
             style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%"><span class="city-sign">${esc(b.name)}<small>${esc(b.subtitle)}</small></span></button>`).join('')}
           ${cinemaSpot()}
+          ${academiaSpot()}
+          ${escolaSpot()}
+          ${copiadoraSpot()}
           <span id="city-avatar" class="city-avatar" style="left:${avatarPos[0]}%;top:${avatarPos[1]}%;background-position:${avatars.find(a=>a.id===avatarId)?.position||'0%'}" aria-hidden="true"></span>
         </div>
       </div>
       <div class="city-hud top"><div class="city-brand city-brand-logo"><img src="/assets/city/mary-city-logo.webp" alt="The Mary City"></div>
-        <div class="city-top-actions"><button class="city-pill" data-action="fullscreen" aria-label="Alternar tela cheia">⛶ Tela cheia</button><button class="city-pill" data-action="cinema">🎬 Cinema<span class="cin-pill-n" hidden></span></button><button class="city-pill" data-action="projeto">Meu projeto</button><button class="city-pill" data-action="desktop">Voltar ao desktop</button>${state.admin?'<button class="city-pill strong" data-action="maryos">🏙️ MA RY OS</button>':''}<button class="city-pill" data-action="settings">Configurações</button></div></div>
+        <div class="city-top-actions"><button class="city-pill" data-action="fullscreen" aria-label="Alternar tela cheia">⛶ Tela cheia</button><button class="city-pill" data-action="academia">🏋️ Academia<span class="aca-pill-n" hidden></span></button><button class="city-pill" data-action="escola">🎓 Escola</button><button class="city-pill" data-action="copiadora">🖨️ Copiadora</button><button class="city-pill" data-action="cinema">🎬 Cinema<span class="cin-pill-n" hidden></span></button><button class="city-pill" data-action="projeto">Meu projeto</button><button class="city-pill" data-action="desktop">Voltar ao desktop</button>${state.admin?'<button class="city-pill strong" data-action="maryos">🏙️ MA RY OS</button>':''}<button class="city-pill" data-action="settings">Configurações</button></div></div>
       <div class="city-hud bottom"><div class="city-passport"><h2>Passaporte empresarial</h2><div class="city-passport-list">${bs.map(stampHtml).join('')}</div></div>
         <div class="city-progress"><span class="city-guide-portrait" data-guide="nany" aria-hidden="true"></span><div><strong>${esc(state.profile.nome||state.project.title)}</strong><div class="city-meter"><span style="width:${state.progress.percent}%"></span></div><small>${esc(progressText())}</small></div></div>
         <div class="city-bottom-actions"><button class="city-pill city-passport-launch" data-action="passport">Passaporte</button><button class="city-pill" data-action="zoomout" aria-label="Diminuir zoom">−</button><button class="city-pill" data-action="zoomin" aria-label="Aumentar zoom">+</button>
@@ -95,6 +98,7 @@
     updateHud();
     updateRoute();
     contarCinema();
+    contarAcademia();
   }
   const statusLabel=s=>({
     nao_iniciado:'Não iniciado',em_andamento:'Em andamento',aguardando_informacao:'Aguardando informação',
@@ -344,6 +348,7 @@
   }
   function mostrarContagemCinema(n){
     root.querySelectorAll('.city-cinema-badge,.cin-pill-n').forEach(b=>{b.textContent=n;b.hidden=!n;});
+    contarAcademia(); // aprovar no Cinema também tira o item da Academia
     root.querySelector('.city-cinema-spot')?.setAttribute('aria-label',`Cinema MA RY: o que preciso aprovar?${n?' '+n+' material(is) em pré-estreia':''}`);
   }
   function contarCinema(){carregarCinema().then(()=>window.MaryCityCinema.contar(projectId)).then(mostrarContagemCinema).catch(()=>{});}
@@ -351,6 +356,65 @@
     if(editMap){toast('Desative o editor do mapa para entrar no Cinema.');return;}
     await carregarCinema();
     await window.MaryCityCinema.open({root,projectId,onCount:mostrarContagemCinema});
+  }
+  // Academia MA RY (28/11/2026): "O que eu preciso fazer?" Junta o que está pendente com o cliente e leva até onde resolver.
+  // Também fica fora da jornada do briefing. Desenho próprio em SVG (halteres), sem imagem de terceiros.
+  const ACADEMIA_POS={x:61.5,y:63,w:8}; // no canteiro entre a praça e a Agência, longe dos botões do topo
+  function academiaSpot(){
+    return `<button type="button" class="city-academia-spot" data-action="academia" style="left:${ACADEMIA_POS.x}%;top:${ACADEMIA_POS.y}%;width:${ACADEMIA_POS.w}%" aria-label="Academia MA RY: o que eu preciso fazer?">
+      <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 38h100v54H10z" fill="#FEFFC7" stroke="#6d1254" stroke-width="2"/><path d="M4 30h112v10H4z" fill="#B03D9F"/>
+      <rect x="22" y="6" width="76" height="24" rx="6" fill="#FB0790" stroke="#FEFFC7" stroke-width="2.5"/><text x="60" y="23" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="11" font-weight="900" fill="#FEFFC7" letter-spacing="1">ACADEMIA</text>
+      <g fill="#6d1254"><rect x="30" y="49" width="60" height="5" rx="2"/><rect x="24" y="42" width="8" height="19" rx="2"/><rect x="16" y="45" width="7" height="13" rx="2"/><rect x="88" y="42" width="8" height="19" rx="2"/><rect x="97" y="45" width="7" height="13" rx="2"/></g>
+      <rect x="18" y="66" width="22" height="18" rx="2" fill="#f6c3e0" stroke="#B03D9F" stroke-width="2"/><rect x="80" y="66" width="22" height="18" rx="2" fill="#f6c3e0" stroke="#B03D9F" stroke-width="2"/>
+      <path d="M48 92V68h24v24z" fill="#6d1254"/><path d="M51 92V71h18v21z" fill="#ffd86b" opacity=".85"/></svg>
+      <span class="city-sign">Academia MA RY<small>O que eu preciso fazer?</small></span><span class="city-academia-badge" hidden></span></button>`;
+  }
+  function carregarAcademia(){
+    if(!document.querySelector('link[href^="/assets/city/city-academia.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/assets/city/city-academia.css';document.head.append(l);}
+    if(window.MaryCityAcademia)return Promise.resolve();
+    return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/assets/city/city-academia.js';s.onload=resolve;s.onerror=()=>reject(Error('Não foi possível abrir a Academia.'));document.head.append(s);});
+  }
+  function mostrarContagemAcademia(n){
+    root.querySelectorAll('.city-academia-badge,.aca-pill-n').forEach(b=>{b.textContent=n;b.hidden=!n;});
+    root.querySelector('.city-academia-spot')?.setAttribute('aria-label',`Academia MA RY: o que eu preciso fazer?${n?' '+n+' pendência(s)':''}`);
+  }
+  function contarAcademia(){carregarAcademia().then(()=>window.MaryCityAcademia.contar(projectId)).then(mostrarContagemAcademia).catch(()=>{});}
+  async function abrirAcademia(){
+    if(editMap){toast('Desative o editor do mapa para entrar na Academia.');return;}
+    await carregarAcademia();
+    await window.MaryCityAcademia.open({root,projectId,embed,onCount:mostrarContagemAcademia,
+      abrirCinema:()=>abrirCinema().catch(e=>toast(e.message)),
+      abrirEscola:()=>abrirLugar('escola').catch(e=>toast(e.message)),
+      abrirLocal:(id,q)=>{const antes=fastWalk;fastWalk=true;openBuilding(id,q);fastWalk=antes;},
+      ajuda:()=>help()});
+  }
+  // Escola MA RY ("Como eu devo fazer?") e Copiadora MA RY ("O que posso utilizar?") · 01/12/2026. Fora da jornada do briefing, como Cinema e Academia.
+  const ESCOLA_POS={x:29,y:79,w:8},COPIADORA_POS={x:45,y:81,w:7.5}; // calçada e parque ao sul da praça, sem cobrir nenhum prédio
+  function escolaSpot(){
+    return `<button type="button" class="city-escola-spot city-extra-spot" data-action="escola" style="left:${ESCOLA_POS.x}%;top:${ESCOLA_POS.y}%;width:${ESCOLA_POS.w}%" aria-label="Escola MA RY: como eu devo fazer?">
+      <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M8 44h104v52H8z" fill="#FEFFC7" stroke="#6d1254" stroke-width="2"/><path d="M2 46L60 14l58 32z" fill="#B03D9F" stroke="#6d1254" stroke-width="2"/>
+      <rect x="30" y="24" width="60" height="18" rx="5" fill="#FB0790" stroke="#FEFFC7" stroke-width="2"/><text x="60" y="37" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="10" font-weight="900" fill="#FEFFC7" letter-spacing="1">ESCOLA</text>
+      <circle cx="60" cy="58" r="7" fill="#fff" stroke="#6d1254" stroke-width="2"/><path d="M60 54v4l3 2" stroke="#6d1254" stroke-width="1.6" fill="none"/>
+      <g fill="#f6c3e0" stroke="#B03D9F" stroke-width="2"><rect x="16" y="68" width="18" height="16" rx="2"/><rect x="86" y="68" width="18" height="16" rx="2"/></g><path d="M50 96V72h20v24z" fill="#6d1254"/></svg>
+      <span class="city-sign">Escola MA RY<small>Como eu devo fazer?</small></span></button>`;
+  }
+  function copiadoraSpot(){
+    return `<button type="button" class="city-copiadora-spot city-extra-spot" data-action="copiadora" style="left:${COPIADORA_POS.x}%;top:${COPIADORA_POS.y}%;width:${COPIADORA_POS.w}%" aria-label="Copiadora MA RY: o que posso utilizar?">
+      <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 36h100v56H10z" fill="#FEFFC7" stroke="#6d1254" stroke-width="2"/><path d="M4 28h112v10H4z" fill="#FB0790"/>
+      <rect x="20" y="6" width="80" height="22" rx="6" fill="#B03D9F" stroke="#FEFFC7" stroke-width="2.5"/><text x="60" y="21" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="10" font-weight="900" fill="#FEFFC7" letter-spacing="1">COPIADORA</text>
+      <rect x="34" y="50" width="52" height="22" rx="4" fill="#6d1254"/><rect x="42" y="42" width="36" height="12" fill="#fff" stroke="#6d1254" stroke-width="2"/><rect x="42" y="66" width="36" height="14" fill="#fff" stroke="#6d1254" stroke-width="2"/><path d="M47 71h26M47 75h18" stroke="#FB0790" stroke-width="2"/></svg>
+      <span class="city-sign">Copiadora MA RY<small>O que posso utilizar?</small></span></button>`;
+  }
+  function carregarLugar(qual){
+    const nomes={escola:['city-escola','MaryCityEscola'],copiadora:['city-copiadora','MaryCityCopiadora']},[arq,glob]=nomes[qual];
+    if(!document.querySelector(`link[href^="/assets/city/${arq}.css"]`)){const l=document.createElement('link');l.rel='stylesheet';l.href=`/assets/city/${arq}.css`;document.head.append(l);}
+    if(window[glob])return Promise.resolve(window[glob]);
+    return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=`/assets/city/${arq}.js`;s.onload=()=>resolve(window[glob]);s.onerror=()=>reject(Error('Não foi possível abrir.'));document.head.append(s);});
+  }
+  async function abrirLugar(qual){
+    if(editMap){toast('Desative o editor do mapa antes.');return;}
+    const m=await carregarLugar(qual);
+    await m.open({root,projectId,embed,aoMudar:()=>contarAcademia()});
   }
   function carregarAdmin(){
     if(window.MaryCityAdmin)return Promise.resolve();
@@ -375,7 +439,7 @@
     const viewport=root.querySelector('#city-viewport');
     let pointer=null;
     viewport.addEventListener('pointerdown',event=>{
-      if(event.target.closest('.city-cinema-spot'))return; // o arraste do mapa não engole o clique no Cinema
+      if(event.target.closest('.city-cinema-spot,.city-academia-spot,.city-extra-spot'))return; // o arraste do mapa não engole o clique no Cinema
       const hot=event.target.closest('.city-hotspot');
       if(hot&&editMap&&state.admin){
         const b=state.buildings.find(v=>v.id===hot.dataset.building);
@@ -456,6 +520,8 @@
       if(action==='nany-ia'){const btn=event.target.closest('button');btn.disabled=true;btn.textContent='A Nany está lendo…';try{const r=await api(projectId+'/nany',{});state=r.state;help();}catch(e){toast(e.message);btn.disabled=false;}}
       if(action==='admin')showAdmin().catch(e=>toast(e.message));
       if(action==='cinema')abrirCinema().catch(e=>toast(e.message));
+      if(action==='academia')abrirAcademia().catch(e=>toast(e.message));
+      if(action==='escola'||action==='copiadora')abrirLugar(action).catch(e=>toast(e.message));
       if(action==='maryos'&&state.admin)abrirMaryOs().catch(e=>toast(e.message));
       if(action==='closeadmin'){root.querySelector('#city-admin').hidden=true;editMap=false;root.querySelector('.city-shell').classList.remove('city-editor-active');}
     });

@@ -26,6 +26,7 @@ const str = (v, max) => String(v ?? '').trim().slice(0, max);
 const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));
 const data = v => { const s = str(v, 10); if (!s) return null; if (!isDate(s)) fail(400, 'Data inválida.'); return s; };
 const hoje = () => new Date().toISOString().slice(0, 10);
+const br = d => String(d).split('-').reverse().join('/');
 const emDias = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 const cents = v => { const s = String(v ?? '').trim(); if (!s) return 0; const n = Number(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s); if (!Number.isFinite(n) || n < 0) fail(400, 'Valor inválido.'); return Math.round(n * 100); };
 const int = v => { const n = parseInt(v, 10); return Number.isInteger(n) && n >= 0 ? n : null; };
@@ -52,7 +53,7 @@ async function checarSiteReal(endereco) {
   return { em: now(), status, ms, ok: status >= 200 && status < 400, erro, ssl_vence: ssl };
 }
 
-export function createDevOs(db, { coord, checarSite = checarSiteReal } = {}) {
+export function createDevOs(db, { coord, checarSite = checarSiteReal, gerarRecorrencias = () => {} } = {}) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS os_sites (
       id TEXT PRIMARY KEY, cliente_id TEXT REFERENCES users(id) ON DELETE SET NULL, nome TEXT NOT NULL, url TEXT NOT NULL DEFAULT '', tipo TEXT NOT NULL DEFAULT '',
@@ -83,6 +84,10 @@ export function createDevOs(db, { coord, checarSite = checarSiteReal } = {}) {
       id TEXT PRIMARY KEY, produto_id TEXT NOT NULL REFERENCES os_produtos(id) ON DELETE CASCADE, versao TEXT NOT NULL, notas TEXT NOT NULL DEFAULT '',
       homologacao_em TEXT, producao_em TEXT, rollback_em TEXT, criado TEXT NOT NULL, UNIQUE(produto_id, versao));
   `);
+  // assinatura → Financeiro (01/12/2026): colunas novas, criadas uma vez
+  { const cols = new Set(db.prepare('PRAGMA table_info(os_assinaturas)').all().map(c => c.name));
+    for (const [c, def] of [['trechos', "TEXT NOT NULL DEFAULT '[]'"], ['desconto_mensal', 'INTEGER NOT NULL DEFAULT 0'], ['forma', "TEXT NOT NULL DEFAULT 'dinheiro'"], ['dia_vencimento', 'INTEGER NOT NULL DEFAULT 10'], ['recorrencia_id', 'TEXT']])
+      if (!cols.has(c)) db.exec(`ALTER TABLE os_assinaturas ADD COLUMN ${c} ${def}`); }
   if (!db.prepare('SELECT COUNT(*) n FROM os_produtos').get().n) {
     const at = now(), ins = db.prepare('INSERT INTO os_produtos (id, nome, finalidade, criado, atualizado) VALUES (?,?,?,?,?)');
     for (const [n, f] of PORTFOLIO_INICIAL) ins.run(newId(), n, f, at, at);
@@ -100,17 +105,17 @@ export function createDevOs(db, { coord, checarSite = checarSiteReal } = {}) {
   // ---------- atenção: vencimentos, suporte, backup, protótipo, incidentes ----------
   function atencao() {
     const n = nomes(), a = [], h = hoje(), lim = emDias(30);
-    const venc = (oque, quando, ref, nome, cli) => { if (!quando) return; if (quando < h) a.push({ nivel: 'alta', texto: `${oque} de ${nome} venceu em ${quando}`, ref, tipo: 'site', vence: quando, cliente: cli }); else if (quando <= lim) a.push({ nivel: 'media', texto: `${oque} de ${nome} vence em ${quando}`, ref, tipo: 'site', vence: quando, cliente: cli }); };
+    const venc = (oque, quando, ref, nome, cli) => { if (!quando) return; if (quando < h) a.push({ nivel: 'alta', texto: `${oque} de ${nome} venceu em ${br(quando)}`, ref, tipo: 'site', vence: quando, cliente: cli }); else if (quando <= lim) a.push({ nivel: 'media', texto: `${oque} de ${nome} vence em ${br(quando)}`, ref, tipo: 'site', vence: quando, cliente: cli }); };
     for (const s of db.prepare("SELECT * FROM os_sites WHERE situacao != 'pausado'").all()) {
       const nome = s.nome + (s.cliente_id ? ' (' + (n.get(s.cliente_id) || '') + ')' : '');
       venc('Domínio', s.dominio_vence, s.id, nome, s.cliente_id); venc('SSL', s.ssl_vence, s.id, nome, s.cliente_id); venc('Hospedagem', s.hospedagem_vence, s.id, nome, s.cliente_id);
-      if (s.situacao === 'mantido' && (!s.suporte_ate || s.suporte_ate < h)) a.push({ nivel: 'media', texto: `${nome} é mantido pela MA RY, mas o suporte contratado ${s.suporte_ate ? 'terminou em ' + s.suporte_ate : 'não está registrado'}`, ref: s.id, tipo: 'site' });
+      if (s.situacao === 'mantido' && (!s.suporte_ate || s.suporte_ate < h)) a.push({ nivel: 'media', texto: `${nome} é mantido pela MA RY, mas o suporte contratado ${s.suporte_ate ? 'terminou em ' + br(s.suporte_ate) : 'não está registrado'}`, ref: s.id, tipo: 'site' });
       if (['mantido', 'entregue'].includes(s.situacao) && (!s.restauracao_testada || s.restauracao_testada < emDias(-90))) a.push({ nivel: 'media', texto: `${nome}: restauração de backup não testada nos últimos 90 dias`, ref: s.id, tipo: 'site' });
       const m = JSON.parse(s.monitor); if (m.em && !m.ok) a.push({ nivel: 'alta', texto: `${nome} estava fora do ar na última verificação (${m.erro || 'HTTP ' + m.status})`, ref: s.id, tipo: 'site' });
     }
     for (const x of db.prepare("SELECT a.*, p.nome produto FROM os_assinaturas a JOIN os_produtos p ON p.id = a.produto_id WHERE a.situacao IN ('ativa','implantacao') AND a.licenca_vence IS NOT NULL").all()) {
-      if (x.licenca_vence < h) a.push({ nivel: 'alta', texto: `Licença ${x.produto} de ${x.empresa} venceu em ${x.licenca_vence}`, ref: x.id, tipo: 'assinatura', vence: x.licenca_vence, cliente: x.cliente_id });
-      else if (x.licenca_vence <= lim) a.push({ nivel: 'media', texto: `Licença ${x.produto} de ${x.empresa} vence em ${x.licenca_vence}`, ref: x.id, tipo: 'assinatura', vence: x.licenca_vence, cliente: x.cliente_id });
+      if (x.licenca_vence < h) a.push({ nivel: 'alta', texto: `Licença ${x.produto} de ${x.empresa} venceu em ${br(x.licenca_vence)}`, ref: x.id, tipo: 'assinatura', vence: x.licenca_vence, cliente: x.cliente_id });
+      else if (x.licenca_vence <= lim) a.push({ nivel: 'media', texto: `Licença ${x.produto} de ${x.empresa} vence em ${br(x.licenca_vence)}`, ref: x.id, tipo: 'assinatura', vence: x.licenca_vence, cliente: x.cliente_id });
     }
     for (const i of db.prepare("SELECT i.*, p.nome produto FROM os_dev_itens i JOIN os_produtos p ON p.id = i.produto_id WHERE i.situacao IN ('aberto','andamento') AND (i.tipo = 'incidente' OR (i.tipo = 'bug' AND i.severidade = 'critica'))").all())
       a.push({ nivel: 'alta', texto: `${i.tipo === 'incidente' ? 'Incidente' : 'Bug crítico'} aberto no ${i.produto}: ${i.titulo}`, ref: i.produto_id, tipo: 'produto' });
@@ -139,7 +144,7 @@ export function createDevOs(db, { coord, checarSite = checarSiteReal } = {}) {
 
   function detalheProduto(id) {
     const p = produto(id), n = nomes();
-    const assinaturas = db.prepare('SELECT * FROM os_assinaturas WHERE produto_id = ? ORDER BY situacao, empresa').all(p.id).map(a => ({ ...J(a, 'implantacao', 'cancelamento', 'historico'), cliente: a.cliente_id ? n.get(a.cliente_id) || '' : '' }));
+    const assinaturas = db.prepare('SELECT * FROM os_assinaturas WHERE produto_id = ? ORDER BY situacao, empresa').all(p.id).map(a => ({ ...J(a, 'implantacao', 'cancelamento', 'historico'), cliente: a.cliente_id ? n.get(a.cliente_id) || '' : '', financeiro: financeiroDa(a) }));
     const itens = db.prepare("SELECT * FROM os_dev_itens WHERE produto_id = ? ORDER BY situacao IN ('resolvido','fechado'), CASE severidade WHEN 'critica' THEN 0 WHEN 'alta' THEN 1 WHEN 'media' THEN 2 ELSE 3 END, criado DESC").all(p.id)
       .map(i => ({ ...J(i, 'historico'), empresa: i.assinatura_id ? assinaturas.find(a => a.id === i.assinatura_id)?.empresa || '' : '' }));
     const releases = db.prepare('SELECT * FROM os_releases WHERE produto_id = ? ORDER BY criado DESC').all(p.id)
@@ -202,6 +207,66 @@ export function createDevOs(db, { coord, checarSite = checarSiteReal } = {}) {
     return criadas;
   }
 
+  // ---------- assinatura → Financeiro (01/12/2026) ----------
+  // A assinatura ativa vira UMA mensalidade (fin_recorrencias) do Financeiro que já existe; o Financeiro gera os lançamentos.
+  // Mudou plano, valor, desconto, dia ou forma: fecha o trecho atual e abre outro (sem repetir mês e sem gerar meses passados).
+  // Suspensa, cancelada, sem valor ou sem cadastro de cliente: fecha e apaga só previsões futuras sem pagamento nem cobrança. Nenhuma cobrança externa é emitida.
+  const mesSeguinte = () => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toISOString().slice(0, 10); };
+  const SEM_MOVIMENTO = "pago_em IS NULL AND id NOT IN (SELECT lancamento_id FROM os_pagamentos) AND id NOT IN (SELECT lancamento_id FROM asaas_cobrancas WHERE status != 'DELETED')";
+  const temTabela = t => Boolean(db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(t));
+  const semMov = () => temTabela('asaas_cobrancas') && temTabela('os_pagamentos') ? SEM_MOVIMENTO : 'pago_em IS NULL';
+  function fecharTrecho(recId) {
+    const h = hoje();
+    db.prepare('UPDATE fin_recorrencias SET ativo = 0, fim = COALESCE(fim, ?) WHERE id = ? AND ativo = 1').run(h, recId);
+    db.prepare(`DELETE FROM fin_lancamentos WHERE recorrencia_id = ? AND vencimento > ? AND ${semMov()}`).run(recId, h);
+  }
+  function sincronizarFinanceiro(aid) {
+    const a = db.prepare('SELECT a.*, p.nome produto FROM os_assinaturas a JOIN os_produtos p ON p.id = a.produto_id WHERE a.id = ?').get(aid);
+    const efetivo = Math.max(0, (a.valor_mensal || 0) - (a.desconto_mensal || 0));
+    const rec = a.recorrencia_id ? db.prepare('SELECT * FROM fin_recorrencias WHERE id = ?').get(a.recorrencia_id) : null;
+    const desc = `${a.produto}${a.plano ? ' · plano ' + a.plano : ''}${a.forma === 'permuta' ? ' (permuta)' : ''}`;
+    const deve = a.situacao === 'ativa' && efetivo > 0 && Boolean(a.cliente_id);
+    const igual = rec && rec.ativo && rec.valor === efetivo && rec.dia_vencimento === a.dia_vencimento && rec.descricao === desc && rec.cliente_id === a.cliente_id;
+    if (deve && igual) { // só a vigência pode ter mudado
+      if ((rec.fim || null) !== (a.licenca_vence || null)) {
+        db.prepare('UPDATE fin_recorrencias SET fim = ? WHERE id = ?').run(a.licenca_vence || null, rec.id);
+        if (a.licenca_vence) db.prepare(`DELETE FROM fin_lancamentos WHERE recorrencia_id = ? AND vencimento > ? AND ${semMov()}`).run(rec.id, a.licenca_vence);
+        gerarRecorrencias(); return 'Vigência atualizada no Financeiro.';
+      }
+      return '';
+    }
+    let msg = '';
+    if (rec && rec.ativo) { fecharTrecho(rec.id); msg = 'Mensalidade anterior encerrada no Financeiro (o que já foi pago ou cobrado fica).'; }
+    if (!deve) {
+      if (a.situacao === 'ativa' && efetivo > 0 && !a.cliente_id) return (msg ? msg + ' ' : '') + 'Sem cadastro de cliente: a assinatura não entra no Financeiro até ligar a empresa a um cliente.';
+      return msg;
+    }
+    // começa hoje (nunca no passado); se o trecho anterior já tem lançamento neste mês, começa no mês seguinte
+    const jaNoMes = rec && db.prepare('SELECT 1 FROM fin_lancamentos WHERE recorrencia_id = ? AND competencia = ?').get(rec.id, hoje().slice(0, 7));
+    const inicio = jaNoMes ? mesSeguinte() : (a.licenca_inicio && a.licenca_inicio > hoje() ? a.licenca_inicio : hoje());
+    if (a.licenca_vence && a.licenca_vence < inicio) return (msg ? msg + ' ' : '') + 'Vigência já terminou: nada a lançar.';
+    const rid = newId();
+    db.prepare('INSERT INTO fin_recorrencias (id, cliente_id, projeto_id, descricao, valor, dia_vencimento, inicio, fim, criado) VALUES (?,?,?,?,?,?,?,?,?)').run(rid, a.cliente_id, null, desc, efetivo, a.dia_vencimento, inicio, a.licenca_vence || null, now());
+    const trechos = JSON.parse(a.trechos || '[]'); trechos.push(rid);
+    db.prepare('UPDATE os_assinaturas SET recorrencia_id = ?, trechos = ? WHERE id = ?').run(rid, JSON.stringify(trechos), a.id);
+    gerarRecorrencias();
+    return (msg ? msg + ' ' : '') + 'Mensalidade de ' + (efetivo / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) + ' lançada no Financeiro a partir de ' + inicio.split('-').reverse().join('/') + '.';
+  }
+  /** Quatro estados, sem misturar: previsão (meses da vigência ainda não lançados), lançamento interno, cobrança externa e pagamento confirmado. */
+  function financeiroDa(a) {
+    const ids = JSON.parse(a.trechos || '[]');
+    const lanc = ids.length ? db.prepare(`SELECT l.*, (SELECT COALESCE(SUM(valor),0) FROM os_pagamentos p WHERE p.lancamento_id = l.id) pago${temTabela('asaas_cobrancas') ? ", (SELECT status FROM asaas_cobrancas c WHERE c.lancamento_id = l.id AND c.status != 'DELETED' LIMIT 1) cobranca" : ''} FROM fin_lancamentos l WHERE l.recorrencia_id IN (${ids.map(() => '?').join(',')}) ORDER BY l.vencimento`).all(...ids) : [];
+    const efetivo = Math.max(0, (a.valor_mensal || 0) - (a.desconto_mensal || 0));
+    let meses = 0;
+    if (a.situacao === 'ativa' && efetivo && a.cliente_id) {
+      const d = new Date((lanc.at(-1)?.vencimento || hoje()) + 'T12:00:00Z');
+      for (let i = 0; i < 12; i++) { d.setUTCMonth(d.getUTCMonth() + 1); if (a.licenca_vence && d.toISOString().slice(0, 10) > a.licenca_vence) break; meses++; }
+    }
+    return { efetivo, forma: a.forma, previsao_meses: meses, previsao_valor: meses * efetivo,
+      lancamentos: lanc.map(l => ({ id: l.id, competencia: l.competencia, vencimento: l.vencimento, valor: l.valor, pago: l.pago_em ? l.valor : l.pago || 0,
+        estado: l.pago_em ? 'pago' : l.pago ? 'pago em parte' : l.cobranca ? 'cobrança emitida (' + l.cobranca + ')' : l.vencimento < hoje() ? 'vencido' : 'lançado, a vencer' })) };
+  }
+
   async function handle(ctx, rota, id, sub) {
     const { req, res, user } = ctx;
     if (!['dev', 'site', 'produto', 'assinatura', 'dev-item', 'release'].includes(rota)) return false;
@@ -250,7 +315,7 @@ export function createDevOs(db, { coord, checarSite = checarSiteReal } = {}) {
     if (rota === 'assinatura') {
       const b = post ? await readBody(req) : {};
       const at = id ? assinatura(id) : null;
-      if (id && !post) return ok(at);
+      if (id && !post) return ok({ ...at, financeiro: financeiroDa(at) });
       if (!post) fail(404, 'Endereço não encontrado.');
       const p = produto(b.produto_id ?? at?.produto_id);
       semSenha(b.notas, b.treinamento);
@@ -272,9 +337,18 @@ export function createDevOs(db, { coord, checarSite = checarSiteReal } = {}) {
         str(b.versao_instalada ?? at?.versao_instalada, 30), b.usuarios !== undefined ? int(b.usuarios) : at?.usuarios ?? null, b.unidades !== undefined ? int(b.unidades) : at?.unidades ?? null,
         JSON.stringify(implantacao), str(b.treinamento ?? at?.treinamento, 2000), JSON.stringify(cancelamento), str(b.notas ?? at?.notas, 4000)];
       const evento = !at ? 'Assinatura cadastrada' : at.situacao !== situacao ? 'Situação: ' + ASSINATURA_SITUACOES.find(s => s[0] === situacao)[1] : at.versao_instalada !== v[8] ? 'Versão instalada: ' + v[8] : 'Editada';
+      // plano trocado sem valor informado: usa o preço do plano
+      if (plano && (plano !== at?.plano || !v[5]) && (b.valor_mensal === undefined || String(b.valor_mensal).trim() === '')) { const pp = p.planos.find(x => x.nome === plano); if (pp?.preco) v[5] = pp.preco; }
+      const fin = { desconto_mensal: b.desconto_mensal !== undefined ? cents(b.desconto_mensal) : at?.desconto_mensal || 0, forma: b.forma !== undefined ? (b.forma === 'permuta' ? 'permuta' : 'dinheiro') : at?.forma || 'dinheiro',
+        dia_vencimento: b.dia_vencimento !== undefined ? Math.min(28, Math.max(1, parseInt(b.dia_vencimento, 10) || 10)) : at?.dia_vencimento || 10 };
+      if (fin.desconto_mensal > v[5]) fail(400, 'O desconto é maior que a mensalidade.');
       if (at) db.prepare('UPDATE os_assinaturas SET produto_id=?, cliente_id=?, empresa=?, plano=?, situacao=?, valor_mensal=?, licenca_inicio=?, licenca_vence=?, versao_instalada=?, usuarios=?, unidades=?, implantacao=?, treinamento=?, cancelamento=?, notas=?, historico=?, atualizado=? WHERE id=?').run(...v, hist(at.historico, evento), now(), at.id);
-      else { const nid = newId(); db.prepare('INSERT INTO os_assinaturas (produto_id, cliente_id, empresa, plano, situacao, valor_mensal, licenca_inicio, licenca_vence, versao_instalada, usuarios, unidades, implantacao, treinamento, cancelamento, notas, historico, criado, atualizado, id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(...v, hist([], evento), now(), now(), nid); return ok({ ok: true, id: nid }); }
-      return ok({ ok: true });
+      const aid = at?.id || newId();
+      if (!at) db.prepare('INSERT INTO os_assinaturas (produto_id, cliente_id, empresa, plano, situacao, valor_mensal, licenca_inicio, licenca_vence, versao_instalada, usuarios, unidades, implantacao, treinamento, cancelamento, notas, historico, criado, atualizado, id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(...v, hist([], evento), now(), now(), aid);
+      db.prepare('UPDATE os_assinaturas SET desconto_mensal = ?, forma = ?, dia_vencimento = ? WHERE id = ?').run(fin.desconto_mensal, fin.forma, fin.dia_vencimento, aid);
+      const financeiro = sincronizarFinanceiro(aid);
+      if (financeiro) { const h = JSON.parse(db.prepare('SELECT historico FROM os_assinaturas WHERE id = ?').get(aid).historico); db.prepare('UPDATE os_assinaturas SET historico = ? WHERE id = ?').run(hist(h, financeiro), aid); }
+      return ok({ ok: true, id: aid, financeiro });
     }
 
     if (rota === 'dev-item' && post) {
@@ -327,5 +401,5 @@ export function createDevOs(db, { coord, checarSite = checarSiteReal } = {}) {
     }
     fail(404, 'Endereço não encontrado.');
   }
-  return { handle };
+  return { handle, atencao, gerarRenovacoes };
 }

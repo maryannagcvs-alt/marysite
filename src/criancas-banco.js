@@ -6,6 +6,9 @@
 // editou não são sobrescritas por este arquivo.
 // Atualidades: só fatos que dá para conferir em fontes oficiais, com a data em que foram conferidos.
 
+import fs from 'node:fs';
+import path from 'node:path';
+
 export const MATERIAS = [
   { id: 'matematica', nome: 'Matemática', local: 'Torre dos Números', emoji: '🔢', predio: 'banco', cor: '#FB0790' },
   { id: 'portugues', nome: 'Português', local: 'Café das Palavras', emoji: '📖', predio: 'cafeteria', cor: '#B03D9F' },
@@ -270,4 +273,36 @@ export function bancoInicial() {
     }
   }
   return out;
+}
+
+// ---------- Banco de 1600 perguntas enviado pela Mary (30/11/2026) ----------
+// Arquivo original, sem alteração: conteudo/criancas/banco-1600-perguntas.json (200 por matéria: ciências, matemática,
+// história, geografia, inglês, português, espanhol e atualidades). Fácil = 6 a 8 anos, médio = 9 a 11, difícil = 12 a 14.
+// Ao carregar, só dois acertos de texto: o número "(Questão N)" que sobrou nas de ortografia e o artigo antes do país
+// em "Qual é a capital de …?". O id de cada pergunta é "arq." + o id do arquivo (ex.: arq.CIE-001).
+const NIVEL_DO_ARQUIVO = { facil: 1, medio: 2, dificil: 3 };
+const PREP_PAIS = {
+  do: ['Brasil', 'Chile', 'Uruguai', 'Paraguai', 'Peru', 'Equador', 'Suriname', 'Reino Unido', 'Canadá', 'México', 'Panamá', 'Japão', 'Vietnã', 'Nepal', 'Paquistão', 'Egito', 'Marrocos', 'Quênia', 'Senegal'],
+  dos: ['Estados Unidos'], das: ['Filipinas'], de: ['Portugal', 'Cuba', 'Angola', 'Moçambique', 'Fiji', 'Gana'],
+};
+function preposicaoDoPais(pais) {
+  for (const [p, lista] of Object.entries(PREP_PAIS)) if (lista.includes(pais)) return p;
+  return 'da'; // os outros países da lista do arquivo são femininos (da Argentina, da França, da Índia…)
+}
+export function acertarTexto(enunciado) {
+  let t = String(enunciado || '').trim();
+  if (/^Qual alternativa apresenta a grafia correta\?\s*\(Quest[aã]o \d+\)$/i.test(t)) return 'Qual destas palavras está escrita corretamente?';
+  t = t.replace(/\s*\(Quest[aã]o \d+\)\s*$/i, '');
+  const cap = /^Qual é a capital de (.+)\?$/.exec(t);
+  if (cap) t = `Qual é a capital ${preposicaoDoPais(cap[1])} ${cap[1]}?`;
+  return t;
+}
+export const ARQUIVO_BANCO = 'banco-1600-perguntas.json';
+export function bancoArquivo(pasta) {
+  let lista;
+  try { lista = JSON.parse(fs.readFileSync(path.join(pasta, ARQUIVO_BANCO), 'utf8')); } catch { return []; }
+  const ids = new Set(MATERIAS.map(m => m.id));
+  return (Array.isArray(lista) ? lista : []).filter(x => ids.has(x.disciplina) && Array.isArray(x.alternativas) && x.alternativas[x.indice_correto] === x.resposta_correta)
+    .map(x => ({ id: 'arq.' + x.id, materia: x.disciplina, nivel: NIVEL_DO_ARQUIVO[x.dificuldade] || 2, enunciado: acertarTexto(x.pergunta), opcoes: x.alternativas.map(String), correta: Number(x.indice_correto),
+      explicacao: `Resposta: ${x.resposta_correta}.`, fonte: x.disciplina === 'atualidades' ? 'Banco enviado pela Mary (30/11/2026).' : '' }));
 }

@@ -13,6 +13,7 @@ let server, db, base, dataDir;
 before(async () => {
   dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mary-criancas-'));
   ({ server, db } = createApp({ dataDir }));
+  server.keepAliveTimeout = 120000; // a suíte inteira roda lenta: conexão ociosa não pode cair entre um pedido e outro
   await new Promise(r => server.listen(0, r));
   base = 'http://localhost:' + server.address().port;
   createUser(db, { email: 'mary@kid.test', role: 'admin', password: 'senha-da-mary-123', name: 'Mary' });
@@ -311,4 +312,59 @@ test('entrada das crianças aparece no site: login e menu Iniciar', async () => 
   const pg = await agent().get('/cliente');
   assert.match(pg.txt, /href="\/criancas"/);
   assert.match(fs.readFileSync(path.join(import.meta.dirname, '..', 'public', 'assets', 'barra-publica.js'), 'utf8'), /Cantinho das Crianças/);
+});
+
+test('MA RY Messenger: status e recadinho aparecem para os contatos; invisível aparece offline', async () => {
+  const mary = await admin();
+  const ze = (await mary.post('/api/criancas/admin/contas', { nome: 'Zé', usuario: 'zeca', senha: 'bolinha12', nivel: 1 })).data.conta;
+  const kZe = agent(); await kZe.post('/api/criancas/entrar', { usuario: 'zeca', senha: 'bolinha12' });
+  await mary.get('/api/criancas/conversas'); // a Mary abre o messenger: fica online
+  assert.equal((await mary.post('/api/criancas/conversas/_eu', { status: 'ocupado', recado: 'Gravando um reels 🎬' })).status, 200);
+  let tia = (await kZe.get('/api/criancas/conversas')).data.contatos.find(k => k.tia);
+  assert.equal(tia.online, true); assert.equal(tia.status, 'ocupado'); assert.equal(tia.recado, 'Gravando um reels 🎬');
+  assert.equal((await kZe.post('/api/criancas/conversas/_eu', { recado: 'meu zap 34 99999-0000', status: 'disponivel' })).status, 200);
+  let zeNaMary = (await mary.get('/api/criancas/conversas')).data.contatos.find(k => k.chave === ze.id);
+  assert.equal(zeNaMary.status, 'disponivel'); assert.doesNotMatch(zeNaMary.recado, /9999/, 'recado da criança sem contato');
+  await kZe.post('/api/criancas/conversas/_eu', { status: 'invisivel' });
+  zeNaMary = (await mary.get('/api/criancas/conversas')).data.contatos.find(k => k.chave === ze.id);
+  assert.equal(zeNaMary.online, false); assert.equal(zeNaMary.status, 'offline');
+  assert.equal((await kZe.post('/api/criancas/conversas/_eu', { status: 'sumido' })).status, 400);
+});
+
+test('bate-papo: winks e chamar atenção como no da Nena; a criança só lê a biblioteca de winks', async () => {
+  const mary = await admin();
+  await mary.post('/api/criancas/admin/contas', { nome: 'Lia', usuario: 'liazinha', senha: 'estrela12', nivel: 1 });
+  const k = agent(); await k.post('/api/criancas/entrar', { usuario: 'liazinha', senha: 'estrela12' });
+  assert.equal((await k.get('/api/winks')).status, 200, 'pode ver a lista de winks');
+  assert.equal((await k.post('/api/winks', {})).status, 403, 'não mexe na biblioteca');
+  const wk = db.prepare("SELECT id FROM winks WHERE ativo = 1 AND tipo = 'nativo' LIMIT 1").get().id;
+  assert.equal((await k.post('/api/criancas/conversas/tia-mary', { wink: wk })).status, 200);
+  assert.equal((await k.post('/api/criancas/conversas/tia-mary', { wink: 'nao-existe' })).status, 400);
+  assert.equal((await k.post('/api/criancas/conversas/tia-mary', { chamar: true })).status, 200);
+  const lia = (await mary.get('/api/criancas/conversas')).data.contatos.find(c => c.nome === 'Lia');
+  const msgs = (await mary.get('/api/criancas/conversas/' + lia.chave)).data.mensagens;
+  assert.equal(msgs.at(-2).wink, wk); assert.equal(msgs.at(-1).chamar, true);
+});
+
+test('banco de 1600 perguntas da Mary: tudo carregado nas matérias certas e nenhuma pergunta se repete para a criança', async () => {
+  const porMateria = Object.fromEntries(db.prepare("SELECT materia, COUNT(*) n FROM criancas_perguntas WHERE id LIKE 'arq.%' AND ativo = 1 GROUP BY materia").all().map(r => [r.materia, r.n]));
+  for (const m of ['ciencias', 'matematica', 'historia', 'geografia', 'ingles', 'portugues', 'espanhol', 'atualidades']) assert.equal(porMateria[m], 200, m);
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM criancas_perguntas WHERE origem = 'banco' AND id NOT LIKE 'arq.%' AND materia = 'historia' AND ativo = 1").get().n, 0, 'as antigas da mesma matéria saem de uso');
+  assert.ok(db.prepare("SELECT COUNT(*) n FROM criancas_perguntas WHERE materia = 'anime' AND ativo = 1").get().n > 0, 'anime continua');
+  assert.equal(db.prepare("SELECT enunciado FROM criancas_perguntas WHERE id = 'arq.GEO-046'").get().enunciado, 'Qual é a capital do Paquistão?');
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM criancas_perguntas WHERE enunciado LIKE '%(Questão%'").get().n, 0);
+  const mary = await admin();
+  await mary.post('/api/criancas/admin/contas', { nome: 'Vivi', usuario: 'vivizinha', senha: 'girafa123', nivel: 3 });
+  const k = agent(); await k.post('/api/criancas/entrar', { usuario: 'vivizinha', senha: 'girafa123' });
+  const vistas = new Set();
+  for (let i = 0; i < 200; i++) {
+    const r = await k.get('/api/criancas/pergunta?materia=atualidades');
+    assert.equal(r.status, 200, 'pergunta ' + i);
+    const q = r.data.pergunta;
+    assert.ok(!vistas.has(q.id), 'repetiu ' + q.id); vistas.add(q.id);
+    await k.post('/api/criancas/responder', { id: q.id, resposta: q.opcoes[0] });
+  }
+  assert.equal(vistas.size, 200);
+  const fim = await k.get('/api/criancas/pergunta?materia=atualidades');
+  assert.equal(fim.status, 404); assert.match(fim.data.error, /respondeu todas/);
 });

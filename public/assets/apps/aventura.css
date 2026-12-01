@@ -33,3 +33,7 @@
 .av-painel .av-dica{color:#7a2a5e}
 .av-fase.is-feita{background:#ffffff22}
 .av-fase small{opacity:.9}
+/* Nível de dificuldade (Fácil/Normal/Difícil) no menu da Caça aos Diamantes (30/11) */
+.av-nivel{flex-wrap:wrap;justify-content:center}
+.av-nivel span{font-size:22px;line-height:1}
+.av-nivel small{font-weight:400;opacity:.85}

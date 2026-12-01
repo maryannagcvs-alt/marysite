@@ -1,7 +1,7 @@
 // Milhão de Lembranças: jogo de perguntas sobre os anos 2000, apresentado pela Mary cabeçuda (no site e na Área do Cliente).
 // Formato próprio (nome, visual e perguntas da MA RY). Os "prêmios" são pontos de brincadeira, não dinheiro.
 (function () {
-  if (!document.querySelector('link[href^="/assets/apps/milhao.css"]')) { const L = document.createElement('link'); L.rel = 'stylesheet'; L.href = '/assets/apps/milhao.css?v=2'; document.head.append(L); }
+  if (!document.querySelector('link[href^="/assets/apps/milhao.css"]')) { const L = document.createElement('link'); L.rel = 'stylesheet'; L.href = '/assets/apps/milhao.css?v=3'; document.head.append(L); }
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // [pergunta, [certa, errada, errada, errada]]
   const FACEIS = [
@@ -100,12 +100,14 @@
     ['Quantos planetas existem no Sistema Solar?', ['8', '9', '7', '10']],
     ['Perto de qual cidade fica o "Encontro das Águas" dos rios Negro e Solimões?', ['Manaus', 'Belém', 'Porto Velho', 'Macapá']],
   ];
-  // Animes: o 3º item é o selo ilustrado da pergunta (emoji; sem imagem de personagem, que tem direito autoral)
+  // Animes: o 3º item é o selo da pergunta. Para Naruto, Hamtaro, Sakura (Card Captors) e Shinobu o selo mostra a foto do
+  // personagem em /assets/animes/<nome>.webp (imagens licenciadas pela fundadora em 28/11/2026); sem o arquivo, fica o emoji.
+  const FOTOS_ANIME = { '🍥': 'naruto', '🐹': 'hamtaro', '🌸': 'sakura', '🦋': 'shinobu' };
   const ANIME_F = [
     ['Qual é a comida favorita do Naruto?', ['Lámen', 'Pizza', 'Sushi', 'Hambúrguer'], '🍥'],
     ['Qual é o grande sonho do Naruto?', ['Virar Hokage, o líder da vila', 'Ser cozinheiro', 'Virar pirata', 'Ganhar uma corrida'], '🍥'],
     ['Qual é a cor do cabelo do Naruto?', ['Loiro', 'Rosa', 'Azul', 'Preto'], '🍥'],
-    ['Qual é a cor do cabelo da Sakura Haruno, do time 7 de Naruto?', ['Rosa', 'Loiro', 'Verde', 'Ruivo'], '🌸'],
+    ['Qual é a cor do cabelo da Sakura Haruno, do time 7 de Naruto?', ['Rosa', 'Loiro', 'Verde', 'Ruivo'], '🍥'],
     ['Que animal é o Hamtaro?', ['Hamster', 'Coelho', 'Esquilo', 'Porquinho-da-índia'], '🐹'],
     ['Qual é o petisco preferido do Hamtaro?', ['Semente de girassol', 'Chocolate', 'Cenoura', 'Queijo'], '🐹'],
     ['Em "Sakura Card Captors", o que a Sakura precisa recuperar?', ['As cartas Clow', 'As esferas do dragão', 'Os cristais de prata', 'Os pergaminhos ninja'], '🌸'],
@@ -263,9 +265,10 @@
         c.innerHTML = `${topo()}<div class="mi-jogo"><div class="mi-escada" aria-label="Escada de pontos">${PREMIOS.map((p, i) => `<span class="${i === jogo.n ? 'is-agora' : i < jogo.n ? 'is-feito' : ''}">${i + 1}. ${p}</span>`).reverse().join('')}</div>
           <div class="mi-centro">${nena(extra || `Pergunta ${jogo.n + 1}, valendo <b>${PREMIOS[jogo.n]}</b>! ${jogo.n === 15 ? 'A pergunta do MILHÃO. Respira.' : jogo.n >= 11 ? 'Agora o bicho pega.' : ''}`, extra ? 'feliz' : jogo.n >= 11 ? 'pensa' : 'oi')}
             <p class="mi-tema-atual">${TEMAS[tema].ico} ${TEMAS[tema].nome}</p>
-            <p class="mi-pergunta">${selo ? `<span class="mi-selo" aria-hidden="true">${selo}</span>` : ''}${esc(q)}</p><div class="mi-ops">${ops.map((o, i) => `<button type="button" data-o="${i}"><b>${'ABCD'[i]}</b> ${esc(o)}</button>`).join('')}</div>
+            <p class="mi-pergunta">${selo ? `<span class="mi-selo" aria-hidden="true">${selo}${FOTOS_ANIME[selo] ? `<img src="/assets/animes/${FOTOS_ANIME[selo]}.webp" alt="">` : ''}</span>` : ''}${esc(q)}</p><div class="mi-ops">${ops.map((o, i) => `<button type="button" data-o="${i}"><b>${'ABCD'[i]}</b> ${esc(o)}</button>`).join('')}</div>
             <div class="mi-ajudas"><button type="button" data-aj="disquetes"${jogo.disquetes ? '' : ' disabled'}>💾 Disquetes</button><button type="button" data-aj="plateia"${jogo.plateia ? '' : ' disabled'}>🙋 Plateia</button><button type="button" data-aj="pular"${jogo.pulos ? '' : ' disabled'}>⏭️ Pular (${jogo.pulos})</button><button type="button" data-aj="parar">🛑 Parar com ${fmt(jogo.ganho)}</button></div>
             <div class="mi-plateia" hidden></div></div></div>`;
+        c.querySelectorAll('.mi-selo img').forEach(im => { const sem = () => im.remove(), com = () => im.parentElement?.classList.add('tem-foto'); if (im.complete) (im.naturalWidth ? com : sem)(); else { im.addEventListener('error', sem); im.addEventListener('load', com); } });
         c.querySelector('.mi-ops').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) responder(b); });
         c.querySelector('.mi-ajudas').addEventListener('click', e => { const b = e.target.closest('[data-aj]'); if (b && !b.disabled) ajuda(b.dataset.aj); });
       }

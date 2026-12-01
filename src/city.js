@@ -385,7 +385,7 @@ function notificar(db, userId, titulo, textoMsg, projetoId) {
 function page(projectId, title, embed) {
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>The Mary City · ${escapeHtml(title)}</title><link rel="icon" href="/assets/city/mary-city-icone.png" type="image/png">
-    <link rel="stylesheet" href="/assets/city/city.css"><link rel="stylesheet" href="/assets/city/city-perguntas.css"><link rel="stylesheet" href="/assets/city/city-cinema.css"></head>
+    <link rel="stylesheet" href="/assets/city/city.css"><link rel="stylesheet" href="/assets/city/city-perguntas.css"><link rel="stylesheet" href="/assets/city/city-cinema.css"><link rel="stylesheet" href="/assets/city/city-academia.css"><link rel="stylesheet" href="/assets/city/city-escola.css"><link rel="stylesheet" href="/assets/city/city-copiadora.css"></head>
     <body${embed ? ' class="city-embed"' : ''}><div id="city-app" data-project="${escapeHtml(projectId)}"${embed ? ' data-embed="1"' : ''}><p class="city-loading" role="status">Abrindo The Mary City…</p></div>
     <script src="/assets/city/city-perguntas.js" defer></script><script src="/assets/city/city.js" defer></script></body></html>`;
 }

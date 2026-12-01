@@ -42,7 +42,7 @@
   }
   function mostrar(w, novo) {
     w.style.zIndex = ++z;
-    if (novo) requestAnimationFrame(() => { const r = w.getBoundingClientRect(); w.style.left = Math.max(8, (innerWidth - r.width) / 2 + (Math.random() * 40 - 20)) + 'px'; w.style.top = Math.max(8, (innerHeight - 50 - r.height) / 2) + 'px'; });
+    if (novo) requestAnimationFrame(() => { const r = w.getBoundingClientRect(); w.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, (innerWidth - r.width) / 2 + (Math.random() * 40 - 20))) + 'px'; /* o desvio aleatório nunca empurra a janela para fora da tela */ w.style.top = Math.max(8, (innerHeight - 50 - r.height) / 2) + 'px'; });
     w.querySelector('.os-win-x')?.focus({ preventScroll: true });
   }
 
@@ -62,6 +62,7 @@
     desafios: { nome: 'Desafios criativos', icone: '🏁', desc: 'Participe nas comunidades', src: '/assets/apps/social.js', largura: 680 },
     moderacao: { nome: 'Moderação', icone: '🛡️', desc: 'Aprovar, destacar e cuidar', src: '/assets/apps/social.js', largura: 720, admin: true },
     caderno: { nome: 'Caderno de perguntas', icone: '📔', desc: 'Responda para a Mary te conhecer', src: '/assets/apps/caderno.js', largura: 560 },
+    'meus-resultados': { nome: 'Meus resultados', icone: '📈', desc: 'Relatórios liberados pela MA RY', src: '/assets/apps/resultados.js', largura: 720 },
     insta: { nome: 'Meu Insta em Movimento', icone: '📸', desc: 'O caminho das suas publicações do mês', src: '/assets/apps/insta.js', largura: 720 },
     seguranca: { nome: 'Segurança da conta', icone: '🔒', desc: 'Aparelhos conectados', src: '/assets/apps/seguranca.js', largura: 460 },
     painel: { nome: 'Meu Painel', icone: '📊', desc: 'Números reais da operação', src: '/assets/apps/painel-admin.js', largura: 860, admin: true },
@@ -77,10 +78,11 @@
     labirinto: { nome: 'Labirinto Viral', icone: '👾', desc: 'Pegue as curtidas e fuja dos haters', src: '/assets/apps/labirinto.js', largura: 640 },
     criancas: { nome: 'Cantinho das Crianças', icone: '🧸', desc: 'Contas dos sobrinhos e perguntas da Cidade do Saber', src: '/assets/apps/criancas-admin.js', largura: 860, admin: true },
     duelo: { nome: 'Duelo de Algoritmos', icone: '🃏', desc: 'Cartas: MA RY contra o Algoritmo', src: '/assets/apps/duelo.js', largura: 1180 },
+    navinha: { nome: 'Ma Ry Space', icone: '🚀', desc: 'Navinha em pixel: 20 fases com chefões', src: '/assets/apps/navinha.js', largura: 720 },
   };
   const NO_MENU = ['caderno', 'agencia', 'anos00', 'milhao', 'paint', 'memes', 'protetor'];
   // quiz, diagnóstico, identidade e Briefing.exe saíram do menu a pedido da fundadora (os arquivos continuam no projeto)
-  const GRUPOS = { Jogos: ['agencia', 'aventura', 'labirinto', 'duelo', 'anos00', 'milhao', 'cobrinha', 'stop', 'forca'], Criatividade: ['paint', 'memes', 'cabine'], Explorar: ['museu', 'protetor'], Social: ['caderno', 'flogao', 'presentes', 'desafios'] };
+  const GRUPOS = { Jogos: ['agencia', 'aventura', 'labirinto', 'duelo', 'navinha', 'anos00', 'milhao', 'cobrinha', 'stop', 'forca'], Criatividade: ['paint', 'memes', 'cabine'], Explorar: ['museu', 'protetor'], Social: ['caderno', 'flogao', 'presentes', 'desafios'] };
   // sonzinhos próprios dos joguinhos (MarySons), para todos os jogos do site e da Área do Cliente
   if (!window.MarySons && !document.querySelector('script[src^="/assets/sons-jogos.js"]')) { const s = document.createElement('script'); s.src = '/assets/sons-jogos.js?v=' + VER; document.head.append(s); }
   const carregando = {};
@@ -513,7 +515,7 @@ Pistas para quem gosta de fuçar:
     // Meu Insta em Movimento (cliente): coluna de trabalho do Iniciar, logo depois de Aprovações
     if (d.conta?.papel === 'client' && document.body.classList.contains('client-os') && !document.querySelector('[data-os-app=insta]')) {
       const ap = document.querySelector('#xp-start-menu .xp-start-left [data-xp-section="aprovacoes"]');
-      if (ap) ap.after(itemMenu('📸', 'Meu Insta em Movimento', 'O caminho das suas publicações', () => abrir('insta'), 'insta'));
+      if (ap) { const ins = itemMenu('📸', 'Meu Insta em Movimento', 'O caminho das suas publicações', () => abrir('insta'), 'insta'); ap.after(ins); ins.after(itemMenu('📈', 'Meus resultados', 'Relatórios liberados pela MA RY', () => abrir('meus-resultados'), 'meus-resultados')); }
     }
     // Segurança da conta (cliente e administradora, na Área do Cliente): coluna da direita do Iniciar
     if (d.conta && document.body.classList.contains('client-os') && !document.querySelector('[data-os-app=seguranca]')) { const col = document.querySelector('#xp-start-menu .xp-start-right'); if (col) col.insertBefore(itemMenu('🔒', 'Segurança da conta', '', () => abrir('seguranca'), 'seguranca'), col.querySelector('.xp-start-sep') || null); }

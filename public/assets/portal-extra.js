@@ -7,7 +7,7 @@
   const openWindow = w => {
     const map = { overview: 'projects', documentos: 'arquivo', 'documentos-admin': 'clientes', contratos: 'clientes', acessos: 'arquivo' };
     const key = map[w] || w;
-    const el = $(`#xp-start-menu [data-xp-action="${key}"]`) || $(`#xp-start-menu [data-xp-section="${key}"]`);
+    const el = $(`#xp-start-menu [data-xp-action="${key}"]`) || $(`#xp-start-menu [data-xp-section="${key}"]`) || $(`#xp-start-menu [data-os-app="${key}"]`);
     if (el) el.click();
     $('#xp-start-menu').hidden = true;
   };

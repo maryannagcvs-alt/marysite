@@ -329,41 +329,210 @@ sudo ls -lh /srv/ma-ry/backups
 
 Histórico das execuções: `sudo tail -n 30 /var/log/ma-ry-backup.log`
 
-### 11.2 Cópia fora da VM: Object Storage da Oracle (grátis até 20 GB)
+### 11.2 Cópias fora da VM, criptografadas, em dois provedores
 
-Se a VM sumir, o backup dentro dela some junto. Por isso vale configurar esta cópia.
+Se a VM sumir, o backup dentro dela some junto. E se a conta grátis da Oracle for suspensa, uma cópia guardada na própria Oracle some junto também. Por isso a cópia externa vai para **dois lugares**:
+
+- **Object Storage da Oracle** (grátis até 20 GB);
+- **Cloudflare R2** (faixa grátis de 10 GB, sem cobrança para baixar os arquivos). Alternativa: **Backblaze B2**, que também tem 10 GB grátis (veja o quadro no fim do passo 11.2.2). Confira a página de preços do provedor antes de ativar, porque essas faixas podem mudar.
+
+O pacote de backup tem dados de clientes e a chave que abre os tokens do Google. Por isso ele sai do servidor **criptografado** pelo próprio rclone (recurso *crypt*): quem abrir o bucket, inclusive o provedor, só vê arquivos com nomes embaralhados e conteúdo ilegível. Só abre com a senha que você vai criar no passo 11.2.3.
+
+Leva uns 30 minutos. A ordem é: criar o bucket na Oracle, criar o bucket no R2, criar a senha da criptografia, ligar tudo no servidor e testar uma restauração.
+
+#### 11.2.1 Bucket na Oracle
 
 1. ☰ → **Storage** → **Buckets** → **Create Bucket**. Nome `ma-ry-backups`, tipo **Standard**, mantenha **Private**.
 2. Anote o **Namespace**: ☰ → **Governance & Administration** → **Tenancy details** → *Object storage namespace*.
 3. Anote o **identificador da região**: São Paulo = `sa-saopaulo-1`, Vinhedo = `sa-vinhedo-1`.
 4. Crie a chave de acesso: clique no seu perfil (canto superior direito) → **User settings** (ou *My profile*) → **Customer secret keys** → **Generate secret key**. Nome `backup-ma-ry`.
    **Copie a chave secreta na hora** (ela só aparece uma vez). Depois copie também o **Access key** da lista.
-5. No servidor, crie o arquivo de configuração. Troque os 4 valores:
 
-```bash
-sudo tee /srv/ma-ry/rclone.conf > /dev/null <<'EOF'
-[oracle]
-type = s3
-provider = Other
-access_key_id = COLE-O-ACCESS-KEY
-secret_access_key = COLE-A-SECRET-KEY
-endpoint = https://SEU-NAMESPACE.compat.objectstorage.SUA-REGIAO.oraclecloud.com
-region = SUA-REGIAO
-force_path_style = true
-no_check_bucket = true
-EOF
-sudo chmod 600 /srv/ma-ry/rclone.conf
-echo 'REMOTO=oracle:ma-ry-backups' | sudo tee /srv/ma-ry/backup.conf
-```
+#### 11.2.2 Bucket no Cloudflare R2
 
-6. Teste:
+1. Entre em [dash.cloudflare.com](https://dash.cloudflare.com) (crie a conta se ainda não tiver; a mesma conta do domínio serve).
+2. No menu da esquerda, **R2 Object Storage**. Na primeira vez a Cloudflare pede para ativar o R2 e cadastrar um cartão. Dentro da faixa grátis não há cobrança.
+3. **Create bucket**. Nome `ma-ry-backups`, localização **Automatic**, classe **Standard**. Crie.
+4. Volte para a página do R2 e procure **Manage API tokens** (ou *API* → *Manage API Tokens*) → **Create API token** (o tipo *User API token* ou *Account API token*, tanto faz).
+   - Nome: `backup-ma-ry`
+   - Permissão: **Object Read & Write**
+   - Buckets: **Apply to specific buckets only** → `ma-ry-backups`
+   - Crie e **copie na hora** o **Access Key ID**, o **Secret Access Key** e o endereço **S3** que aparece embaixo (algo como `https://1a2b3c....r2.cloudflarestorage.com`). A chave secreta só aparece uma vez.
+
+> **Prefere Backblaze B2?** Crie a conta em backblaze.com → **B2 Cloud Storage** → **Buckets** → **Create a Bucket** (`ma-ry-backups-SEUNOME`, porque o nome precisa ser único no mundo, **Private**). Depois **Application Keys** → **Add a New Application Key**, com acesso só a esse bucket e permissão *Read and Write*. Copie o **keyID** e a **applicationKey**. No passo 11.2.4, troque o bloco `[r2]` por:
+>
+> ```
+> [b2]
+> type = b2
+> account = COLE-O-KEYID
+> key = COLE-A-APPLICATIONKEY
+> ```
+>
+> e, em todo o resto do tutorial, troque `r2:ma-ry-backups` por `b2:ma-ry-backups-SEUNOME` e `cripto-r2` por `cripto-b2`.
+
+#### 11.2.3 Criar a senha da criptografia (e guardar no lugar certo)
+
+São **duas** senhas: a senha principal e o "sal" (uma segunda senha que deixa a criptografia mais forte). As duas são necessárias para abrir os backups.
+
+**Atenção: se você perder essas duas senhas, os backups criptografados não abrem nunca mais.** Nem a Oracle, nem a Cloudflare, nem ninguém consegue recuperar.
+
+1. Gere as duas no servidor (ou invente duas frases longas, com pelo menos 30 caracteres cada):
+
+   ```bash
+   openssl rand -base64 30
+   openssl rand -base64 30
+   ```
+
+   A primeira linha é a **senha**, a segunda é o **sal**.
+
+2. Guarde as duas **antes** de continuar, em dois lugares:
+   - **No seu gerenciador de senhas** (Bitwarden, 1Password, o do Google ou o da Apple). Crie um item chamado `MA RY – senha do backup` com as duas senhas e uma observação: "rclone crypt, nomes de arquivo criptografados (standard), usada nos remotos cripto-oracle e cripto-r2".
+   - **Uma cópia em papel**, guardada em casa junto com outros documentos importantes. Ela serve para o dia em que você perder o acesso ao gerenciador.
+
+3. Onde **não** guardar: no GitHub, no código do site, em conversa de WhatsApp ou e-mail, ou só no próprio servidor. O servidor também guarda as senhas (no `rclone.conf`, de forma embaralhada, não criptografada), mas se ele sumir, a sua cópia é a única que sobra.
+
+#### 11.2.4 Ligar tudo no servidor
+
+1. Confira se o rclone está instalado. Se o comando abaixo der erro, instale com `sudo apt-get install -y rclone`:
+
+   ```bash
+   rclone version
+   ```
+
+2. Crie o arquivo de configuração com os dois provedores. Troque os valores em maiúsculas:
+
+   ```bash
+   sudo tee /srv/ma-ry/rclone.conf > /dev/null <<'EOF'
+   [oracle]
+   type = s3
+   provider = Other
+   access_key_id = COLE-O-ACCESS-KEY-DA-ORACLE
+   secret_access_key = COLE-A-SECRET-KEY-DA-ORACLE
+   endpoint = https://SEU-NAMESPACE.compat.objectstorage.SUA-REGIAO.oraclecloud.com
+   region = SUA-REGIAO
+   force_path_style = true
+   no_check_bucket = true
+
+   [r2]
+   type = s3
+   provider = Cloudflare
+   access_key_id = COLE-O-ACCESS-KEY-ID-DO-R2
+   secret_access_key = COLE-O-SECRET-ACCESS-KEY-DO-R2
+   endpoint = https://COLE-O-ENDERECO-S3-DO-R2.r2.cloudflarestorage.com
+   acl = private
+   no_check_bucket = true
+   EOF
+   sudo chmod 600 /srv/ma-ry/rclone.conf
+   ```
+
+3. Crie as duas "camadas" de criptografia, uma em cima de cada provedor. Os comandos pedem a senha e o sal; cole os dois do passo 11.2.3 (o que você digita não aparece na tela, é normal):
+
+   ```bash
+   read -rsp "Senha do backup: " SENHA; echo
+   read -rsp "Sal do backup: " SAL; echo
+   sudo rclone --config /srv/ma-ry/rclone.conf config create cripto-oracle crypt remote oracle:ma-ry-backups/cripto password "$SENHA" password2 "$SAL"
+   sudo rclone --config /srv/ma-ry/rclone.conf config create cripto-r2 crypt remote r2:ma-ry-backups password "$SENHA" password2 "$SAL"
+   unset SENHA SAL
+   sudo chmod 600 /srv/ma-ry/rclone.conf
+   ```
+
+   As duas camadas usam a mesma senha. Assim você guarda um par só, e ele abre as cópias dos dois provedores.
+
+4. Diga ao backup diário para mandar para os dois destinos criptografados (com as aspas, porque são dois nomes):
+
+   ```bash
+   echo 'REMOTO="cripto-oracle: cripto-r2:"' | sudo tee /srv/ma-ry/backup.conf
+   ```
+
+   O `backup.sh` envia para um destino de cada vez. Se um falhar (por exemplo, a Cloudflare fora do ar), o outro continua e o log mostra `AVISO: falhou o envio para ...`. Em cada provedor ficam 30 dias de backups (~5 GB com os dados de hoje, dentro das duas faixas grátis).
+
+#### 11.2.5 Testar o envio
 
 ```bash
 sudo bash /srv/ma-ry/app/deploy/backup.sh
-sudo rclone --config /srv/ma-ry/rclone.conf ls oracle:ma-ry-backups
 ```
 
-O arquivo `ma-ry-....tar.gz` deve aparecer na lista e também no bucket, no painel da Oracle. Lá ficam 30 dias de backups (~5 GB com os dados de hoje, abaixo dos 20 GB grátis).
+No fim devem aparecer as duas linhas `enviado para cripto-oracle:` e `enviado para cripto-r2:`. Agora compare o que você vê com e sem a senha:
+
+```bash
+# com a senha: aparece o nome de verdade, ma-ry-AAAAMMDD-HHMM.tar.gz
+sudo rclone --config /srv/ma-ry/rclone.conf ls cripto-oracle:
+sudo rclone --config /srv/ma-ry/rclone.conf ls cripto-r2:
+
+# sem a senha (o que o provedor vê): um nome embaralhado, tipo me4f59se39unnc7f...
+sudo rclone --config /srv/ma-ry/rclone.conf ls oracle:ma-ry-backups/cripto
+sudo rclone --config /srv/ma-ry/rclone.conf ls r2:ma-ry-backups
+```
+
+Por fim, confira se a cópia remota é idêntica à da VM (deve terminar com `0 differences found`):
+
+```bash
+sudo rclone --config /srv/ma-ry/rclone.conf cryptcheck /srv/ma-ry/backups cripto-r2: --include 'ma-ry-*.tar.gz' --max-age 1d
+```
+
+**Já tinha configurado a cópia sem criptografia antes?** Os backups antigos continuam legíveis na raiz do bucket da Oracle. Depois que o teste acima funcionar, veja quais são e apague:
+
+```bash
+sudo rclone --config /srv/ma-ry/rclone.conf ls oracle:ma-ry-backups --max-depth 1
+sudo rclone --config /srv/ma-ry/rclone.conf delete oracle:ma-ry-backups --max-depth 1 --include 'ma-ry-*.tar.gz'
+```
+
+#### 11.2.6 Testar uma restauração a partir da cópia criptografada (faça agora, e depois uma vez por mês)
+
+Backup que nunca foi restaurado é só esperança. O teste mais importante é este: **abrir a cópia do R2 a partir do seu Windows**, sem usar o servidor. É exatamente o que você faria se a VM ou a conta da Oracle sumissem. Ele não mexe no site no ar.
+
+1. No Windows, abra o PowerShell e instale o rclone:
+
+   ```powershell
+   winget install Rclone.Rclone
+   ```
+
+   Feche e abra o PowerShell de novo.
+
+2. Crie a mesma configuração no Windows. Troque os três valores do R2 (estão no seu gerenciador de senhas ou no `/srv/ma-ry/rclone.conf`). A senha e o sal vêm do item `MA RY – senha do backup`. **Não copie do servidor:** o teste é justamente provar que a sua cópia guardada funciona.
+
+   ```powershell
+   rclone config create r2 s3 provider Cloudflare access_key_id COLE-O-ACCESS-KEY-ID-DO-R2 secret_access_key COLE-O-SECRET-ACCESS-KEY-DO-R2 endpoint https://COLE-O-ENDERECO-S3-DO-R2.r2.cloudflarestorage.com acl private no_check_bucket true
+   $SENHA = Read-Host "Senha do backup"
+   $SAL = Read-Host "Sal do backup"
+   rclone config create cripto-r2 crypt remote r2:ma-ry-backups password $SENHA password2 $SAL
+   Remove-Variable SENHA, SAL
+   ```
+
+3. Liste os backups:
+
+   ```powershell
+   rclone ls cripto-r2:
+   ```
+
+   Tem que aparecer `ma-ry-AAAAMMDD-HHMM.tar.gz` com o nome normal. **Se a lista vier vazia, a senha ou o sal estão errados** (o rclone não avisa, só não consegue ler nada). Confira o que você guardou, porque é exatamente essa cópia que te salvaria num desastre.
+
+4. Baixe o mais recente e confira se ele abre. Troque o nome pelo que apareceu na lista:
+
+   ```powershell
+   mkdir $HOME\teste-restauracao
+   rclone copy cripto-r2:ma-ry-AAAAMMDD-HHMM.tar.gz $HOME\teste-restauracao
+   tar -tzf $HOME\teste-restauracao\ma-ry-AAAAMMDD-HHMM.tar.gz | Select-Object -First 15
+   ```
+
+   Na lista devem aparecer `ma-ry-AAAAMMDD-HHMM.db`, a pasta `uploads/` e `.chave-integracoes`. Se apareceram, o backup criptografado está bom.
+
+5. Apague a pasta do teste, porque ela tem dados de clientes sem criptografia:
+
+   ```powershell
+   Remove-Item -Recurse -Force $HOME\teste-restauracao
+   ```
+
+Para testar a cópia da Oracle pelo servidor (mais rápido, também sem mexer no site):
+
+```bash
+mkdir -p /tmp/teste-restauracao
+sudo rclone --config /srv/ma-ry/rclone.conf copy cripto-oracle:ma-ry-AAAAMMDD-HHMM.tar.gz /tmp/teste-restauracao
+tar -tzf /tmp/teste-restauracao/ma-ry-AAAAMMDD-HHMM.tar.gz | head -n 15
+sudo rm -rf /tmp/teste-restauracao
+```
+
+**Se o teste do Windows funcionou, deixe a configuração lá.** Ela é o seu plano B: se o servidor sumir, você já tem como baixar os backups.
 
 ### 11.3 Terceira cópia no seu computador (sugestão: semanal)
 
@@ -382,11 +551,15 @@ sudo bash /srv/ma-ry/app/deploy/restaurar.sh /srv/ma-ry/backups/ma-ry-AAAAMMDD-H
 ```
 
 Nada é apagado: os dados que estavam no ar vão para `/srv/ma-ry/dados/antes-da-restauracao-<data>/`.
-Para restaurar um backup do Object Storage, baixe-o primeiro:
+Para restaurar um backup que está fora da VM, baixe-o primeiro de um dos dois provedores (o rclone já desfaz a criptografia):
 
 ```bash
-sudo rclone --config /srv/ma-ry/rclone.conf copy oracle:ma-ry-backups/ma-ry-AAAAMMDD-HHMM.tar.gz /srv/ma-ry/backups/
+sudo rclone --config /srv/ma-ry/rclone.conf ls cripto-oracle:
+sudo rclone --config /srv/ma-ry/rclone.conf copy cripto-oracle:ma-ry-AAAAMMDD-HHMM.tar.gz /srv/ma-ry/backups/
+# se a Oracle estiver fora do ar, use cripto-r2: no lugar de cripto-oracle:
 ```
+
+**Servidor novo, do zero?** Refaça as Etapas 3 a 10 e, antes de subir os dados, repita o 11.2.4 com as mesmas chaves e a mesma senha e sal do seu gerenciador de senhas. Aí baixe o pacote com o comando acima e rode o `restaurar.sh`.
 
 ---
 
@@ -493,6 +666,7 @@ ssh ma-ry "bash /srv/ma-ry/app/deploy/atualizar.sh"
 ## Resumo de custos
 
 - **Oracle (VM, disco, rede, Object Storage até 20 GB):** R$ 0, desde que você use só itens "Always Free-eligible".
+- **Cloudflare R2 (segunda cópia do backup):** grátis até 10 GB; o backup usa cerca de 5 GB.
 - **Domínio:** ~R$ 40/ano.
 - **HTTPS, GitHub privado, GIPHY, Google Agenda:** grátis.
 - **IA (Anthropic):** paga por uso, só depois que você colocar a `ANTHROPIC_API_KEY`. Defina um limite de gasto mensal no console da Anthropic antes de ativar.

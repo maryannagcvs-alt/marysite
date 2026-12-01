@@ -31,6 +31,21 @@ export function createComercial(db, { coord } = {}) {
   `);
   const leads = () => db.prepare('SELECT data, created_at FROM leads').all().map(r => { try { return { ...JSON.parse(r.data), criadoEm: r.created_at }; } catch { return null; } }).filter(Boolean);
   const lead = id => { const r = db.prepare('SELECT data, created_at FROM leads WHERE id = ?').get(String(id || '')); if (!r) fail(404, 'Lead não encontrado.'); return { ...JSON.parse(r.data), criadoEm: r.created_at }; };
+  /** Vínculo permanente lead → cliente (01/12/2026). Só liga quando o contato é exatamente o e-mail de UM cliente; o resto fica sem vínculo (ligar à mão). */
+  function vincularLeads() {
+    const clientes = db.prepare("SELECT id, lower(trim(email)) e FROM users WHERE role = 'client'").all();
+    let n = 0;
+    for (const r of db.prepare('SELECT id, data FROM leads').all()) {
+      let l; try { l = JSON.parse(r.data); } catch { continue; }
+      if (l.cliente_id || l.vinculo_manual) continue; // já ligado, ou desligado de propósito pela fundadora
+      const c = String(l.contact || '').trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+$/.test(c)) continue;
+      const achados = clientes.filter(x => x.e === c); if (achados.length !== 1) continue;
+      l.cliente_id = achados[0].id; l.history = [...(l.history || []), { at: now(), event: 'Vinculado ao cadastro do cliente (e-mail igual ao contato)' }];
+      db.prepare('UPDATE leads SET data = ? WHERE id = ?').run(JSON.stringify(l), r.id); n++;
+    }
+    return n;
+  }
+  vincularLeads();
   const salvarLead = l => { const { criadoEm, ...d } = l; db.prepare('UPDATE leads SET data = ? WHERE id = ?').run(JSON.stringify(d), l.id); };
   const vencida = p => p.status === 'enviada' || p.status === 'negociacao' ? Boolean(p.validade && p.validade < hoje()) : false;
   const prop = r => r && { ...r, itens: JSON.parse(r.itens), expirada: vencida(r) };
@@ -58,7 +73,8 @@ export function createComercial(db, { coord } = {}) {
         valorEstimado: l.valorEstimado || 0, pontuacao: pontuar(l.qualificacao), propostas: ps.length, propostaAberta: aberta ? { id: aberta.id, total: aberta.total, status: aberta.status } : null,
         atrasado: Boolean(l.nextDate && l.nextDate < hoje() && !['Fechado', 'Perdido'].includes(l.stage)), motivoPerda: l.motivoPerda || '', criadoEm: l.criadoEm };
     });
-    return { etapas: ETAPAS, motivos: MOTIVOS_PERDA, qualificacao: QUALI, leads: ls, indicadores: indicadores(ls, props) };
+    const clientes = db.prepare("SELECT id, COALESCE(NULLIF(name,''), email) nome FROM users WHERE role = 'client' ORDER BY nome").all();
+    return { etapas: ETAPAS, motivos: MOTIVOS_PERDA, qualificacao: QUALI, leads: ls, indicadores: indicadores(ls, props), clientes, semVinculo: ls.filter(l => !l.cliente_id && ['Fechado'].includes(l.stage)).length };
   }
 
   function indicadores(ls, props) {
@@ -92,14 +108,15 @@ ${p.condicoes ? `<h3>Condições</h3><p>${esc(p.condicoes).replace(/\n/g, '<br>'
     const { req, res, user } = ctx;
     const ok = d => { res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(d)); };
     const post = req.method === 'POST';
-    if (rota === 'comercial' && !post) return ok(funil());
+    if (rota === 'comercial' && !post) { vincularLeads(); return ok(funil()); }
     if (rota === 'lead' && !id && post) {
       const b = await readBody(req);
       const nome = str(b.nome, 140); if (!nome) fail(400, 'Informe o nome do contato.');
       const contato = str(b.contato, 254);
       if (contato && leads().some(l => (l.contact || '').toLowerCase() === contato.toLowerCase() && !['Fechado', 'Perdido'].includes(l.stage))) fail(409, 'Já existe uma negociação aberta com esse contato.');
       const l = { id: newId(), name: nome, business: str(b.empresa, 140), source: str(b.origem, 140), contact: contato, evidence: '', notes: str(b.notas, 3000), nextAction: '', meeting: '', proposal: '', nextDate: '', stage: 'Novo',
-        history: [{ at: now(), event: 'Lead cadastrado na Central' }], valorEstimado: cents(b.valorEstimado), qualificacao: {} };
+        history: [{ at: now(), event: 'Lead cadastrado na Central' }], valorEstimado: cents(b.valorEstimado), qualificacao: {}, cliente_id: null };
+      if (b.cliente_id) { if (!db.prepare("SELECT 1 FROM users WHERE id = ? AND role = 'client'").get(String(b.cliente_id))) fail(400, 'Cliente não encontrado.'); l.cliente_id = String(b.cliente_id); }
       db.prepare('INSERT INTO leads (id, data, created_at) VALUES (?, ?, ?)').run(l.id, JSON.stringify(l), now());
       audit(db, user.id, 'os_lead_criado', l.id); return ok({ id: l.id });
     }
@@ -119,6 +136,12 @@ ${p.condicoes ? `<h3>Condições</h3><p>${esc(p.condicoes).replace(/\n/g, '<br>'
         l.qualificacao = {};
         for (const k of Object.keys(QUALI)) { const q = b.qualificacao[k] || {}; if (NIVEIS.includes(q.nivel) && (q.nivel || q.nota)) l.qualificacao[k] = { nivel: q.nivel, nota: str(q.nota, 500), em: now(), por: user.email }; }
         l.history = [...(l.history || []), { at: now(), event: 'Qualificação atualizada (' + pontuar(l.qualificacao) + '/100)' }];
+      }
+      if (b.cliente_id !== undefined) { // ligar/desligar o cliente (empresa) da negociação, com histórico
+        const cid = str(b.cliente_id, 60) || null;
+        const u = cid ? db.prepare("SELECT COALESCE(NULLIF(name,''), email) n FROM users WHERE id = ? AND role = 'client'").get(cid) || fail(400, 'Cliente não encontrado.') : null;
+        if ((l.cliente_id || null) !== cid) l.history = [...(l.history || []), { at: now(), event: cid ? 'Vinculado ao cliente ' + u.n : 'Vínculo com cliente removido' }];
+        l.cliente_id = cid; l.vinculo_manual = true;
       }
       if (b.valorEstimado !== undefined) l.valorEstimado = cents(b.valorEstimado);
       if (b.proximaAcao !== undefined) l.nextAction = str(b.proximaAcao, 500);

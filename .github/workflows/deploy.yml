@@ -1,19 +1,14 @@
-# A cada envio (push) para a branch main: roda os testes e, se passarem, atualiza o servidor por SSH.
-# Segredos necessários (GitHub → Settings → Secrets and variables → Actions):
-#   SERVIDOR_IP      IP público da VM da Oracle
-#   SERVIDOR_USUARIO ubuntu
-#   SERVIDOR_CHAVE   chave PRIVADA criada só para o deploy (conteúdo inteiro do arquivo)
-#   SERVIDOR_HOSTKEY linha de "ssh-keyscan -t ed25519 IP" (protege contra servidor falso)
-name: Testar e publicar
+# A cada envio (push) para a branch main: roda os testes e o build.
+# Quem publica é o Railway (ligado a este repositório). No Railway, em Settings › "Wait for CI",
+# deixe ligado: ele só publica depois que estes testes passarem.
+# (O deploy antigo por SSH para a Oracle saiu daqui; o roteiro da Oracle continua em documentacao/.)
+name: Testar
 
 on:
   push:
     branches: [main]
+  pull_request: {}
   workflow_dispatch: {}
-
-concurrency:
-  group: deploy-producao
-  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -31,22 +26,3 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-
-  publicar:
-    needs: testes
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    environment: producao
-    steps:
-      - name: Atualizar o servidor
-        env:
-          CHAVE: ${{ secrets.SERVIDOR_CHAVE }}
-          HOSTKEY: ${{ secrets.SERVIDOR_HOSTKEY }}
-          IP: ${{ secrets.SERVIDOR_IP }}
-          USUARIO: ${{ secrets.SERVIDOR_USUARIO }}
-        run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$CHAVE" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
-          printf '%s\n' "$HOSTKEY" > ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy -o StrictHostKeyChecking=yes "$USUARIO@$IP" 'bash /srv/ma-ry/app/deploy/atualizar.sh'
-          rm -f ~/.ssh/deploy

@@ -176,7 +176,9 @@
         e.preventDefault(); e.stopPropagation(); const i = bts.indexOf(document.activeElement); const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
         bts[(i + d + bts.length) % bts.length].focus(); return;
       }
-      if (e.key === 'Enter') { const ok = ops.querySelector('.ag-btn:not(:disabled)'); if (ok && !bts.includes(document.activeElement)) { e.preventDefault(); ok.click(); } }
+      // conserto (30/11): com as opções escolhidas pelo teclado o foco fica numa opção e o Enter não conferia — a missão de
+      // "escolha 3" travava a fase de Missões da Caça aos Diamantes. Agora, com a quantidade certa marcada, Enter confere.
+      if (e.key === 'Enter') { const ok = ops.querySelector('.ag-btn:not(:disabled)'); if (ok) { e.preventDefault(); e.stopPropagation(); ok.click(); } }
     };
     document.addEventListener('keydown', tecla, true);
     setTimeout(() => ops.querySelector('.ag-op')?.focus({ preventScroll: true }), 30);

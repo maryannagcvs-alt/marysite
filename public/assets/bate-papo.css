@@ -1,35 +1,87 @@
-/* Bate-papo da família: por cima de chat.css e flutuantes.css (a janela da Nena e da Nany) */
-.bp-float{position:fixed;left:14px;right:auto;bottom:54px;z-index:100030;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px}
-.bp-float.bp-no-xp{bottom:58px}
-.bp-float .msn-window{position:relative;left:auto;right:auto;bottom:auto}
-.bp-float .msn-bar img[hidden]{display:none}
-.bp-abrir{position:relative}
+/* MA RY Messenger · bate-papo da família. Lista de contatos no jeito do Messenger, com a identidade MA RY
+   (#FEFFC7, #FB0790, #B03D9F). A janela de conversa usa chat.css + flutuantes.css (a da Nena e da Nany). */
+.bp-raiz{--bp-rosa:#FB0790;--bp-roxo:#B03D9F;--bp-creme:#FEFFC7}
+.bp-raiz .bp-abrir{position:fixed;left:14px;bottom:54px;z-index:100031}
+.bp-raiz.bp-no-xp .bp-abrir{bottom:58px}
 .bp-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ffde00;color:#3a0a2c;font:700 11px Tahoma,sans-serif}
 .bp-badge[hidden]{display:none}
 .bp-abrir .bp-badge{position:absolute;top:-4px;right:-4px}
-.bp-corpo{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
-.bp-contatos{display:flex;gap:4px;padding:6px;overflow-x:auto;background:linear-gradient(#fff6fb,#ffe3f1);border-bottom:1px solid #f0d7e6;flex:none}
-.bp-float .bp-contato{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:66px;padding:4px 2px;border-radius:8px;font:11px Tahoma,sans-serif;color:#3a0a2c;text-align:center}
-.bp-float .bp-contato:hover{background:#fff}
-.bp-float .bp-contato.is-atual{background:#fff;box-shadow:inset 0 0 0 2px #FB0790}
-.bp-contato .bp-badge{position:absolute;top:0;right:2px}
-.bp-nome{max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bp-av{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border-radius:9px;background:#FEFFC7;box-shadow:inset 0 0 0 2px var(--cor,#FB0790);font-size:24px;line-height:1;overflow:hidden}
-.bp-av img,.bp-foto img{width:100%;height:100%;object-fit:cover}
-.bp-dot{position:absolute;top:34px;left:44px;width:10px;height:10px;border-radius:50%;background:#bbb;border:2px solid #fff}
-.bp-dot.is-on{background:#2ecc40}
+
+/* ---------- lista de contatos ---------- */
+.bp-lista{position:fixed;left:14px;bottom:112px;z-index:100032;width:min(340px,calc(100vw - 28px));height:min(560px,calc(100dvh - 140px));display:flex;flex-direction:column;border:1px solid #a4086b;border-radius:10px 10px 6px 6px;overflow:hidden;background:linear-gradient(180deg,#fff 0,#fff6fb 120px,#fff 220px);box-shadow:0 14px 34px #6b1c5455;font:13px "Segoe UI",Tahoma,Verdana,sans-serif;color:#3a0a2c}
+.bp-lista[hidden]{display:none}
+.bp-titulo{display:flex;align-items:center;gap:8px;height:32px;padding:0 4px 0 8px;background:linear-gradient(#ffffff66,transparent 50%),linear-gradient(90deg,var(--bp-rosa),var(--bp-roxo));color:#fff;cursor:move;user-select:none;touch-action:none}
+.bp-titulo strong{flex:1;font-size:13px;text-shadow:0 1px 1px #0004}
+.bp-logo{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--bp-rosa);font:900 15px/1 "Trebuchet MS",sans-serif;box-shadow:0 0 0 2px #ffd1ea}
+.bp-raiz .bp-x{all:unset;cursor:pointer;width:24px;height:22px;display:grid;place-items:center;border:1px solid #fff;border-radius:3px;background:#ffffff33;color:#fff;font:700 13px/1 Tahoma,sans-serif}
+.bp-raiz .bp-x.bp-x-fechar{background:#e0455f}
+.bp-menu{display:flex;gap:12px;padding:3px 10px;border-bottom:1px solid #f3d1e4;background:#fff;font-size:12px}
+.bp-eu{display:flex;gap:10px;align-items:center;padding:12px 12px 8px}
+.bp-eu-info{min-width:0;flex:1;display:grid;gap:4px}
+.bp-eu-nome{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;font-size:15px}
+.bp-eu-nome select{border:0;background:transparent;color:#7a4a6c;font:inherit;font-size:13px;cursor:pointer;padding:0}
+.bp-recado{width:100%;box-sizing:border-box;border:1px solid transparent;border-radius:4px;background:transparent;color:#8a6a80;font:italic 12px "Segoe UI",Tahoma,sans-serif;padding:2px 4px}
+.bp-recado:hover,.bp-recado:focus{border-color:#f3b6d8;background:#fff;outline:none}
+.bp-busca{display:flex;margin:0 12px 8px;border:2px solid var(--bp-rosa);border-radius:4px;background:#fff}
+.bp-busca input{flex:1;min-width:0;border:0;padding:5px 8px;font:13px "Segoe UI",Tahoma,sans-serif;background:transparent;outline:none}
+.bp-busca span{display:grid;place-items:center;width:30px;background:var(--bp-rosa);color:#fff}
+.bp-grupos{flex:1;overflow:auto;padding:0 6px 8px}
+.bp-grupo h3{display:flex;align-items:center;gap:6px;margin:8px 6px 4px;font:400 18px "Segoe UI",Tahoma,sans-serif;color:#3a0a2c}
+.bp-grupo h3 button{all:unset;cursor:pointer;font-size:11px;color:#a98aa0}
+.bp-grupo-ico{font-size:16px}
+.bp-raiz .bp-linha{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:6px 8px 6px 18px;border-radius:6px}
+.bp-raiz .bp-linha:hover{background:#ffe8f4}
+.bp-raiz .bp-linha.is-atual{background:#ffd9ec}
+.bp-linha-texto{min-width:0;flex:1;display:block;line-height:1.25}
+.bp-linha-texto b{font-weight:400;font-size:15px}
+.bp-linha-texto i{font-style:normal;font-size:13px;color:#3a0a2c}
+.bp-linha-texto small{display:block;color:#a98aa0;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bp-linha.is-off .bp-linha-texto b{color:#a98aa0}
+.bp-linha .bp-badge{flex:none}
+.bp-rodape{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid #f3d1e4;background:linear-gradient(90deg,var(--bp-creme),#ffe3f1);font:700 12px "Segoe UI",Tahoma,sans-serif;color:var(--bp-roxo)}
+.bp-rodape img{height:26px;width:auto}
+.bp-rodape small{font-weight:400;color:#8a6a80}
+.bp-vazio{margin:20px;text-align:center;color:#7a4a6c}
+
+/* moldura da foto com a cor do status (como no Messenger) */
+.bp-moldura{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;padding:3px;border-radius:7px;background:linear-gradient(#fff,#f3e5ee);box-shadow:inset 0 0 0 1px #c9a9bd,0 1px 3px #0002}
+.bp-moldura>img,.bp-moldura>span{width:100%;height:100%;border-radius:4px;object-fit:cover;display:grid;place-items:center;font-size:22px;line-height:1;background:var(--bp-creme)}
+.bp-moldura::after{content:'';position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:3px;border:2px solid #fff;background:#9aa3ad;box-shadow:0 1px 2px #0004}
+.bp-moldura[data-status=disponivel]::after{background:#2ecc40}
+.bp-moldura[data-status=ocupado]::after{background:#e8384f}
+.bp-moldura[data-status=ausente]::after{background:#f5b400}
+.bp-moldura-g{width:66px;height:66px;padding:4px;border-radius:10px}
+.bp-moldura-g>span{font-size:40px}
+.bp-moldura-g::after{width:16px;height:16px}
+
+/* ---------- janela de conversa ---------- */
+.bp-raiz .bp-conversa-win{position:fixed;left:min(370px,calc(100vw - 380px));bottom:112px;z-index:100033;width:min(560px,calc(100vw - 28px));height:min(560px,calc(100dvh - 140px))}
+.bp-conversa-win[hidden]{display:none}
+.bp-conversa-win .msn-bar img[hidden]{display:none}
+.bp-conversa-win .msn-bar{cursor:move;touch-action:none;user-select:none}
+.bp-conversa-win .msn-body{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
 .bp-conversa{flex:1;min-height:0;display:flex;flex-direction:column}
 .bp-conversa .msn-corpo{flex:1;min-height:0}
 .bp-conversa .mary-chat-log{min-height:120px}
-.bp-vazio{margin:auto;padding:20px;text-align:center;color:#7a4a6c}
-.bp-foto{display:grid!important;place-items:center;font-size:52px;line-height:1;background:#FEFFC7!important;box-shadow:inset 0 0 0 3px var(--cor,#FB0790);overflow:hidden}
+.bp-conversa .mary-chat-contact .bp-moldura{margin-right:4px}
+.bp-foto{display:grid!important;place-items:center;background:transparent!important;box-shadow:none!important}
 .bp-emojis{display:flex;flex-wrap:wrap;gap:2px;padding:4px;border:1px solid #f0d7e6;border-radius:6px;background:#fff}
 .bp-emojis[hidden]{display:none}
-.bp-float .bp-emojis button{all:unset;cursor:pointer;font-size:20px;padding:2px 4px;border-radius:4px}
-.bp-float .bp-emojis button:hover{background:#ffe3f1}
+.bp-raiz .bp-emojis button{all:unset;cursor:pointer;font-size:20px;padding:2px 4px;border-radius:4px}
+.bp-raiz .bp-emojis button:hover{background:#ffe3f1}
 .mary-msg.from-mary b{color:#B03D9F}
 @keyframes bp-tremer{0%,100%{translate:0}20%{translate:-8px 2px}40%{translate:7px -3px}60%{translate:-6px 3px}80%{translate:5px -2px}}
 .bp-tremer{animation:bp-tremer .45s 2}
 .bp-toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:300000;padding:10px 18px;border-radius:999px;background:#B03D9F;color:#fff;font:700 15px Tahoma,sans-serif;box-shadow:0 6px 16px #0005;transition:opacity .5s,transform .5s;max-width:calc(100vw - 32px);text-align:center}
 .bp-toast.is-sai{opacity:0;transform:translate(-50%,10px)}
-@media (max-width:640px){.bp-float{left:8px;right:8px}.bp-float .msn-window{width:auto}.bp-conversa .msn-dir{display:none}}
+@media (max-width:760px){.bp-lista,.bp-raiz .bp-conversa-win{left:8px!important;right:8px;width:auto;top:8px!important;bottom:auto;height:calc(100dvh - 130px)}.bp-conversa .msn-dir{display:none}}
+/* blindagem: na Área do Cliente os campos e menus do site não podem mudar a cara do Messenger */
+.bp-raiz .bp-menu{display:flex!important;justify-content:flex-start!important;gap:12px;margin:0;padding:3px 10px;background:#fff;border:0;border-bottom:1px solid #f3d1e4;box-shadow:none}
+.bp-raiz .bp-menu span{color:#3a0a2c;font:12px "Segoe UI",Tahoma,sans-serif}
+.bp-raiz .bp-eu-nome select{all:unset;cursor:pointer;color:#7a4a6c;font:13px "Segoe UI",Tahoma,sans-serif}
+.bp-raiz .bp-eu-nome select:focus-visible{outline:2px solid #FB0790}
+.bp-raiz input.bp-recado{all:unset;box-sizing:border-box;display:block;width:100%;border:1px solid transparent;border-radius:4px;color:#8a6a80;font:italic 12px "Segoe UI",Tahoma,sans-serif;padding:2px 4px;cursor:text}
+.bp-raiz input.bp-recado:hover,.bp-raiz input.bp-recado:focus{border-color:#f3b6d8;background:#fff}
+.bp-raiz .bp-busca input{all:unset;flex:1;min-width:0;padding:5px 8px;font:13px "Segoe UI",Tahoma,sans-serif;color:#3a0a2c}
+.bp-raiz .bp-busca input::placeholder{color:#b597aa}
+.bp-raiz .bp-eu-nome b{font-weight:700;color:#3a0a2c}

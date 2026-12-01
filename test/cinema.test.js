@@ -40,10 +40,10 @@ before(async () => {
   ];
   app.db.prepare('INSERT INTO projects(id,title,client_id,sample,data,created_at) VALUES (?,?,?,?,?,?)').run(projeto, d.title, a.id, 0, JSON.stringify(d), now());
   const ins = app.db.prepare('INSERT INTO os_conteudos (id,projeto_id,arquivo_id,data,formato,plataforma,etapa,dados,publicado_em,criado,atualizado) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
-  ins.run('c1', projeto, 'f3', futuro, 'Stories', 'Instagram', 'aprovacao', JSON.stringify({ titulo: 'Bastidores da semana', legenda: 'Vem ver como a gente faz 💖' }), null, now(), now());
-  ins.run('c2', projeto, 'f5', '2026-11-01', 'Post', 'Instagram', 'publicado', JSON.stringify({ titulo: 'Campanha da semana', link_publicado: 'https://instagram.com/p/x' }), '2026-11-02T10:00:00Z', now(), now());
-  ins.run('c3', projeto, null, futuro, 'Campanha', 'Instagram', 'copy', JSON.stringify({ titulo: 'Black Friday' }), null, now(), now());
-  ins.run('c4', projeto, null, null, 'Post', 'Instagram', 'ideia', JSON.stringify({ titulo: 'Ideia solta' }), null, now(), now());
+  ins.run('c1', projeto, 'f3', futuro, 'Stories', 'Instagram', 'aprovacao', JSON.stringify({ titulo: 'Bastidores da semana', titulo_cliente: 'Bastidores da semana', legenda: 'Vem ver como a gente faz 💖' }), null, now(), now());
+  ins.run('c2', projeto, 'f5', '2026-11-01', 'Post', 'Instagram', 'publicado', JSON.stringify({ titulo: 'Campanha da semana', titulo_cliente: 'Campanha da semana', link_publicado: 'https://instagram.com/p/x' }), '2026-11-02T10:00:00Z', now(), now());
+  ins.run('c3', projeto, null, futuro, 'Campanha', 'Instagram', 'copy', JSON.stringify({ titulo: 'Black Friday', titulo_cliente: 'Black Friday' }), null, now(), now());
+  ins.run('c4', projeto, null, null, 'Post', 'Instagram', 'ideia', JSON.stringify({ titulo: 'Ideia solta', titulo_cliente: 'Ideia solta' }), null, now(), now());
 });
 after(async () => { await new Promise(ok => app.server.close(ok)); app.db.close(); fs.rmSync(dataDir, { recursive: true, force: true }); });
 

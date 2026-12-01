@@ -14,6 +14,7 @@ export const JOGOS_PONTOS = {
   anos00: { nome: 'Gabaritei os Anos 00', porPartida: 30, porDia: 60 },
   dance: { nome: 'Glitter Dance', porPartida: 30, porDia: 90 },
   duelo: { nome: 'Duelo de Algoritmos', porPartida: 60, porDia: 180 },
+  navinha: { nome: 'Ma Ry Space', porPartida: 60, porDia: 180 },
 };
 
 export function createPontos({ db }) {

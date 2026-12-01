@@ -1,7 +1,7 @@
 // Forca da MA RY: quatro temas, Anos 90 e 00 (tecnologia, cultura pop, músicas e cantores), Atualidades, Animes e Marketing. A bonequinha é a Mary cabeçuda.
 // Teclado da tela ou do computador. 6 erros e a bonequinha "cai". Cada palavra acertada vale pontos MA RY.
 (function () {
-  if (!document.querySelector('link[href^="/assets/apps/palavras.css"]')) { const L = document.createElement('link'); L.rel = 'stylesheet'; L.href = '/assets/apps/palavras.css?v=2'; document.head.append(L); }
+  if (!document.querySelector('link[href^="/assets/apps/palavras.css"]')) { const L = document.createElement('link'); L.rel = 'stylesheet'; L.href = '/assets/apps/palavras.css?v=3'; document.head.append(L); }
   // [palavra, categoria, dica]
   const PALAVRAS = [
     ['DISQUETE', 'Tecnologia', 'Guardava 1,44 MB e ainda virou o ícone de "salvar".'],
@@ -153,7 +153,9 @@
     ['AINDA ESTOU AQUI', 'Cinema', 'Filme brasileiro que ganhou o Oscar de Filme Internacional em 2025.'],
     ['MOANA', 'Cinema', 'Navegadora da Disney que ganhou continuação em 2024.'],
   ];
-  // Animes: Naruto, Hamtaro, Sakura, Shinobu e outros clássicos
+  // Animes: Naruto, Hamtaro, Sakura, Shinobu e outros clássicos. Fotos licenciadas pela fundadora (28/11/2026) em
+  // /assets/animes/<nome>.webp aparecem ao lado da dica; sem o arquivo, nada aparece.
+  const FOTOS_ANIME = { Naruto: 'naruto', Hamtaro: 'hamtaro', 'Sakura Card Captors': 'sakura', 'Demon Slayer': 'shinobu' };
   const ANIMES = [
     ['NARUTO', 'Naruto', 'Ninja loiro que sonha em ser Hokage.'],
     ['HOKAGE', 'Naruto', 'O líder da Vila da Folha.'],
@@ -250,10 +252,11 @@
         const letras = [...jogo.palavra].map((ch, i) => { const n = jogo.alvo[i]; if (!/[A-Z0-9]/.test(n)) return ch === ' ' ? '<span class="fc-esp"></span>' : `<span class="fc-sim">${ch}</span>`; const mostra = jogo.tentadas.has(n) || jogo.fim; return `<span class="fc-letra${mostra && !jogo.tentadas.has(n) ? ' is-revelada' : ''}">${mostra ? ch : ''}</span>`; }).join('');
         c.innerHTML = `<div class="fc-topo"><span class="fc-cat">${TEMAS[tema].nome} · ${jogo.cat}</span><span>Sequência: <b>${sequencia}</b> · Pontos da sessão: <b>${pontosSessao}</b></span></div>
           <div class="fc-meio"><svg class="fc-forca" viewBox="0 0 120 120" role="img" aria-label="Erros: ${jogo.erros} de ${MAX}">${forcaSvg(jogo.erros)}</svg>
-            <div><p class="fc-dica">💡 ${jogo.dica}</p><p class="fc-erros">Erros: ${'💔'.repeat(jogo.erros)}${'🤍'.repeat(MAX - jogo.erros)}</p></div></div>
+            <div>${tema === 'animes' && FOTOS_ANIME[jogo.cat] ? `<img class="fc-foto" src="/assets/animes/${FOTOS_ANIME[jogo.cat]}.webp" alt="">` : ''}<p class="fc-dica">💡 ${jogo.dica}</p><p class="fc-erros">Erros: ${'💔'.repeat(jogo.erros)}${'🤍'.repeat(MAX - jogo.erros)}</p></div></div>
           <div class="fc-palavra" aria-live="polite">${letras}</div>
           ${jogo.fim ? `<div class="pl-fim ${jogo.fim === 'ganhou' ? 'is-ok' : 'is-erro'}" role="status"><b>${jogo.fim === 'ganhou' ? 'Acertou! 🎉 +' + jogo.pts + ' pontos' : 'Ihhh, a Mary foi pra forca! 💔'}</b><span>${jogo.fim === 'perdeu' ? 'A resposta era: ' + jogo.palavra : TEMAS[tema].fim}</span><button type="button" class="pl-btn" data-nova>Próxima palavra ▶</button><button type="button" class="pl-btn-2" data-trocar>Trocar tema</button></div>`
             : `<div class="fc-teclado" role="group" aria-label="Letras">${LETRAS.map(l => `<button type="button" data-l="${l}" ${jogo.tentadas.has(l) ? 'disabled' : ''} class="${jogo.tentadas.has(l) ? (jogo.alvo.includes(l) ? 'is-certa' : 'is-errada') : ''}">${l}</button>`).join('')}</div>`}`;
+        c.querySelectorAll('.fc-foto').forEach(im => { if (im.complete && !im.naturalWidth) im.remove(); else im.addEventListener('error', () => im.remove()); });
         c.querySelector('[data-nova]')?.focus();
       }
       c.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) return chutar(b.dataset.l); if (e.target.closest('[data-nova]')) nova(); if (e.target.closest('[data-trocar]')) { jogo = null; capa(); } });

@@ -1,0 +1,19 @@
+/* Escola MA RY · The Mary City (reaproveita a ficha da Academia: .aca, .aca-aparelho, .aca-btn). Cores da marca. */
+.city-extra-spot{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 4px 6px #320020)}
+.city-extra-spot svg{width:100%;height:auto;display:block}
+.city-extra-spot:hover svg,.city-extra-spot:focus-visible svg{transform:translateY(-2px) scale(1.03);transition:transform .2s}
+.esc-placa{background:#FB0790}
+.esc-lista{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.esc-item{border:2px solid #f6c3e0;border-radius:14px;background:#fff;padding:.7rem .9rem}
+.esc-item.feito{border-color:#9fd8a9;background:#f4fff6}.esc-item.rascunho{border-style:dashed;opacity:.85}
+.esc-cab{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}.esc-cab strong{font-size:1.05rem}
+.esc-tag{display:inline-block;padding:.05rem .5rem;border-radius:999px;background:#ffe3f2;color:#a4086b;font-size:.78rem;font-weight:700}.esc-tag.ok{background:#e6f8ea;color:#1f7a35}
+.esc-passos{margin:.4rem 0 .2rem;padding-left:1.3rem}.esc-passos li{margin:.15rem 0}
+.esc-midia{display:block;max-width:100%;max-height:320px;border-radius:10px;margin:.4rem 0}
+.esc-link{display:inline-block;margin:.3rem 0;color:#a4086b;font-weight:700}
+.esc-acoes{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.esc-progresso{position:relative;margin:0 0 .8rem;padding:.5rem .8rem;border-radius:12px;background:#fff;border:2px solid #f6c3e0;overflow:hidden}
+.esc-progresso span{position:relative;z-index:1}.esc-progresso i{position:absolute;left:0;top:0;bottom:0;background:#ffd1ea}
+.esc-form,.esc-envio{display:grid;gap:.5rem;max-width:640px}.esc-form label,.esc-envio label{display:grid;gap:.2rem;font-weight:700}
+.esc-form input,.esc-form select,.esc-form textarea{font:inherit;padding:.4rem .5rem;border:2px solid #f6c3e0;border-radius:8px}
+.esc-check{display:flex!important;align-items:center;gap:.4rem;font-weight:400!important}

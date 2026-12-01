@@ -11,7 +11,7 @@ import { fail, readBody, sendJson, sendHtml, redirect, sendFile } from './http.j
 import { saveUpload, uploadPath, deleteUpload, IMAGES, MB } from './storage.js';
 import { createUser, createSession, sessionCookie, login, hashPassword, normalizeEmail } from './auth.js';
 import { newId, now, audit } from './db.js';
-import { MATERIAS, NIVEIS, bancoInicial } from './criancas-banco.js';
+import { MATERIAS, NIVEIS, bancoInicial, bancoArquivo } from './criancas-banco.js';
 import { CITY_BUILDINGS, CITY_ROUTES } from './city-catalog.js';
 import { JOGOS_PONTOS } from './pontos.js';
 import { ocultarContato } from './contato.js';
@@ -142,20 +142,31 @@ export function createCriancas({ db, dataDir }) {
     CREATE INDEX IF NOT EXISTS criancas_chat_par ON criancas_chat(de, para, n);
     CREATE INDEX IF NOT EXISTS criancas_chat_para ON criancas_chat(para, lida);
     CREATE TABLE IF NOT EXISTS criancas_contatos (a TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, b TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, PRIMARY KEY (a, b));
-    CREATE TABLE IF NOT EXISTS criancas_adultos (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, criado_em TEXT NOT NULL);`);
+    CREATE TABLE IF NOT EXISTS criancas_adultos (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, criado_em TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS criancas_bp_status (chave TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'disponivel', recado TEXT NOT NULL DEFAULT '', atualizado TEXT NOT NULL);`);
   // perfil no estilo do site (sobre mim, gosto de), personalização e presença no chat
   { const cols = db.prepare('PRAGMA table_info(criancas_perfis)').all().map(c => c.name);
     for (const [c, def] of [['sobre', "TEXT NOT NULL DEFAULT ''"], ['gosto', "TEXT NOT NULL DEFAULT ''"], ['tema', "TEXT NOT NULL DEFAULT '{}'"], ['visto_em', 'TEXT'], ['foto', 'TEXT']])
       if (!cols.includes(c)) db.exec(`ALTER TABLE criancas_perfis ADD COLUMN ${c} ${def}`); }
+  { const cols = db.prepare('PRAGMA table_info(criancas_chat)').all().map(c => c.name);
+    if (!cols.includes('wink')) db.exec("ALTER TABLE criancas_chat ADD COLUMN wink TEXT"); }
   // banco inicial: entra o que falta; o que a Mary nunca editou acompanha correções do código
   {
     const ins = db.prepare("INSERT INTO criancas_perguntas (id, materia, nivel, enunciado, opcoes, correta, explicacao, fonte, origem, atualizado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'banco', ?)");
     const upd = db.prepare('UPDATE criancas_perguntas SET enunciado = ?, opcoes = ?, correta = ?, explicacao = ?, fonte = ?, atualizado = ? WHERE id = ? AND editado = 0');
     const get = db.prepare('SELECT enunciado, opcoes, correta, explicacao, fonte, editado FROM criancas_perguntas WHERE id = ?');
-    for (const q of bancoInicial()) {
+    const doArquivo = bancoArquivo(path.join(import.meta.dirname, '..', 'conteudo', 'criancas'));
+    for (const q of [...bancoInicial(), ...doArquivo]) {
       const atual = get.get(q.id), op = JSON.stringify(q.opcoes);
       if (!atual) ins.run(q.id, q.materia, q.nivel, q.enunciado, op, q.correta, q.explicacao, q.fonte, now());
       else if (!atual.editado && (atual.enunciado !== q.enunciado || atual.opcoes !== op || atual.correta !== q.correta || atual.explicacao !== q.explicacao || atual.fonte !== q.fonte)) upd.run(q.enunciado, op, q.correta, q.explicacao, q.fonte, now(), q.id);
+    }
+    // uma vez só: o banco da Mary substitui as perguntas antigas das mesmas matérias (as que ela editou ou criou ficam)
+    db.exec("CREATE TABLE IF NOT EXISTS criancas_config (chave TEXT PRIMARY KEY, valor TEXT NOT NULL)");
+    if (doArquivo.length && !db.prepare("SELECT 1 FROM criancas_config WHERE chave = 'banco1600'").get()) {
+      const materias = [...new Set(doArquivo.map(q => q.materia))];
+      db.prepare(`UPDATE criancas_perguntas SET ativo = 0, atualizado = ? WHERE origem = 'banco' AND editado = 0 AND id NOT LIKE 'arq.%' AND materia IN (${materias.map(() => '?').join(',')})`).run(now(), ...materias);
+      db.prepare("INSERT INTO criancas_config (chave, valor) VALUES ('banco1600', ?)").run(now());
     }
   }
   const perfil = uid => db.prepare('SELECT p.*, u.name AS nome FROM criancas_perfis p JOIN users u ON u.id = p.user_id WHERE p.user_id = ?').get(uid);
@@ -204,25 +215,30 @@ export function createCriancas({ db, dataDir }) {
   }
   const ganhas = uid => new Set(conquistasDe(estatisticas(uid)).filter(c => c.ganha).map(c => c.id));
 
+  // Sorteio sem repetição: a criança nunca recebe de novo uma pergunta que já respondeu (certa ou errada).
+  // Ordem: o nível dela; acabando, os níveis abaixo; depois os de cima. Acabou tudo: avisa que ela respondeu todas.
+  // A matemática gerada na hora só entra se a matéria não tiver nenhuma pergunta no banco.
   function sortearPergunta(uid, materia, nivel) {
-    if (materia === 'matematica' && Math.random() < 0.5) return perguntaGerada(nivel);
-    const todas = db.prepare('SELECT id, materia, nivel, enunciado, opcoes FROM criancas_perguntas WHERE materia = ? AND nivel = ? AND ativo = 1').all(materia, nivel);
-    if (!todas.length) return materia === 'matematica' ? perguntaGerada(nivel) : null;
-    // prefere as que a criança ainda não acertou e, entre elas, as menos vistas
-    const vistos = new Map(), certos = new Set();
-    if (uid) for (const r of db.prepare('SELECT pergunta_id, acertou FROM criancas_respostas WHERE user_id = ? AND materia = ?').all(uid, materia)) {
-      vistos.set(r.pergunta_id, (vistos.get(r.pergunta_id) || 0) + 1); if (r.acertou) certos.add(r.pergunta_id);
+    const ativas = db.prepare('SELECT id, materia, nivel, enunciado, opcoes FROM criancas_perguntas WHERE materia = ? AND ativo = 1').all(materia);
+    if (!ativas.length) return materia === 'matematica' ? perguntaGerada(nivel) : null;
+    const respondidas = new Set(uid ? db.prepare('SELECT DISTINCT pergunta_id FROM criancas_respostas WHERE user_id = ? AND materia = ?').all(uid, materia).map(r => r.pergunta_id) : []);
+    // a mesma pergunta não volta nem com outro id (ex.: igual no texto e nas alternativas)
+    const chave = q => q.enunciado.toLowerCase() + '|' + [...JSON.parse(q.opcoes)].sort().join('|');
+    const chavesRespondidas = new Set(ativas.filter(q => respondidas.has(q.id)).map(chave));
+    const livres = ativas.filter(q => !respondidas.has(q.id) && !chavesRespondidas.has(chave(q)));
+    const ordem = [nivel, ...[1, 2, 3].filter(n => n < nivel).reverse(), ...[1, 2, 3].filter(n => n > nivel)];
+    for (const n of ordem) {
+      const pool = livres.filter(q => q.nivel === n);
+      if (pool.length) { const q = pool[sorteio(pool.length)]; return { id: q.id, materia: q.materia, nivel: q.nivel, enunciado: q.enunciado, opcoes: embaralhar(JSON.parse(q.opcoes)) }; }
     }
-    let pool = todas.filter(q => !certos.has(q.id)); if (!pool.length) pool = todas;
-    const min = Math.min(...pool.map(q => vistos.get(q.id) || 0));
-    pool = pool.filter(q => (vistos.get(q.id) || 0) === min);
-    const q = pool[sorteio(pool.length)];
-    return { id: q.id, materia: q.materia, nivel: q.nivel, enunciado: q.enunciado, opcoes: embaralhar(JSON.parse(q.opcoes)) };
+    return { acabou: true, total: ativas.length };
   }
 
   /** Chamado pelo servidor para toda requisição de uma conta 'crianca': prende a criança dentro do Cantinho. */
   function bloquear(ctx) {
-    const { url, res } = ctx, p = url.pathname;
+    const { url, res, req } = ctx, p = url.pathname;
+    const leitura = !req || ['GET', 'HEAD'].includes(req.method);
+    if (leitura && (p === '/api/winks' || p.startsWith('/api/winks/') || p.startsWith('/winks/swf/'))) return false;
     if (p.startsWith('/api/')) {
       if (p === '/api/criancas' || p.startsWith('/api/criancas/') || p === '/api/music') return false;
       fail(403, 'Esta conta é do Cantinho das Crianças. 🧸');
@@ -366,16 +382,18 @@ export function createCriancas({ db, dataDir }) {
       if (ultimos >= 20) fail(429, 'Calma! Muitas mensagens seguidas. Espere um pouquinho. 🙂');
       const original = String(body.texto || '').replace(/\s+/g, ' ').trim().slice(0, 500);
       const chamar = body.chamar === true;
-      if (!original && !chamar) fail(400, 'Escreva uma mensagem.');
+      let wink = null;
+      if (body.wink) { try { wink = db.prepare("SELECT id FROM winks WHERE id = ? AND ativo = 1").get(String(body.wink))?.id || null; } catch {} if (!wink) fail(400, 'Wink não encontrado.'); }
+      if (!original && !chamar && !wink) fail(400, 'Escreva uma mensagem.');
       // a criança não manda contatos (telefone, e-mail, link, @); a Mary pode
       const texto = isAdmin ? original : ocultarContato(original);
-      const r = db.prepare('INSERT INTO criancas_chat (de, para, texto, original, chamar, criado_em) VALUES (?, ?, ?, ?, ?, ?)').run(de, para, texto, original, chamar ? 1 : 0, now());
+      const r = db.prepare('INSERT INTO criancas_chat (de, para, texto, original, chamar, wink, criado_em) VALUES (?, ?, ?, ?, ?, ?, ?)').run(de, para, texto, original, chamar ? 1 : 0, wink, now());
       return Number(r.lastInsertRowid);
     };
     const conversaComTia = (kid, depois) => {
       const ids = adminIds(); if (!ids.length) return [];
       const q = ids.map(() => '?').join(',');
-      return db.prepare(`SELECT n, de, texto, chamar, criado_em FROM criancas_chat WHERE ((de = ? AND para IN (${q})) OR (para = ? AND de IN (${q}))) AND n > ? ORDER BY n DESC LIMIT 100`).all(kid, ...ids, kid, ...ids, depois).reverse();
+      return db.prepare(`SELECT n, de, texto, chamar, wink, criado_em FROM criancas_chat WHERE ((de = ? AND para IN (${q})) OR (para = ? AND de IN (${q}))) AND n > ? ORDER BY n DESC LIMIT 100`).all(kid, ...ids, kid, ...ids, depois).reverse();
     };
     if (a === 'chat' && b) {
       if (!crianca) fail(403, 'O bate-papo é das contas de criança. A Mary responde pela Central.');
@@ -384,14 +402,14 @@ export function createCriancas({ db, dataDir }) {
         if (m === 'POST') { const ids = adminIds(); if (!ids.length) fail(503, 'A tia Mary ainda não tem conta.'); return ok({ n: await mensagemNova(user.id, ids[0]) }); }
         const msgs = conversaComTia(user.id, depois);
         const ids = adminIds(); if (ids.length) db.prepare(`UPDATE criancas_chat SET lida = 1 WHERE para = ? AND lida = 0 AND de IN (${ids.map(() => '?').join(',')})`).run(user.id, ...ids);
-        return ok({ amigo: { usuario: TIA, nome: 'Tia Mary', foto: '/assets/mary-cabeca.webp', online: Date.now() - Math.max(adminVistoEm, vistoEm.get(TIA) || 0) < 70e3 }, mensagens: msgs.map(x => ({ n: x.n, meu: x.de === user.id, texto: x.texto, chamar: Boolean(x.chamar), em: x.criado_em })) });
+        return ok({ amigo: { usuario: TIA, nome: 'Tia Mary', foto: '/assets/mary-cabeca.webp', online: Date.now() - Math.max(adminVistoEm, vistoEm.get(TIA) || 0) < 70e3 }, mensagens: msgs.map(x => ({ n: x.n, meu: x.de === user.id, texto: x.texto, chamar: Boolean(x.chamar), wink: x.wink || null, em: x.criado_em })) });
       }
       const outro = perfilPorUsuario(b);
       if (!outro || outro.user_id === user.id || !autorizados(user.id).has(outro.user_id)) fail(404, 'Esse amigo ainda não está liberado. Peça para a tia Mary. 💗');
       if (m === 'POST') return ok({ n: await mensagemNova(user.id, outro.user_id) });
-      const msgs = db.prepare('SELECT n, de, texto, chamar, criado_em FROM criancas_chat WHERE ((de = ? AND para = ?) OR (de = ? AND para = ?)) AND n > ? ORDER BY n DESC LIMIT 100').all(user.id, outro.user_id, outro.user_id, user.id, depois).reverse();
+      const msgs = db.prepare('SELECT n, de, texto, chamar, wink, criado_em FROM criancas_chat WHERE ((de = ? AND para = ?) OR (de = ? AND para = ?)) AND n > ? ORDER BY n DESC LIMIT 100').all(user.id, outro.user_id, outro.user_id, user.id, depois).reverse();
       db.prepare('UPDATE criancas_chat SET lida = 1 WHERE de = ? AND para = ? AND lida = 0').run(outro.user_id, user.id);
-      return ok({ amigo: { ...resumo(outro), online: online(outro) }, mensagens: msgs.map(x => ({ n: x.n, meu: x.de === user.id, texto: x.texto, chamar: Boolean(x.chamar), em: x.criado_em })) });
+      return ok({ amigo: { ...resumo(outro), online: online(outro) }, mensagens: msgs.map(x => ({ n: x.n, meu: x.de === user.id, texto: x.texto, chamar: Boolean(x.chamar), wink: x.wink || null, em: x.criado_em })) });
     }
 
     // ---------- bate-papo (mesma janela para todos): crianças, a Tia Mary e os adultos que ela liberar ----------
@@ -401,22 +419,26 @@ export function createCriancas({ db, dataDir }) {
       const admins = adminIds(), eu = user.id;
       vistoEm.set(isAdmin ? TIA : eu, Date.now());
       const visto = id => { const pf = perfil(id); if (pf) return online(pf); return Date.now() - (vistoEm.get(id) || 0) < 70e3; };
+      const STATUS = ['disponivel', 'ocupado', 'ausente', 'invisivel'];
+      const lerStatus = k => db.prepare('SELECT status, recado FROM criancas_bp_status WHERE chave = ?').get(k) || { status: 'disponivel', recado: '' };
+      // quem está invisível aparece offline para os outros
+      const comStatus = (c, estaOnline) => { const st = lerStatus(c.chave); const on = estaOnline && st.status !== 'invisivel'; return { ...c, online: on, status: on ? st.status : 'offline', recado: st.recado }; };
       const cartao = id => {
         const pf = perfil(id);
-        if (pf) return { chave: id, nome: pf.nome, avatar: pf.avatar, foto: fotoUrl(pf), cor: tema(pf).cor, crianca: true };
+        if (pf) return { chave: id, nome: pf.nome, avatar: pf.avatar, foto: fotoUrl(pf), cor: tema(pf).cor, crianca: true, sub: pf.usuario };
         const u = db.prepare('SELECT name, email FROM users WHERE id = ?').get(id);
-        return { chave: id, nome: u?.name || u?.email || 'Convidado', avatar: '🧑', foto: null, cor: '#B03D9F', adulto: true };
+        return { chave: id, nome: u?.name || u?.email || 'Convidado', avatar: '🧑', foto: null, cor: '#B03D9F', adulto: true, sub: 'família' };
       };
-      const tiaCartao = () => ({ chave: TIA, nome: 'Tia Mary', avatar: '👑', foto: '/assets/mary-cabeca.webp', cor: '#FB0790', tia: true, online: Date.now() - (vistoEm.get(TIA) || 0) < 70e3 });
+      const tiaCartao = () => comStatus({ chave: TIA, nome: 'Tia Mary', avatar: '👑', foto: '/assets/mary-cabeca.webp', cor: '#FB0790', tia: true, sub: 'MA RY' }, Date.now() - (vistoEm.get(TIA) || 0) < 70e3);
       // quem eu posso ver: Mary vê todo mundo do bate-papo; os outros veem a Tia Mary e quem ela liberou
       const contatos = () => {
         if (isAdmin) {
           const kids = db.prepare("SELECT p.user_id AS id FROM criancas_perfis p JOIN users u ON u.id = p.user_id WHERE u.role = 'crianca' AND p.ativo = 1 ORDER BY u.name").all().map(r => r.id);
           const adultos = db.prepare('SELECT a.user_id AS id FROM criancas_adultos a JOIN users u ON u.id = a.user_id ORDER BY u.name').all().map(r => r.id);
-          return [...kids, ...adultos].map(id => ({ ...cartao(id), online: visto(id) }));
+          return [...kids, ...adultos].map(id => comStatus(cartao(id), visto(id)));
         }
         const ativos = [...autorizados(eu)].filter(id => { const pf = perfil(id); return pf ? pf.ativo : db.prepare('SELECT 1 FROM criancas_adultos WHERE user_id = ?').get(id); });
-        return [tiaCartao(), ...ativos.map(id => ({ ...cartao(id), online: visto(id) })).sort((x, y) => x.nome.localeCompare(y.nome))];
+        return [tiaCartao(), ...ativos.map(id => comStatus(cartao(id), visto(id))).sort((x, y) => x.nome.localeCompare(y.nome))];
       };
       const naoLidas = () => {
         const q = admins.map(() => '?').join(',') || "''";
@@ -427,7 +449,19 @@ export function createCriancas({ db, dataDir }) {
         const nao = naoLidas();
         const me = crianca ? { nome: crianca.nome, avatar: crianca.avatar, foto: fotoUrl(crianca), cor: tema(crianca).cor } : isAdmin ? { nome: 'Tia Mary', avatar: '👑', foto: '/assets/mary-cabeca.webp', cor: '#FB0790' } : { nome: user.name || 'Convidado', avatar: '🧑', foto: null, cor: '#B03D9F' };
         const lista = contatos().map(k => ({ ...k, naoLidas: nao[k.chave] || 0 }));
-        return ok({ participa: true, eu: me, souMary: isAdmin, contatos: lista, total: lista.reduce((t, k) => t + k.naoLidas, 0) });
+        const st = lerStatus(isAdmin ? TIA : eu);
+        return ok({ participa: true, eu: { ...me, status: st.status, recado: st.recado }, souMary: isAdmin, contatos: lista, total: lista.reduce((t, k) => t + k.naoLidas, 0) });
+      }
+      // meu status e meu recadinho
+      if (b === '_eu' && m === 'POST') {
+        const body = await readBody(req, 2 * 1024);
+        const atual = lerStatus(isAdmin ? TIA : eu);
+        const status = body.status === undefined ? atual.status : String(body.status);
+        if (!STATUS.includes(status)) fail(400, 'Status inválido.');
+        let recado = body.recado === undefined ? atual.recado : String(body.recado).replace(/\s+/g, ' ').trim().slice(0, 80);
+        if (!isAdmin) recado = ocultarContato(recado);
+        db.prepare('INSERT INTO criancas_bp_status (chave, status, recado, atualizado) VALUES (?, ?, ?, ?) ON CONFLICT(chave) DO UPDATE SET status = excluded.status, recado = excluded.recado, atualizado = excluded.atualizado').run(isAdmin ? TIA : eu, status, recado, now());
+        return ok({ status, recado });
       }
       // conversa com um contato
       const chave = String(b);
@@ -442,13 +476,13 @@ export function createCriancas({ db, dataDir }) {
       const depois = Math.max(0, Number(url.searchParams.get('depois')) || 0);
       let msgs;
       if (isAdmin || !outro) msgs = conversaComTia(isAdmin ? outro : eu, depois);
-      else msgs = db.prepare('SELECT n, de, texto, chamar, criado_em FROM criancas_chat WHERE ((de = ? AND para = ?) OR (de = ? AND para = ?)) AND n > ? ORDER BY n DESC LIMIT 100').all(eu, outro, outro, eu, depois).reverse();
+      else msgs = db.prepare('SELECT n, de, texto, chamar, wink, criado_em FROM criancas_chat WHERE ((de = ? AND para = ?) OR (de = ? AND para = ?)) AND n > ? ORDER BY n DESC LIMIT 100').all(eu, outro, outro, eu, depois).reverse();
       // marca como lidas as que chegaram para mim
       if (isAdmin) { const q = admins.map(() => '?').join(','); db.prepare(`UPDATE criancas_chat SET lida = 1 WHERE de = ? AND lida = 0 AND para IN (${q})`).run(outro, ...admins); }
       else if (!outro) { const q = admins.map(() => '?').join(','); if (admins.length) db.prepare(`UPDATE criancas_chat SET lida = 1 WHERE para = ? AND lida = 0 AND de IN (${q})`).run(eu, ...admins); }
       else db.prepare('UPDATE criancas_chat SET lida = 1 WHERE de = ? AND para = ? AND lida = 0').run(outro, eu);
       const meu = x => isAdmin ? admins.includes(x.de) : x.de === eu;
-      return ok({ contato: outro ? { ...cartao(outro), online: visto(outro) } : tiaCartao(), mensagens: msgs.map(x => ({ n: x.n, meu: meu(x), texto: x.texto, chamar: Boolean(x.chamar), em: x.criado_em })) });
+      return ok({ contato: outro ? comStatus(cartao(outro), visto(outro)) : tiaCartao(), mensagens: msgs.map(x => ({ n: x.n, meu: meu(x), texto: x.texto, chamar: Boolean(x.chamar), wink: x.wink || null, em: x.criado_em })) });
     }
 
     // ---------- cidade ----------
@@ -472,6 +506,7 @@ export function createCriancas({ db, dataDir }) {
       const nivel = crianca ? crianca.nivel : Math.min(3, Math.max(1, Number(url.searchParams.get('nivel')) || 1));
       const q = sortearPergunta(crianca ? user.id : null, materia, nivel);
       if (!q) fail(404, 'Ainda não há perguntas aqui para a sua idade. A tia Mary vai colocar!');
+      if (q.acabou) fail(404, `Uau! Você já respondeu todas as ${q.total} perguntas daqui! 🏆 Escolha outro prédio.`);
       return ok({ pergunta: q });
     }
     if (a === 'responder' && m === 'POST') {
@@ -603,7 +638,7 @@ export function createCriancas({ db, dataDir }) {
         const msgs = conversaComTia(c, depois);
         if (ids.length) db.prepare(`UPDATE criancas_chat SET lida = 1 WHERE de = ? AND lida = 0 AND para IN (${ids.map(() => '?').join(',')})`).run(c, ...ids);
         return ok({ crianca: { id: c, nome: k.nome, usuario: k.usuario, avatar: k.avatar, foto: fotoUrl(k), online: Boolean(k.visto_em && Date.now() - Date.parse(k.visto_em) < 70e3) },
-          mensagens: msgs.map(x => ({ n: x.n, meu: ids.includes(x.de), texto: x.texto, chamar: Boolean(x.chamar), em: x.criado_em })) });
+          mensagens: msgs.map(x => ({ n: x.n, meu: ids.includes(x.de), texto: x.texto, chamar: Boolean(x.chamar), wink: x.wink || null, em: x.criado_em })) });
       }
       if (b === 'chat' && m === 'GET') {
         const itens = db.prepare('SELECT c.n, c.texto, c.original, c.chamar, c.criado_em, a.name AS de_nome, pa.usuario AS de_usuario, b.name AS para_nome, pb.usuario AS para_usuario FROM criancas_chat c JOIN users a ON a.id = c.de JOIN users b ON b.id = c.para LEFT JOIN criancas_perfis pa ON pa.user_id = c.de LEFT JOIN criancas_perfis pb ON pb.user_id = c.para ORDER BY c.n DESC LIMIT 300').all();

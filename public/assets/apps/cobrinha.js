@@ -26,7 +26,7 @@
           <button type="button" data-dir="dir" aria-label="Para a direita">▶</button>
           <button type="button" data-dir="baixo" aria-label="Para baixo">▼</button>
         </div>
-        <p class="cb2-ajuda">Setas ou W A S D · Espaço pausa · no celular, deslize na tela ou use o direcional</p>`;
+        <p class="cb2-ajuda">Setas ou W A S D · Espaço pausa · as bordas são passagens · no celular, deslize na tela ou use o direcional</p>`;
       const cv = c.querySelector('canvas'), g = cv.getContext('2d'), aviso = c.querySelector('[data-aviso]');
       const $p = c.querySelector('[data-pontos]'), $r = c.querySelector('[data-recorde]'), $pausa = c.querySelector('[data-pausa]');
       let cobra, dir, filaDir, comida, bonus, pontos, vel, estado = 'inicio', ult = 0, raf = 0, comeu = 0;
@@ -41,11 +41,12 @@
       }
       function mostrar(txt) { aviso.innerHTML = txt; aviso.hidden = !txt; }
       function virar(d) {
+        // qualquer seta começa o jogo (antes, a seta → era ignorada por ser a direção inicial); depois vale a direção escolhida
+        if (estado === 'inicio' || estado === 'fim') comecar();
         const ultima = filaDir.length ? filaDir[filaDir.length - 1] : dir;
         if (d[0] === -ultima[0] && d[1] === -ultima[1]) return; // não volta por cima do corpo
         if (d[0] === ultima[0] && d[1] === ultima[1]) return;
         if (filaDir.length < 3) filaDir.push(d);
-        if (estado === 'inicio' || estado === 'fim') comecar();
       }
       function comecar() { novo(); window.MarySons?.tocar('fase'); estado = 'jogando'; mostrar(''); $pausa.textContent = 'Pausar'; ult = performance.now(); }
       function pausar() {
@@ -62,8 +63,9 @@
       }
       function passo() {
         if (filaDir.length) dir = filaDir.shift();
-        const cab = [cobra[0][0] + dir[0], cobra[0][1] + dir[1]];
-        if (cab[0] < 0 || cab[1] < 0 || cab[0] >= COLS || cab[1] >= ROWS || cobra.some((s, i) => i < cobra.length - 1 && s[0] === cab[0] && s[1] === cab[1])) return fim();
+        // as bordas são passagens: sai por um lado e entra pelo lado oposto; só perde ao bater no próprio corpo
+        const cab = [(cobra[0][0] + dir[0] + COLS) % COLS, (cobra[0][1] + dir[1] + ROWS) % ROWS];
+        if (cobra.some((s, i) => i < cobra.length - 1 && s[0] === cab[0] && s[1] === cab[1])) return fim();
         cobra.unshift(cab);
         if (cab[0] === comida[0] && cab[1] === comida[1]) {
           pontos += 1; comeu += 1; window.MarySons?.tocar('comer'); comida = livre(); vel = Math.max(70, vel - 4);

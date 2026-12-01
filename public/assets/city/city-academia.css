@@ -1,0 +1,40 @@
+/* Academia MA RY · The Mary City (cores da marca: #FEFFC7 creme, #FB0790 rosa, #B03D9F roxo) */
+/* prédio no mapa (desenho próprio em SVG, sem imagem de terceiros) */
+.city-academia-spot{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 4px 6px #320020)}
+.city-academia-spot svg{width:100%;height:auto;display:block}
+.city-academia-spot:hover svg,.city-academia-spot:focus-visible svg{transform:translateY(-2px) scale(1.03);transition:transform .2s}
+.city-academia-badge{position:absolute;right:2%;top:-6px;min-width:26px;height:26px;padding:0 6px;display:grid;place-items:center;border:2px solid #FEFFC7;border-radius:13px;background:#B03D9F;color:#fff;font-weight:900;font-size:.85rem;box-shadow:0 2px 6px #3a0028}
+.city-academia-badge[hidden],.city-pill .aca-pill-n[hidden]{display:none}
+.city-pill .aca-pill-n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:.3rem;padding:0 5px;border-radius:10px;background:#B03D9F;color:#fff;font-size:.78em;font-weight:900}
+
+/* ficha de treino */
+.aca{position:absolute;inset:0;z-index:60;overflow:auto;color:#4d0f3d;background:linear-gradient(160deg,#FEFFC7 0,#ffe3f2 55%,#f6c3e0 100%);padding:1rem clamp(.8rem,3vw,2rem) 2rem}
+.aca[hidden]{display:none}
+.aca-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.aca-placa{display:flex;align-items:center;gap:.7rem;padding:.55rem 1.2rem;border-radius:14px;background:#B03D9F;color:#FEFFC7;box-shadow:0 4px 0 #6d1254,0 0 0 3px #FB0790}
+.aca-placa>span{font-size:2rem}
+.aca-placa h1{margin:0;font-size:clamp(1.3rem,3vw,2rem);letter-spacing:.06em;text-transform:uppercase}
+.aca-placa p{margin:0;font-weight:700;color:#fff}
+.aca-sobre{max-width:90ch;margin:.7rem 0}
+.aca-resumo{margin:0 0 .7rem;font-size:1.05rem}
+.aca-resumo b{display:inline-grid;place-items:center;min-width:30px;padding:.1rem .45rem;border-radius:8px;background:#FB0790;color:#fff}
+.aca-ficha{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;align-items:start}
+.aca-aparelho{border:3px solid #B03D9F;border-radius:14px;background:#fff;box-shadow:0 4px 0 #B03D9F55;overflow:hidden}
+.aca-aparelho h2{display:grid;grid-template-columns:auto 1fr auto;gap:.1rem .45rem;align-items:center;margin:0;padding:.6rem .8rem;background:#FB0790;color:#fff;font-size:1.05rem}
+.aca-aparelho h2 b{min-width:28px;padding:.1rem .4rem;border-radius:8px;background:#FEFFC7;color:#6d1254;text-align:center}
+.aca-aparelho h2 small{grid-column:1/-1;font-size:.78rem;font-weight:400;color:#ffe3f2}
+.aca-aparelho ul{list-style:none;margin:0;padding:.3rem .6rem .6rem}
+.aca-item{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem .2rem;border-bottom:1px dashed #f0b3d6}
+.aca-item:last-child{border-bottom:0}
+.aca-item div{flex:1;display:grid;gap:.15rem;min-width:0}
+.aca-item small{color:#7d2a6a;overflow-wrap:anywhere}
+.aca-prazo{justify-self:start;padding:.05rem .45rem;border-radius:6px;background:#FEFFC7;border:1px solid #B03D9F;font-size:.75rem;font-weight:700}
+.aca-item.atrasada .aca-prazo{background:#FB0790;color:#fff;border-color:#FB0790}
+.aca-btn{flex:none;min-height:38px;padding:.35rem .9rem;border:2px solid #B03D9F;border-radius:999px;background:#FEFFC7;color:#6d1254;font-weight:900}
+.aca-btn:hover{background:#FB0790;color:#fff;border-color:#FB0790}
+.aca-so-cliente{flex:none;font-size:.75rem;color:#7d2a6a}
+.aca-vazio{padding:2rem 1rem;text-align:center;border:2px dashed #B03D9F;border-radius:12px;background:#ffffff99}
+.aca-fim{font-size:1.3rem;font-weight:900;color:#B03D9F}
+.aca-aviso{position:fixed;left:50%;top:1rem;transform:translateX(-50%);z-index:70;max-width:min(90vw,560px);padding:.7rem 1rem;border:2px solid #FEFFC7;border-radius:12px;background:#B03D9F;color:#fff;font-weight:700;box-shadow:0 6px 20px #2a0c2c}
+.aca-aviso[hidden]{display:none}
+@media (max-width:560px){.aca-ficha{grid-template-columns:1fr}.aca-item{flex-direction:column;align-items:stretch}}

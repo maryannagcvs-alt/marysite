@@ -70,7 +70,7 @@ img,video{max-width:100%}
 
 /* ===== Área do Cliente (XP) no celular ===== */
 @media (max-width:760px){
-  .client-os .xp-desktop-icons{top:auto;bottom:58px;left:0;right:0;width:auto;display:flex!important;flex-wrap:wrap;justify-content:center;gap:2px;padding:4px;overflow:visible;background:#0003}
+  .client-os .xp-desktop-icons{top:auto;bottom:118px;/* deixa livre a faixa de baixo para a pasta e o botão do player */left:0;right:0;width:auto;display:flex!important;flex-wrap:wrap;justify-content:center;gap:2px;padding:4px;overflow:visible;background:#0003}
   .client-os .xp-shortcut{touch-action:none;-webkit-user-select:none;user-select:none}
   .client-os .xp-shortcut{width:74px!important;flex:none}
   .client-os .xp-shortcut .xp-desk-ico{width:36px;height:36px}

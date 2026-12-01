@@ -681,3 +681,48 @@ O lugar onde o cliente **avalia e aprova os materiais que a MA RY produziu**. Pe
 **Testado no navegador** como cliente de teste (cliente1, "Loja Teste 1"): a cidade abre, o selo mostra 3, o Cinema abre pelo prédio e pelo botão, Aprovado (clique), Solicitar ajuste (sem texto pede o comentário; com texto grava) e Amei! (tecla ↑) gravam, e as sessões Em cartaz e De volta à produção mostram o resultado. O navegador embutido não abre `127.0.0.1`; o teste foi em `cinema.localhost:3011` (servidor próprio na porta 3011, mesmo `data-dev`), que também tem cookies separados de `localhost`, então a sessão da fundadora não foi tocada. **Dados de teste deixados em `data-dev`** no projeto "Loja Teste 1": 3 entregas com nome começando por `TESTE-cinema-` (feitas com cenários da própria cidade) e 2 conteúdos do calendário com título "TESTE Cinema · …".
 
 **Pendências:** a posição do prédio é fixa no código (o editor do mapa não move o Cinema); vídeo real não foi testado (só imagem); celular estreito não foi conferido no navegador (o CSS empilha a bilheteria abaixo de 760 px).
+
+### Caça aos Diamantes: todas as fases testadas e dificuldade crescente (28/11/2026)
+
+- **Teste automático** `test/aventura.test.js` gera as 12 fases e confere que cada uma é passável: buracos de no máximo 140 px (ou com plataforma móvel encostada nas duas beiras e com pelo menos 70 px), toda plataforma no ar alcançável pelo pulo (95 px), por outra plataforma ou por uma mola, fogo com chão para pousar dos dois lados e sem fogos colados, inimigos andando só em chão firme, coração e checkpoints no chão e 4 balões nas fases de Missões. Também confere que a dificuldade sobe: cada cliente é mais difícil que o anterior, inimigos mais rápidos a cada fase e as 4 últimas fases com pelo menos 2,6 vezes mais perigo que as 4 primeiras. `aventura.js` expõe `window.MaryAventuraNivel` só para esse teste.
+- **Curva nova** (`nivel()` em `aventura.js`): as fases 1 a 3 continuam tranquilas. Da 4 em diante, os inimigos ficam mais rápidos, entram mais plataformas móveis (menores e mais rápidas) e o chão fica mais comprido e mais cheio de obstáculos (2 por chão médio a partir da fase 6 e 3 por chão comprido a partir da 7). Trolls pulam mais vezes, drones sobem e descem mais, aparece inimigo embaixo das plataformas a partir da fase 8, os checkpoints ficam mais espaçados e nas fases 10 a 12 há um coração só. Perigo por trecho: 0,8 na fase 1 até 3,4 na fase 12 (antes ia de 0,8 a 2,0, com altos e baixos).
+- As 12 fases abriram no navegador sem erro.
+
+
+### 29.1 Fotos dos personagens de anime (28/11/2026)
+A fundadora informou que tem licença para usar as imagens dos personagens. O Milhão e a Forca já estão prontos para mostrá-las:
+- Pasta: `public/assets/animes/`, com os arquivos `naruto.webp`, `hamtaro.webp`, `sakura.webp` (Sakura Card Captors) e `shinobu.webp`.
+- **Milhão (tema Animes):** a foto entra no selo redondo ao lado da pergunta (🍥 Naruto, 🐹 Hamtaro, 🌸 Sakura, 🦋 Shinobu/Demon Slayer). A pergunta da Sakura Haruno usa o selo do Naruto.
+- **Forca (tema Animes):** a foto aparece ao lado da dica nas categorias Naruto, Hamtaro, Sakura Card Captors e Demon Slayer.
+- Sem o arquivo, o jogo continua igual (emoji no Milhão, nada na Forca). Testado com uma imagem provisória da marca no lugar do Naruto, depois apagada.
+- **Pendente:** receber os arquivos da fundadora (de preferência quadrados, rosto centralizado). Cada um vira `.webp` com o nome acima.
+- **Recebidas e instaladas (28/11/2026):** a fundadora mandou as 4 imagens (licenciadas). Recortadas no rosto, 256×256, `.webp` em `public/assets/animes/` (naruto, shinobu, hamtaro, sakura). O Hamtaro tinha fundo preto, removido com `scripts/remover-fundo-escuro.js`. Conferido no Milhão (tema Animes).
+
+## 31. Academia MA RY na The Mary City (28/11/2026)
+
+Pergunta do lugar: **"O que eu preciso fazer?"** (tarefas e responsabilidades do cliente). É uma "ficha de treino" que **junta o que já está pendente com o cliente** em outros módulos e leva, com um botão, até o lugar de resolver. Não tem banco próprio e não inventa nada: se não há pendência, mostra "Treino em dia!".
+
+**O que entra (cada grupo só aparece se tiver item):**
+
+| Grupo | De onde vem | Botão leva para |
+|---|---|---|
+| Aprovar materiais | Pré-estreias do Cinema (entregas liberadas sem decisão) | Cinema |
+| Responder a MA RY | Pedidos de complemento abertos na cidade (`city_requests`); interpretações da Nany aguardando "É isso"; mensagens da Mary não lidas; alinhamento publicado e não confirmado | O local/pergunta na cidade; a ajuda da Nany; "Fale com a Mary"; o projeto |
+| Briefing na cidade | Próximo local do briefing (o mesmo de "Próximo local") com respostas feitas/necessárias | O local, na pergunta onde parou |
+| Tarefas do projeto | Tarefas do quadro com **Responsável: cliente** que não estão em "Concluído" (ordem de prazo; atrasadas em rosa) | **Marcar como feita** (aqui mesmo) |
+| Documentos | Central Jurídica: documentos do titular "Aguardando aceite" ou "Assinatura pendente" | Documentos e Autorizações |
+| Pagamentos | Financeiro: contas a receber do titular sem `pago_em` (com valor, vencimento e "Atrasado") | Meu Arquivo |
+
+**Responsável nas tarefas (acréscimo no quadro):** ao criar uma tarefa, a administradora escolhe "Responsável: Cliente (aparece na Academia) / MA RY / Sem definir"; em cada cartão há um seletor para trocar (ação `task_responsavel`, só admin). Tarefas antigas ficam "sem definir" e não aparecem na Academia até a Mary marcar. O cliente vê "Responsável: você" no quadro. **Marcar como feita** (ação `task_feita`, só o cliente e só em tarefa dele) move a tarefa para "Concluído", registra no histórico do projeto e avisa a MA RY ("Tarefa concluída pelo cliente"). A administradora vê a Academia como o cliente vê, sem poder marcar.
+
+**Na cidade:** prédio próprio em SVG (fachada com halteres e letreiro "ACADEMIA"), no canteiro entre a praça e a Agência (`ACADEMIA_POS` em `public/assets/city/city.js`), com selo roxo contando as pendências, e botão "🏋️ Academia" no topo da cidade. Fora da jornada do briefing (não entra no passaporte nem no progresso). Aprovar no Cinema atualiza o selo da Academia.
+
+**Abrir programas do desktop a partir da cidade (cliente):** mensagem nova `mary-city-academia` em `views/painel.html`, com lista fechada de destinos (`solicitacoes` = Fale com a Mary, `documentos` = Documentos e Autorizações, `arquivo` = Meu Arquivo). Minimiza a cidade e abre o programa.
+
+**Arquivos:** `src/academia.js` (rota `GET /api/academia/:projeto`, só leitura, `requireProject`), ligado em `server.js`; `public/assets/city/city-academia.js` + `.css`; acréscimos em `public/assets/city/city.js`, `src/city.js` (CSS na página), `src/projects.js` (`responsavel`, `task_responsavel`, `task_feita`), `src/negocios.js` (aviso para a MA RY) e `views/painel.html` (seletor de responsável e mensagem da cidade).
+
+**Testes:** `test/academia.test.js` (5): só pendências reais (entrega sem aprovação interna, tarefa da MA RY, tarefa concluída e conta paga não aparecem); projeto vazio não inventa nada; outro cliente 404; administradora vê mas não marca; cliente marca só a própria tarefa (repetir dá 409); responsável definido pela administradora. `npm test`: 197 passando. Build refeito.
+
+**Testado no navegador** (em `cinema.localhost:3011`, mesmo `data-dev`, cookies separados de `localhost`): como administradora de teste, criei uma tarefa "TESTE Academia · Enviar 5 fotos da loja" com responsável cliente no projeto "Loja Teste 1" e troquei o responsável pelo seletor do quadro; como cliente1, a cidade mostrou o selo 4, a Academia abriu pelo prédio com Briefing, a tarefa e 2 pagamentos de teste já existentes; "Marcar como feita" tirou a tarefa (ficou 3), "Ir até lá" abriu a Prefeitura na pergunta onde ela parou e "Ver no Meu Arquivo" minimizou a cidade e abriu o Meu Arquivo.
+
+**Ainda não feito / pendências:** Documentos e mensagens não lidas não foram testados no navegador (a cliente de teste não tinha nenhum), só pelo código. "Ver no Meu Arquivo" abre o Meu Arquivo, não direto na pasta do financeiro. A posição do prédio é fixa no código. A **Escola** ("Como eu devo fazer?") e a **Copiadora** ("O que posso utilizar?") continuam por fazer: a Escola precisa de um fluxo novo (o cliente envia o que produziu e a MA RY revisa) e de conteúdo de orientação escrito pela fundadora.

@@ -1,8 +1,8 @@
 // Labirinto Viral (Agência MA RY): pegue as curtidas ❤️ do labirinto e fuja do Spam, Bot, Hater e Fake.
 // Os ícones 📷 📱 ✉️ 📶 dão alguns segundos de "bloquear": aí dá para mandar os chatos de volta para o centro.
-// Controles: setas ou W A S D (deslizar o dedo no celular). P ou Esc pausa.
+// Controles: setas ou W A S D (deslizar o dedo no celular). P ou Esc pausa. Ao perder, dá para continuar da fase alcançada.
 (function () {
-  if (!document.querySelector('link[href^="/assets/apps/aventura.css"]')) { const L = document.createElement('link'); L.rel = 'stylesheet'; L.href = '/assets/apps/aventura.css?v=1'; document.head.append(L); }
+  if (!document.querySelector('link[href^="/assets/apps/aventura.css"]')) { const L = document.createElement('link'); L.rel = 'stylesheet'; L.href = '/assets/apps/aventura.css?v=3'; document.head.append(L); }
   const MAPA = [
     '###################',
     '#1.......#.......2#',
@@ -24,7 +24,24 @@
   const PODERES = { 1: '📷', 2: '📱', 3: '✉️', 4: '📶' };
   const CHATOS = [['SPAM', '#8b8f9c'], ['BOT', '#4a6fd1'], ['HATER', '#e2512f'], ['FAKE', '#8a4fd1']];
   const DIRS = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] };
-  const RECORDE = 'mary-labirinto-recorde';
+  const RECORDE = 'mary-labirinto-recorde', FASE_SALVA = 'mary-labirinto-fase';
+  // Conserto de 30/11 ("não consigo acabar a primeira fase"): os 4 chatos perseguiam sem parar desde o começo, quase tão
+  // rápidos quanto a Mary, e ela só podia dar meia-volta no meio do corredor. Agora: os chatos alternam "dispersar" (cada um
+  // vai para o seu canto) e "perseguir"; ficam mais lentos nas primeiras fases e aceleram aos poucos; saem de casa com mais
+  // intervalo; a Mary dá meia-volta na hora; cada fase vencida dá +1 vida (até 5) e dá para continuar da fase alcançada.
+  const CANTOS = [[17, 1], [1, 1], [1, 13], [17, 13]];
+  const casaDe = i => (i === 3 ? { x: 9, y: 8 } : { x: 8 + i, y: 9 }); // o 4º chato começava dentro da parede (8,8)
+  const saida = (fase, i) => Math.max(40, 110 - fase * 10) + i * Math.max(90, 210 - fase * 20);
+  const velChato = fase => Math.min(.98, .74 + fase * .04); // × velocidade base (a Mary anda a 1,1×)
+  // segundos de [dispersar, perseguir] em 4 ciclos; depois só perseguem
+  const ciclos = fase => [[Math.max(2, 7 - fase), 12 + fase * 3]].flatMap(c => [c, c, c, c]);
+  // quem persegue de verdade em cada fase (os outros passeiam): fase 1 = só o Spam, fase 2 = + Hater (que desiste quando
+  // chega perto), fase 3 = + Bot (o que tenta cercar pela frente), fase 4 em diante = os 4. Nas primeiras fases eles também
+  // erram mais o caminho.
+  const perseguem = fase => [0, 2, 1, 3].slice(0, Math.min(4, fase));
+  const errar = fase => Math.max(.12, .4 - fase * .07);
+  const faseSalva = () => { try { return Math.max(1, Number(localStorage.getItem(FASE_SALVA)) || 1); } catch { return 1; } };
+  window.MaryLabirintoRegras = { velChato, ciclos, saida, perseguem, errar }; // usados pelo teste automático (test/labirinto.test.js)
   let parar = () => {};
 
   // ---------- Sons próprios (gerados aqui, sem arquivo): abertura, comer curtida, pegar ícone, bloquear chato e perder vida ----------
@@ -84,8 +101,9 @@
         parar();
         c.innerHTML = `<div class="av-menu"><h3>👾 Labirinto Viral</h3>${A.fala('nena', 'Pegue todas as curtidas ❤️ e fuja dos chatos! Os ícones 📷📱✉️📶 deixam você bloquear eles por uns segundos.')}
           <p class="lb-teclas"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> ou <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · <kbd>P</kbd> pausa</p>
-          <p>Recorde: <b>${recorde().toLocaleString('pt-BR')}</b></p><button type="button" class="ag-btn" data-ir>Jogar (Enter)</button></div>`;
+          <p>Recorde: <b>${recorde().toLocaleString('pt-BR')}</b></p><div class="ag-acoes"><button type="button" class="ag-btn" data-ir>Jogar (Enter)</button>${faseSalva() > 1 ? `<button type="button" class="ag-btn2" data-cont>Continuar da fase ${faseSalva()}</button>` : ''}</div></div>`;
         const b = c.querySelector('[data-ir]'); b.addEventListener('click', () => jogar(1, 0, 3)); b.focus({ preventScroll: true });
+        c.querySelector('[data-cont]')?.addEventListener('click', () => jogar(faseSalva(), 0, 3));
       }
 
       function jogar(fase, pontosIni, vidasIni) {
@@ -99,12 +117,18 @@
         let pontos = pontosIni, vidas = vidasIni, poder = 0, combo = 0, pausa = false, fim = false, t = 0, raf = 0, acum = 0, ultimo = performance.now(), pronto = 90;
         const velBase = 0.085 + (fase - 1) * 0.01;
         const P = { x: 9, y: 13, dir: [0, 0], quer: [-1, 0] };
-        const inimigos = CHATOS.map(([nome, cor], i) => ({ nome, cor, x: 8 + (i % 3), y: i === 3 ? 8 : 9, dir: [0, -1], sai: 60 + i * 150, casa: true, i }));
+        const inimigos = CHATOS.map(([nome, cor], i) => ({ nome, cor, ...casaDe(i), dir: [0, -1], sai: saida(fase, i), casa: true, i }));
+        if (fase > faseSalva()) { try { localStorage.setItem(FASE_SALVA, String(fase)); } catch {} }
+        let modoT = 0;
+        window.MaryLabirintoEstado = () => ({ P, grade, inimigos, curtidas, vidas, fase, poder, fim }); // só leitura, para o teste automático
+        const dispersando = () => { let s2 = modoT / 60; for (const [d, p] of ciclos(fase)) { if (s2 < d) return true; s2 -= d + p; if (s2 < 0) return false; } return false; };
         const flut = [];
         const centro = e => Math.abs(e.x - Math.round(e.x)) < 0.01 && Math.abs(e.y - Math.round(e.y)) < 0.01;
         const pode = (x, y, d, chato) => { const nx = Math.round(x) + d[0], ny = Math.round(y) + d[1]; if (!chato && grade[ny]?.[(nx + COLS) % COLS] === ' ' && ny >= 8 && ny <= 9 && nx >= 8 && nx <= 10) return false; return !parede(nx, ny); };
         function mover(e, vel, chato) {
           let resto = vel;
+          // meia-volta na hora, sem esperar chegar no meio da casinha
+          if (!chato && (e.dir[0] || e.dir[1]) && e.quer[0] === -e.dir[0] && e.quer[1] === -e.dir[1]) e.dir = e.quer;
           while (resto > 0) {
             if (centro(e)) {
               e.x = Math.round(e.x); e.y = Math.round(e.y);
@@ -124,8 +148,8 @@
           const opcoes = [[0, -1], [-1, 0], [0, 1], [1, 0]].filter(d => !(d[0] === -e.dir[0] && d[1] === -e.dir[1]) && pode(e.x, e.y, d, true) && !(e.y + d[1] >= 8 && e.y + d[1] <= 9 && e.x + d[0] >= 8 && e.x + d[0] <= 10));
           if (!opcoes.length) { e.dir = [-e.dir[0], -e.dir[1]]; return; }
           // persegue (cada um com um "jeito"), foge quando você está com poder
-          const alvo = poder ? [e.x * 2 - P.x, e.y * 2 - P.y] : e.i === 0 ? [P.x, P.y] : e.i === 1 ? [P.x + P.dir[0] * 4, P.y + P.dir[1] * 4] : e.i === 2 ? (Math.hypot(e.x - P.x, e.y - P.y) > 6 ? [P.x, P.y] : [1, 13]) : [P.x - P.dir[0] * 2, P.y + 2];
-          if (Math.random() < (poder ? .3 : .12)) { e.dir = opcoes[Math.floor(Math.random() * opcoes.length)]; return; }
+          const alvo = poder ? [e.x * 2 - P.x, e.y * 2 - P.y] : dispersando() ? CANTOS[e.i] : e.i === 0 ? [P.x, P.y] : e.i === 1 ? [P.x + P.dir[0] * 4, P.y + P.dir[1] * 4] : e.i === 2 ? (Math.hypot(e.x - P.x, e.y - P.y) > 6 ? [P.x, P.y] : [1, 13]) : [P.x - P.dir[0] * 2, P.y + 2];
+          if (Math.random() < (poder ? .3 : errar(fase)) || (!poder && !dispersando() && !perseguem(fase).includes(e.i))) { e.dir = opcoes[Math.floor(Math.random() * opcoes.length)]; return; }
           e.dir = opcoes.reduce((a, d) => Math.hypot(e.x + d[0] - alvo[0], e.y + d[1] - alvo[1]) < Math.hypot(e.x + a[0] - alvo[0], e.y + a[1] - alvo[1]) ? d : a);
         }
 
@@ -158,16 +182,18 @@
         }
         function acabou(venceu) {
           fim = true; parar();
-          if (venceu) { evento('agencia_labirinto'); return setTimeout(() => jogar(fase + 1, pontos + 500, vidas), 900); }
+          if (venceu) { evento?.('agencia_labirinto'); return setTimeout(() => jogar(fase + 1, pontos + 500, Math.min(5, vidas + 1)), 900); }
           const novo = pontos > recorde(); if (novo) { try { localStorage.setItem(RECORDE, String(pontos)); } catch {} }
           const p = A.ler(); p.seguidores += Math.round(pontos / 10); A.gravar(p);
           ov.hidden = false;
-          ov.innerHTML = `<div class="av-painel av-fim"><h3>💔 Os chatos te pegaram!</h3><p class="av-stats">⭐ ${pontos.toLocaleString('pt-BR')} pontos · fase ${fase}${novo ? ' · 🌟 novo recorde!' : ''}</p><p>+${Math.round(pontos / 10)} seguidores para a agência</p><div class="ag-acoes"><button type="button" class="ag-btn" data-a="n">Jogar de novo</button><button type="button" class="ag-btn2" data-a="s">Sair</button></div></div>`;
-          ov.querySelector('[data-a=n]').addEventListener('click', () => jogar(1, 0, 3)); ov.querySelector('[data-a=s]').addEventListener('click', inicio); ov.querySelector('[data-a=n]').focus();
+          ov.innerHTML = `<div class="av-painel av-fim"><h3>💔 Os chatos te pegaram!</h3><p class="av-stats">⭐ ${pontos.toLocaleString('pt-BR')} pontos · fase ${fase}${novo ? ' · 🌟 novo recorde!' : ''}</p><p>+${Math.round(pontos / 10)} seguidores para a agência</p><div class="ag-acoes">${fase > 1 ? `<button type="button" class="ag-btn" data-a="f">Continuar da fase ${fase}</button>` : ''}<button type="button" class="ag-btn${fase > 1 ? '2' : ''}" data-a="n">${fase > 1 ? 'Começar da fase 1' : 'Jogar de novo'}</button><button type="button" class="ag-btn2" data-a="s">Sair</button></div></div>`;
+          ov.querySelector('[data-a=f]')?.addEventListener('click', () => jogar(fase, 0, 3));
+          ov.querySelector('[data-a=n]').addEventListener('click', () => jogar(1, 0, 3)); ov.querySelector('[data-a=s]').addEventListener('click', inicio); ov.querySelector('.ag-btn').focus();
         }
         function passo() {
           t += 1 / 60;
           if (pronto > 0) { pronto--; return; }
+          modoT++;
           mover(P, velBase * 1.1, false);
           // pegar curtidas e poderes
           const cx = Math.round(P.x), cy = Math.round(P.y), ch = grade[cy]?.[cx];
@@ -179,10 +205,10 @@
           if (poder > 0) poder--;
           for (const e of inimigos) {
             if (e.sai > 0) { e.sai--; continue; }
-            mover(e, poder && !e.casa ? velBase * .55 : velBase * (e.casa ? .6 : .95 + fase * .02), true);
+            mover(e, poder && !e.casa ? velBase * .55 : velBase * (e.casa ? .6 : velChato(fase)), true);
             if (Math.hypot(e.x - P.x, e.y - P.y) < .65) {
               if (poder && !e.casa) { combo++; const ganho = 200 * combo; pontos += ganho; SOM.bloqueio(); flut.push({ x: e.x, y: e.y, txt: e.nome + ' bloqueado! +' + ganho, v: 70 }); Object.assign(e, { x: 9, y: 9, dir: [0, -1], casa: true, sai: 120 }); }
-              else if (!poder) { vidas--; SOM.morte(); flut.push({ x: P.x, y: P.y, txt: '-1 ❤️', v: 60 }); if (vidas <= 0) return acabou(false); Object.assign(P, { x: 9, y: 13, dir: [0, 0], quer: [-1, 0] }); inimigos.forEach((e2, i) => Object.assign(e2, { x: 8 + (i % 3), y: i === 3 ? 8 : 9, dir: [0, -1], sai: 60 + i * 120, casa: true })); pronto = 70; poder = 0; return; }
+              else if (!poder) { vidas--; SOM.morte(); flut.push({ x: P.x, y: P.y, txt: '-1 ❤️', v: 60 }); if (vidas <= 0) return acabou(false); Object.assign(P, { x: 9, y: 13, dir: [0, 0], quer: [-1, 0] }); inimigos.forEach((e2, i) => Object.assign(e2, { ...casaDe(i), dir: [0, -1], sai: saida(fase, i), casa: true })); pronto = 70; poder = 0; modoT = 0; return; }
             }
           }
           for (const f of flut) f.v--; for (let k = flut.length - 1; k >= 0; k--) if (flut[k].v <= 0) flut.splice(k, 1);

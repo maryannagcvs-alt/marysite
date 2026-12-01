@@ -14,6 +14,12 @@ import { createAsaas } from './asaas.js';
 import { createProjetosOs } from './mary-os-projetos.js';
 import { createEstudioOs } from './mary-os-estudio.js';
 import { createDevOs } from './mary-os-dev.js';
+import { createAutomacoesOs } from './mary-os-automacoes.js';
+import { createResultadosOs } from './mary-os-resultados.js';
+import { createInteligenciaOs } from './mary-os-inteligencia.js';
+import { createAcoesOs } from './mary-os-acoes.js';
+import { dossieCliente } from './mary-os-dossie.js';
+import { mesa } from './mary-os-mesa.js';
 
 const str = (v, max) => String(v ?? '').trim().slice(0, max);
 const cents = v => { const n = Math.round(Number(String(v ?? '').replace(/\./g, '').replace(',', '.')) * 100); return Number.isFinite(n) && n >= 0 ? n : 0; };
@@ -37,28 +43,30 @@ const NOTAS = ['', 'boa', 'regular', 'atenção'];
 // Departamentos do documento "MA RY OS — Central de Administração". `fase` segue o roadmap; `abrir` leva ao app que já existe.
 export const DEPARTAMENTOS = [
   { id: 'visao', nome: 'Visão geral', icone: '🏛️', fase: 1, pronto: true },
+  { id: 'mesa', nome: 'Minha Mesa', icone: '🗃️', fase: 1, pronto: true },
   { id: 'clientes', nome: 'Clientes', icone: '👥', fase: 1, pronto: true },
   { id: 'servicos', nome: 'Serviços e produtos', icone: '🧾', fase: 1, pronto: true },
   { id: 'comercial', nome: 'Comercial', icone: '🤝', fase: 2, pronto: true },
-  { id: 'inteligencia', nome: 'Inteligência', icone: '🧠', fase: 2, nota: 'Os briefings da City já aparecem na ficha 360° de cada cliente.' },
+  { id: 'inteligencia', nome: 'Inteligência', icone: '🧠', fase: 2, pronto: true },
+  { id: 'acoes', nome: 'Ações estratégicas', icone: '🎯', fase: 2, pronto: true },
   { id: 'marketing', nome: 'Marketing', icone: '📣', fase: 3, abrir: { app: 'insta' } },
   { id: 'calendario', nome: 'Calendário editorial', icone: '🗓️', fase: 3, pronto: true },
   { id: 'projetos', nome: 'Projetos e tarefas', icone: '🗂️', fase: 3, pronto: true },
   { id: 'estudio', nome: 'Estúdio criativo', icone: '🎨', fase: 3, pronto: true },
   { id: 'desenvolvimento', nome: 'Desenvolvimento', icone: '💻', fase: 4, pronto: true },
-  { id: 'automacoes', nome: 'Automações', icone: '⚙️', fase: 4 },
+  { id: 'automacoes', nome: 'Automações', icone: '⚙️', fase: 4, pronto: true },
   { id: 'agentes', nome: 'Agentes de IA', icone: '🤖', fase: 5, abrir: { janela: 'tarefas' } },
   { id: 'financeiro', nome: 'Financeiro', icone: '💰', fase: 2, pronto: true },
   { id: 'documentos', nome: 'Documentos', icone: '📁', fase: 1, abrir: { janela: 'arquivo' } },
   { id: 'atendimento', nome: 'Atendimento', icone: '💬', fase: 3, pronto: true },
-  { id: 'resultados', nome: 'Resultados', icone: '📈', fase: 5 },
+  { id: 'resultados', nome: 'Resultados', icone: '📈', fase: 5, pronto: true },
   { id: 'universo', nome: 'Universo MA RY', icone: '✨', fase: 6, abrir: { janela: 'winks' } },
   { id: 'conhecimento', nome: 'Conhecimento', icone: '📚', fase: 5, abrir: { janela: 'conhecimento' } },
   { id: 'seguranca', nome: 'Segurança', icone: '🔒', fase: 1, nota: 'Acesso só da administradora, checado no servidor. Sessões abertas: menu Iniciar › Segurança da conta.' },
   { id: 'configuracoes', nome: 'Configurações', icone: '🛠️', fase: 1, pronto: true },
 ];
 
-export function createMaryOs(db, { coord, asaasFetch, dataDir, checarSite } = {}) {
+export function createMaryOs(db, { coord, asaasFetch, dataDir, checarSite, gerarRecorrencias } = {}) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS os_perfil (
       user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, dados TEXT NOT NULL DEFAULT '{}', avaliacao TEXT NOT NULL DEFAULT '{}', atualizado TEXT NOT NULL);
@@ -79,7 +87,11 @@ export function createMaryOs(db, { coord, asaasFetch, dataDir, checarSite } = {}
   const asaas = createAsaas(db, { fetchImpl: asaasFetch });
   const projOs = createProjetosOs(db);
   const estudioOs = createEstudioOs(db, { coord, dataDir });
-  const devOs = createDevOs(db, { coord, ...(checarSite ? { checarSite } : {}) });
+  const devOs = createDevOs(db, { coord, gerarRecorrencias, ...(checarSite ? { checarSite } : {}) });
+  const autoOs = createAutomacoesOs(db, { coord, devOs, finOs, atendOs, agendar: true });
+  const resOs = createResultadosOs(db);
+  const intelOs = createInteligenciaOs(db);
+  const acoesOs = createAcoesOs(db);
   const tem = t => Boolean(db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(t));
   const config = (k, d = '') => db.prepare('SELECT valor FROM os_config WHERE chave = ?').get(k)?.valor ?? d;
   const perfil = uid => { const r = db.prepare('SELECT dados, avaliacao FROM os_perfil WHERE user_id = ?').get(uid); return { dados: JSON.parse(r?.dados || '{}'), avaliacao: JSON.parse(r?.avaliacao || '{}') }; };
@@ -137,14 +149,31 @@ export function createMaryOs(db, { coord, asaasFetch, dataDir, checarSite } = {}
     const fin = tem('fin_lancamentos') ? db.prepare("SELECT COALESCE(SUM(CASE WHEN pago_em IS NOT NULL THEN valor END),0) recebido, COALESCE(SUM(CASE WHEN pago_em IS NULL AND vencimento < ? THEN valor END),0) vencido, COALESCE(SUM(CASE WHEN pago_em IS NULL AND vencimento >= ? THEN valor END),0) aVencer FROM fin_lancamentos WHERE tipo='receber' AND cliente_id = ?").get(hoje(), hoje(), uid) : {};
     const recorrencias = tem('fin_recorrencias') ? db.prepare('SELECT descricao, valor, dia_vencimento, inicio, fim, ativo FROM fin_recorrencias WHERE cliente_id = ? ORDER BY criado DESC').all(uid) : [];
     const leads = db.prepare('SELECT data FROM leads').all().map(r => { try { return JSON.parse(r.data); } catch { return {}; } })
-      .filter(l => l.contact && l.contact.toLowerCase().includes(u.email.toLowerCase())).map(l => ({ id: l.id, nome: l.name, empresa: l.business, etapa: l.stage, origem: l.source }));
+      .filter(l => l.cliente_id === uid).map(l => ({ id: l.id, nome: l.name, empresa: l.business, etapa: l.stage, origem: l.source }));
     return {
       cliente: { id: u.id, email: u.email, nome: ident?.nome || u.name || u.email, desde: u.created_at }, identificacao: ident,
       categorias: CATEGORIAS, dados: p.dados, avaliacao: p.avaliacao,
       marcas: db.prepare('SELECT id, tipo, nome, documento, segmento, cidade FROM os_marcas WHERE user_id = ? ORDER BY criado').all(uid),
       projetos: projetos.map(({ id, titulo, servicos, status, criado }) => ({ id, titulo, servicos, status, criado })), briefing, documentos: docs,
       financeiro: { ...fin, recorrencias }, leads,
+      dossie: dossieCliente(db, uid, u.email), // consolidado: só lê as entidades de cada departamento
     };
+  }
+
+  /** Integrações externas: só diz se existe configuração (nunca mostra chave). Sem credencial, nada é sincronizado nem simulado. */
+  function integracoes() {
+    const env = k => Boolean(process.env[k]);
+    const google = tem('integracoes') ? Boolean(db.prepare("SELECT 1 FROM integracoes WHERE nome = 'google'").get()) : false;
+    return [
+      { nome: 'Asaas (boleto e Pix)', estado: env('ASAAS_API_KEY') ? ((process.env.ASAAS_AMBIENTE || 'sandbox') === 'producao' ? 'ativa (produção)' : 'ativa (teste)') : 'pendente', falta: env('ASAAS_API_KEY') ? (env('ASAAS_WEBHOOK_TOKEN') ? '' : 'ASAAS_WEBHOOK_TOKEN (baixa automática)') : 'ASAAS_API_KEY, ASAAS_AMBIENTE e ASAAS_WEBHOOK_TOKEN no servidor', usa: 'Financeiro' },
+      { nome: 'IA das agentes (Anthropic)', estado: env('ANTHROPIC_API_KEY') ? 'chave configurada' : 'pendente (sem crédito)', falta: env('ANTHROPIC_API_KEY') ? '' : 'ANTHROPIC_API_KEY no servidor', usa: 'Nena, Nany, Nana e Mary' },
+      { nome: 'Google Agenda', estado: google ? 'conectada' : env('GOOGLE_CLIENT_ID') ? 'pronta para conectar' : 'pendente', falta: google ? '' : env('GOOGLE_CLIENT_ID') ? 'conectar pela Agenda (OAuth)' : 'GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET', usa: 'Nena (agendar), Nana' },
+      { nome: 'GIPHY', estado: env('GIPHY_KEY') ? 'chave configurada' : 'pendente', falta: env('GIPHY_KEY') ? '' : 'GIPHY_KEY', usa: 'Recados' },
+      { nome: 'Instagram (métricas)', estado: 'não implementada', falta: 'app aprovado na Meta + conexão OAuth da conta do cliente; até lá, importar CSV em Resultados', usa: 'Resultados' },
+      { nome: 'Meta Ads', estado: 'não implementada', falta: 'app na Meta com Marketing API + OAuth; até lá, importar CSV', usa: 'Resultados (tráfego pago)' },
+      { nome: 'Google Ads', estado: 'não implementada', falta: 'developer token + OAuth; até lá, importar CSV', usa: 'Resultados (tráfego pago)' },
+      { nome: 'Ferramentas de automação (n8n, Make, Zapier…)', estado: 'pronta', falta: 'gerar o token em cada automação', usa: 'Automações (registro de execuções)' },
+    ];
   }
 
   async function handle(ctx) {
@@ -157,6 +186,7 @@ export function createMaryOs(db, { coord, asaasFetch, dataDir, checarSite } = {}
     const post = req.method === 'POST';
 
     if (rota === 'visao' && !post) return ok(visao());
+    if (rota === 'mesa' && !post) return ok(mesa(db)); // só leitura; cada item aponta para o registro original
     if (rota === 'clientes' && !post) return ok({ items: listaClientes() });
     if (rota === 'cliente' && id && !sub && !post) return ok(ficha(id));
     if (rota === 'cliente' && id && sub === 'campo' && post) {
@@ -210,7 +240,7 @@ export function createMaryOs(db, { coord, asaasFetch, dataDir, checarSite } = {}
       audit(db, user.id, atual ? 'os_servico_editado' : 'os_servico_criado', nome);
       return ok({ ok: true });
     }
-    if (rota === 'config' && !post) return ok({ meta_mensal: Number(config('meta_mensal', '0')) || 0 });
+    if (rota === 'config' && !post) return ok({ meta_mensal: Number(config('meta_mensal', '0')) || 0, integracoes: integracoes() });
     if (rota === 'config' && post) {
       const b = await readBody(req);
       db.prepare('INSERT INTO os_config (chave, valor, atualizado) VALUES (?,?,?) ON CONFLICT(chave) DO UPDATE SET valor=excluded.valor, atualizado=excluded.atualizado').run('meta_mensal', String(cents(b.meta_mensal)), now());
@@ -225,7 +255,11 @@ export function createMaryOs(db, { coord, asaasFetch, dataDir, checarSite } = {}
     if (await projOs.handle(ctx, rota, id, sub) !== false) return;
     if (await estudioOs.handle(ctx, rota, id, sub) !== false) return;
     if (await devOs.handle(ctx, rota, id, sub) !== false) return;
+    if (await autoOs.handle(ctx, rota, id, sub) !== false) return;
+    if (await resOs.handle(ctx, rota, id, sub) !== false) return;
+    if (await intelOs.handle(ctx, rota, id, sub) !== false) return;
+    if (await acoesOs.handle(ctx, rota, id, sub) !== false) return;
     fail(404, 'Endereço não encontrado.');
   }
-  return { handle, visao, ficha, asaasWebhook: asaas.handleWebhook, asaasLink: asaas.linkPagamento };
+  return { handle, visao, ficha, asaasWebhook: asaas.handleWebhook, asaasLink: asaas.linkPagamento, automacaoWebhook: autoOs.webhook, resultadosCliente: resOs.handleCliente };
 }

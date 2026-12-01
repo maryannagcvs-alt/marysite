@@ -105,8 +105,25 @@ export function applyAction(db, user, p, body) {
     case 'task': {
       requireAdmin();
       const title = str(body.title, 140); if (!title) fail(400, 'Informe o título.');
-      d.tasks.push({ id: newId(), title, note: str(body.note, 800), due: date(body.due), lane: 0 });
+      const task = { id: newId(), title, note: str(body.note, 800), due: date(body.due), lane: 0 };
+      if (['cliente', 'mary'].includes(body.responsavel)) task.responsavel = body.responsavel; // Academia MA RY mostra as do cliente
+      d.tasks.push(task);
       log(d, actor, 'Tarefa criada: ' + title);
+      break;
+    }
+    case 'task_responsavel': { // Academia MA RY: de quem é a tarefa (cliente, MA RY ou sem definição)
+      requireAdmin();
+      const task = d.tasks.find(t => t.id === body.id); if (!task) fail(404, 'Tarefa não encontrada.');
+      if (['cliente', 'mary'].includes(body.responsavel)) task.responsavel = body.responsavel; else delete task.responsavel;
+      break;
+    }
+    case 'task_feita': { // o cliente conclui uma tarefa que é dele (vai para a última coluna do quadro)
+      requireClient();
+      const task = d.tasks.find(t => t.id === body.id && t.responsavel === 'cliente'); if (!task) fail(404, 'Tarefa não encontrada.');
+      if (task.lane === LANES - 1) fail(409, 'Esta tarefa já está concluída.');
+      task.lane = LANES - 1; task.feitaEm = now();
+      events.push({ type: 'tarefa_cliente_feita', name: task.title });
+      log(d, actor, 'Tarefa concluída pelo cliente: ' + task.title);
       break;
     }
     case 'move': {
@@ -254,7 +271,7 @@ export function addProjectFile(db, user, p, upload, fields) {
     // tipo de material (opcional) para o Cinema MA RY: reels, carrossel, stories, feed, legenda, campanha, identidade, site, grafico
     if (/^(reels|carrossel|stories|feed|legenda|campanha|identidade|site|grafico)$/.test(String(fields.material || ''))) entry.material = fields.material;
     else if (previous?.material) entry.material = previous.material;
-  } else entry.category = fields.category === 'logo' ? 'logo' : 'support';
+  } else { entry.category = fields.category === 'logo' ? 'logo' : 'support'; if (!admin && fields.revisao === '1') entry.revisao = true; } // revisao: material do cliente para a Escola avaliar
   d.files.push(entry);
   log(d, entry.by, (delivery ? 'Entrega publicada para revisão: ' : 'Arquivo enviado: ') + entry.name);
   saveProject(db, p.row.id, d);

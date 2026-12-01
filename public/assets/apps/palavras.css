@@ -76,3 +76,5 @@
 .sp-regras,.client-os .pl-capa .sp-regras{max-width:400px;margin:0;padding:6px 12px!important;border:2px dashed #feffc7!important;border-radius:10px!important;background:#a4086bcc!important;color:#fff!important;box-shadow:none!important;font-size:12px}
 .sp-regras summary,.client-os .pl-capa .sp-regras summary{color:#feffc7!important;background:none!important}
 .sp-regras p,.client-os .pl-capa .sp-regras p{margin:6px 0 0;padding:0;background:none;font-weight:400}
+/* Forca de Animes: foto do personagem (Naruto, Hamtaro, Sakura, Shinobu) ao lado da dica, quando o arquivo existe */
+.fc-foto{float:left;width:72px;height:72px;margin:0 10px 6px 0;border:3px solid #fb0790;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#fff;box-shadow:0 3px 0 #a4086b55}

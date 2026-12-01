@@ -206,3 +206,5 @@
 .client-os .xp-jogos-sub button:hover,.client-os .xp-jogos-sub button:focus-visible,.xpe-drop button:hover,.xpe-drop button:focus-visible{background:linear-gradient(#ffffff40,transparent 55%),var(--c)!important;color:#fff!important;outline:none}
 .xpe-menubar>.xpe-menu>button{border-radius:999px}
 .xpe-menubar>.xpe-menu>button:hover,.xpe-menubar>.xpe-menu>button[aria-expanded=true]{background:var(--xp-taskbar,#fb0790)!important;color:#fff!important}
+/* celular: os cantos de baixo têm o botão da Nena e o do player; a pasta fica no meio */
+@media (max-width:600px){.os-pasta{right:auto;left:calc(50% - 39px);z-index:3}}

@@ -113,6 +113,7 @@ export function createNegocios({ db, dataDir, coord }) {
         else notifyAdmins({ titulo: 'Nova mensagem de cliente', texto: title + ': ' + previa, janela: 'mensagens', projetoId: pid });
       }
       if (e.type === 'briefing_enviado') notifyAdmins({ titulo: 'Briefing enviado', texto: title, janela: 'projects', projetoId: pid });
+      if (e.type === 'tarefa_cliente_feita') notifyAdmins({ titulo: 'Tarefa concluída pelo cliente', texto: `${e.name} · ${title}`, janela: 'projects', projetoId: pid });
       if (e.type === 'alinhamento_confirmado') notifyAdmins({ titulo: 'Alinhamento confirmado pelo cliente', texto: title, janela: 'projects', projetoId: pid });
     }
   }
@@ -250,5 +251,5 @@ export function createNegocios({ db, dataDir, coord }) {
     return false;
   }
 
-  return { handle, onProjectEvents, notify, notifyAdmins, resumoFinanceiro };
+  return { handle, onProjectEvents, notify, notifyAdmins, resumoFinanceiro, gerarRecorrencias: generate };
 }

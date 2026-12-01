@@ -5,11 +5,21 @@
 // Todos os obstáculos são passáveis: pulo alcança ~100 px de altura e ~160 px de distância, e os níveis respeitam isso.
 // Controles: ← → ou A D (andar), ↑ W ou Espaço (pular), E ou Enter (missão), P ou Esc (pausa). Botões de toque no celular.
 (function () {
-  if (!document.querySelector('link[href^="/assets/apps/aventura.css"]')) { const L = document.createElement('link'); L.rel = 'stylesheet'; L.href = '/assets/apps/aventura.css?v=2'; document.head.append(L); }
+  if (!document.querySelector('link[href^="/assets/apps/aventura.css"]')) { const L = document.createElement('link'); L.rel = 'stylesheet'; L.href = '/assets/apps/aventura.css?v=3'; document.head.append(L); }
   const W = 640, H = 360, CHAO = 312, FIM_EXTRA = 220, PODER = 8 * 60, VIDAS_MAX = 5;
   const ICONES = ['📷', '📱', '✉️', '📶'];
   const INIMIGOS = [['SPAM', '#8b8f9c'], ['HATER', '#e2512f'], ['BOT', '#4a6fd1'], ['FAKE', '#8a4fd1']];
   const CORES_DIAMANTE = ['#ff4fa8', '#4fd6ff', '#a56cff', '#ffd84d'];
+  // Nível de dificuldade (pedido da Mary em 30/11: "tá sem nível de dificuldade"). As fases são as mesmas (o teste garante
+  // que todas são passáveis); o nível muda vidas, velocidade dos inimigos, duração do 💖 e a "ajuda na beirada"
+  // (quem chega um pouquinho abaixo da beira de um chão ou plataforma sobe nela em vez de escorregar para o buraco).
+  const NIVEIS = {
+    facil: { nome: 'Fácil', ico: '🌱', vidas: 5, vel: .7, poder: 1.5, coracaoVida: true, borda: 18, movel: .8 },
+    normal: { nome: 'Normal', ico: '⭐', vidas: 3, vel: 1, poder: 1, coracaoVida: true, borda: 12, movel: 1 },
+    dificil: { nome: 'Difícil', ico: '🔥', vidas: 3, vel: 1.25, poder: .75, coracaoVida: false, borda: 6, movel: 1 },
+  };
+  const CHAVE_NIVEL = 'mary-aventura-nivel';
+  const nivelAtual = () => { let n = null; try { n = localStorage.getItem(CHAVE_NIVEL); } catch {} return NIVEIS[n] ? n : document.body?.classList.contains('kid-body') ? 'facil' : 'normal'; };
   let parar = () => {};
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const mistura = (hex, alvo, k) => { const a = parseInt(hex.slice(1), 16), b = parseInt(alvo.slice(1), 16); const c = [16, 8, 0].map(s => Math.round(((a >> s) & 255) * (1 - k) + ((b >> s) & 255) * k)); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); };
@@ -47,21 +57,24 @@
     const fimAlvo = 2500 + d * 230;
     const chaoP = (x, w) => { const p = { x, y: CHAO, w, h: 80, chao: true }; plat.push(p); return p; };
     chaoP(-200, 700); let x = 500, ultimaBandeira = 0;
-    const velIni = 0.9 + d * 0.09;
+    // Curva de dificuldade (pedido da fundadora: "ir dificultando"): as fases 1–3 continuam tranquilas e, da 4 em diante,
+    // sobem inimigos mais rápidos, mais obstáculos por chão, chão mais curto, buracos maiores, plataformas móveis menores e
+    // mais rápidas, checkpoints mais espaçados e menos corações. Tudo continua passável (test/aventura.test.js confere).
+    const velIni = 0.9 + d * 0.12, duro = Math.max(0, d - 3); // duro: 0 nas fases 1–4, até 8 na fase 12
     while (x < fimAlvo) {
       // 1) o vão: buraco simples (pulável) ou vão largo com plataforma que vai e volta
-      if (d >= 2 && r() < .22 + d * .015) {
-        const gap = 190 + r() * 70, pw = 92;
-        plat.push({ x: x + 2, y: CHAO, w: pw, h: 14, movel: true, x0: x + 2, alcance: gap - pw - 4, vel: .55 + r() * .25 + d * .03, fase: r() * 6, dx: 0 });
+      if (d >= 2 && r() < .2 + d * .028) {
+        const gap = 190 + r() * (70 + duro * 4), pw = Math.max(72, 92 - duro * 2.5);
+        plat.push({ x: x + 2, y: CHAO, w: pw, h: 14, movel: true, x0: x + 2, alcance: gap - pw - 4, vel: .55 + r() * .25 + d * .05, fase: r() * 6, dx: 0 });
         for (let j = 0; j < 3; j++) dia.push({ x: x + gap * (j + 1) / 4, y: CHAO - 40 });
         x += gap;
       } else {
-        const gap = 70 + r() * Math.min(60, 24 + d * 4); // no máximo 130 px: o pulo cobre ~160 px
+        const gap = 70 + r() * Math.min(65, 24 + d * 5); // no máximo 135 px: o pulo cobre ~160 px
         for (let j = 0; j < 3; j++) dia.push({ x: x + gap * (j + 1) / 4, y: CHAO - 62 - (j === 1 ? 18 : 0) });
         x += gap;
       }
       // 2) o chão com um obstáculo
-      const w = 280 + r() * 300; chaoP(x, w);
+      const w = 280 + r() * 300 + duro * 15; chaoP(x, w);
       for (let dd = x + 46; dd < x + w - 40; dd += 66) dia.push({ x: dd, y: CHAO - 30 });
       // obstáculos: chão comprido ganha dois, cada um na sua metade (sempre com espaço para pousar entre eles)
       const ops = ['inimigo', 'inimigo', 'plataforma'];
@@ -69,16 +82,22 @@
       if (d >= 3) ops.push('drone', 'mola');
       if (d >= 4) ops.push('troll');
       if (d >= 6) ops.push('fogo', 'drone', 'troll');
-      const fatias = w > 400 && d >= 1 ? [[x, w / 2], [x + w / 2, w / 2]] : [[x, w]];
+      if (d >= 8) ops.push('troll', 'drone', 'fogo');
+      // a partir da fase 4, chão médio já ganha dois obstáculos (antes só chão comprido)
+      // e, da fase 8 em diante, chão comprido ganha três
+      const fatias = d >= 6 && w > 520 - duro * 10 ? [[x, w / 3], [x + w / 3, w / 3], [x + 2 * w / 3, w / 3]] : w > (d >= 5 ? 340 : 400) && d >= 1 ? [[x, w / 2], [x + w / 2, w / 2]] : [[x, w]];
       fatias.forEach(([sx, sw], fatia) => {
-        const tipo = fatias.length > 1 && fatia === 1 && r() < .5 ? 'inimigo' : ops[Math.floor(r() * ops.length)];
+        // nas fases fáceis a 2ª metade costuma ser um inimigo simples; nas difíceis, qualquer obstáculo
+        const tipo = fatias.length > 1 && fatia === 1 && r() < Math.max(.15, .5 - duro * .05) ? 'inimigo' : ops[Math.floor(r() * ops.length)];
         const meio = sx + sw / 2;
         const pmin = Math.max(sx + 8, x + 60), pmax = Math.max(pmin + 40, Math.min(sx + sw - 38, x + w - 110)); // inimigo não fica na beira do buraco
         const inimigo = (nome, cor, extra = {}) => ini.push({ x: Math.max(pmin, Math.min(pmax, meio - 15)), y: CHAO - 26, w: 30, h: 26, min: pmin, max: pmax, vx: (r() < .5 ? -1 : 1) * velIni, vivo: true, nome, cor, ...extra });
         if (tipo === 'inimigo') { const t = INIMIGOS[ini.length % 4]; inimigo(t[0], t[1]); }
-        if (tipo === 'troll') inimigo('TROLL', '#2fae55', { troll: true, vy: 0, chao0: CHAO - 26, espera: 40 + Math.floor(r() * 60) });
-        if (tipo === 'drone') ini.push({ x: meio - 16, y: CHAO - 80, w: 32, h: 22, min: pmin, max: pmax, vx: (r() < .5 ? -1 : 1) * velIni * .8, vivo: true, nome: 'DRONE', cor: '#5b5f8a', drone: true, y0: CHAO - 74, amp: 38, fase: r() * 6 });
-        if (tipo === 'fogo') fogo.push({ x: Math.max(x + 100, Math.min(x + w - 230, meio - 17)), y: CHAO - 14, w: 34, h: 14 }); // longe da beira: o pulo sobre o fogo precisa pousar no chão
+        if (tipo === 'troll') inimigo('TROLL', '#2fae55', { troll: true, vy: 0, chao0: CHAO - 26, espera: 40 + Math.floor(r() * 60), pausa: Math.max(38, 70 - duro * 4) });
+        if (tipo === 'drone') ini.push({ x: meio - 16, y: CHAO - 80, w: 32, h: 22, min: pmin, max: pmax, vx: (r() < .5 ? -1 : 1) * velIni * .8, vivo: true, nome: 'DRONE', cor: '#5b5f8a', drone: true, y0: CHAO - 74, amp: 38 + duro * 2, fase: r() * 6 });
+        // fases difíceis: a plataforma no ar também vem com um inimigo patrulhando o chão embaixo dela
+        if (tipo === 'plataforma' && d >= 7 && r() < .6) { const t = INIMIGOS[ini.length % 4]; inimigo(t[0], t[1]); }
+        if (tipo === 'fogo') { const fx = Math.max(x + 100, Math.min(x + w - 230, meio - 17)); if (!fogo.some(f => Math.abs(f.x - fx) < 170)) fogo.push({ x: fx, y: CHAO - 14, w: 34, h: 14 }); else { const t = INIMIGOS[ini.length % 4]; inimigo(t[0], t[1]); } } // longe da beira: o pulo sobre o fogo precisa pousar no chão
         // nada no ar perto da beira do chão: senão a cabeça bate na plataforma no meio do pulo e a boneca cai no buraco
         const lo = Math.max(sx, x + 75), hi = Math.min(sx + sw, x + w - 140), livre = hi - lo; // no fim, mais folga: quem desce correndo ainda precisa pisar no chão antes de pular
         if ((tipo === 'plataforma' || tipo === 'fogo' || tipo === 'inimigo') && livre >= 110 && r() < .7) {
@@ -100,7 +119,7 @@
         }
       });
       // bandeira de checkpoint a cada ~800 px, no começo de um chão (lugar seguro para voltar)
-      if (x - ultimaBandeira > 800) { bandeiras.push({ x: x + 20, ok: false }); ultimaBandeira = x; }
+      if (x - ultimaBandeira > 800 + duro * 50) { bandeiras.push({ x: x + 20, ok: false }); ultimaBandeira = x; }
       x += w;
     }
     const ultimo = chaoP(x + 60, 640);
@@ -108,7 +127,7 @@
     // corações de fã: um no primeiro terço e (a partir da fase 4) outro perto do fim, sempre no chão firme
     const chaos = plat.filter(p => p.chao && p.w > 200 && p.x > 300 && p.x < ultimo.x);
     const perto = alvo => chaos.reduce((a, b) => Math.abs(b.x + b.w / 2 - alvo) < Math.abs(a.x + a.w / 2 - alvo) ? b : a);
-    const alvosCoracao = d >= 3 ? [0.3, 0.72] : [0.35];
+    const alvosCoracao = d >= 9 ? [0.55] : d >= 3 ? [0.3, 0.72] : [0.35]; // nas 3 últimas fases só um coração, no meio
     alvosCoracao.forEach(fr => { const p = perto(fr * ultimo.x); coracoes.push({ x: p.x + 60, y: CHAO - 44, ok: false }); });
     if (missoes) {
       [0.15, 0.37, 0.6, 0.82].forEach((fr, j) => { const p = perto(fr * ultimo.x); baloes.push({ x: p.x + p.w / 2 - (baloes.some(b => Math.abs(b.x - (p.x + p.w / 2)) < 60) ? 70 : 0), j, feito: false }); });
@@ -116,11 +135,36 @@
     // nada perigoso em cima de balão, coração ou bandeira
     const seguros = [...baloes.map(b => b.x), ...coracoes.map(c => c.x), ...bandeiras.map(b => b.x)];
     const livre = fogo.filter(f => !seguros.some(s => Math.abs(f.x + f.w / 2 - s) < 70));
-    for (const e of ini) for (const s of seguros) if (!e.drone && Math.abs(e.x - s) < 80) e.x = Math.min(e.max, Math.max(e.min, s + 120));
-    return { plat, dia: dia.map(dd => ({ ...dd, cor: CORES_DIAMANTE[Math.floor(r() * 4)], ok: false })), ico: ico.map(c => ({ ...c, ok: false })), ini, baloes, fogo: livre, molas, bandeiras, coracoes, missoes,
+    // Conserto (30/11): antes só a posição inicial do inimigo era afastada, mas a patrulha (min–max) continuava passando
+    // por cima do balão de missão, onde a jogadora precisa ficar parada e apertar E. Agora a patrulha inteira fica fora de
+    // uma zona de 80 px em volta de cada balão, coração e bandeira; se não sobra espaço para andar, o inimigo sai da fase.
+    const ZONA = 80;
+    for (const e of ini) for (const s of seguros) {
+      const a = s - ZONA - e.w, b = s + ZONA; // o corpo [x, x+w] não pode encostar em [s-ZONA, s+ZONA]
+      if (e.max <= a || e.min >= b) continue;
+      const le = Math.min(e.max, a) - e.min, ld = e.max - Math.max(e.min, b);
+      if (Math.max(le, ld) < 30) { e.fora = true; continue; }
+      if (le >= ld) e.max = Math.min(e.max, a); else e.min = Math.max(e.min, b);
+      e.x = Math.max(e.min, Math.min(e.max, e.x));
+    }
+    // quem ficou sem espaço muda para o trecho de chão livre mais perto (longe de balões, corações, bandeiras, fogo e
+    // de outros inimigos), para a fase não ficar mais fácil que a anterior
+    const chaosLivres = plat.filter(p => p.chao && p.x > 300 && p.x < ultimo.x);
+    for (const e of ini.filter(e2 => e2.fora)) {
+      const bloqueios = [...seguros.map(s => [s - ZONA, s + ZONA]), ...ini.filter(o => !o.fora).map(o => [o.min - 40, o.max + o.w + 40]), ...livre.map(fg => [fg.x - 60, fg.x + fg.w + 60])];
+      let melhor = null;
+      for (const p of chaosLivres) {
+        let ivs = [[p.x + 60, p.x + p.w - 80]]; // onde o corpo do inimigo pode andar
+        for (const [a, b] of bloqueios) ivs = ivs.flatMap(([u, v]) => b <= u || a >= v ? [[u, v]] : [[u, a], [b, v]].filter(([u2, v2]) => v2 > u2));
+        for (const [u, v] of ivs) if (v - u - e.w >= 40 && (!melhor || Math.abs(u - e.x) < Math.abs(melhor[0] - e.x))) melhor = [u, v];
+      }
+      if (melhor) { e.fora = false; e.min = melhor[0]; e.max = Math.min(melhor[1] - e.w, melhor[0] + 170); e.x = (e.min + e.max) / 2; }
+    }
+    return { plat, dia: dia.map(dd => ({ ...dd, cor: CORES_DIAMANTE[Math.floor(r() * 4)], ok: false })), ico: ico.map(c => ({ ...c, ok: false })), ini: ini.filter(e => !e.fora), baloes, fogo: livre, molas, bandeiras, coracoes, missoes,
       portao: missoes ? fim - 90 : null, loja: fim - 20, fim: fim + FIM_EXTRA };
   }
 
+  window.MaryAventuraNivel = nivel; // usado pelo teste automático que confere se todas as fases são passáveis
   window.MaryAppsRegistro.aventura = {
     aoFechar: () => { parar(); return true; },
     async montar(w, { evento }) {
@@ -144,8 +188,10 @@
         const p = A.ler();
         c.innerHTML = `<div class="av-menu"><h3>💎 Caça aos Diamantes</h3>
           <p class="av-dica">${TOTAL} fases: cada cliente tem uma <b>Corrida</b> e uma fase de <b>Missões</b>. Pegue o <b>💖 Coração de Fã</b> para correr mais rápido e derrubar inimigos só de encostar!</p>
+          <div class="av-herois av-nivel" role="radiogroup" aria-label="Nível de dificuldade">${Object.entries(NIVEIS).map(([id, n]) => `<button type="button" role="radio" data-nivel="${id}" aria-checked="${id === nivelAtual()}"><span>${n.ico}</span>${n.nome}<small>${n.vidas} ❤️</small></button>`).join('')}</div>
           <div class="av-fases">${Array.from({ length: TOTAL }, (_, k) => { const f = FASES[k >> 1], ok = aberta(p, k), feito = feita(p, k); return `<button type="button" class="av-fase${feito ? ' is-feita' : ''}" data-f="${k}" style="--cor:${f.cor}" ${ok ? '' : 'disabled'}><span>${ok ? (k % 2 ? f.ico : '🏃‍♀️') : '🔒'}</span><b>${k + 1}. ${esc(f.cliente)}</b><small>${k % 2 ? '✉️ Missões' : '🏁 Corrida'} · 💎 ${p.diamantes?.[idFase(k)] || 0}${feito ? ' · ✔' : ''}</small></button>`; }).join('')}</div>
           <p class="av-teclas"><kbd>←</kbd><kbd>→</kbd> andar · <kbd>↑</kbd>/<kbd>Espaço</kbd> pular · <kbd>E</kbd> missão · <kbd>P</kbd> pausa</p></div>`;
+        c.querySelectorAll('[data-nivel]').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem(CHAVE_NIVEL, b.dataset.nivel); } catch {} c.querySelectorAll('[data-nivel]').forEach(x => x.setAttribute('aria-checked', String(x === b))); }));
         const bts = [...c.querySelectorAll('.av-fase:not(:disabled)')];
         bts.forEach(b => b.addEventListener('click', () => jogar(Number(b.dataset.f))));
         c.onkeydown = e => { const i = bts.indexOf(document.activeElement); if (i < 0) return; if (['ArrowRight', 'ArrowDown'].includes(e.key)) { e.preventDefault(); bts[(i + 1) % bts.length].focus(); } if (['ArrowLeft', 'ArrowUp'].includes(e.key)) { e.preventDefault(); bts[(i - 1 + bts.length) % bts.length].focus(); } };
@@ -154,13 +200,15 @@
 
       function jogar(k) {
         parar(); c.onkeydown = null;
-        const fi = k >> 1, f = FASES[fi], N = nivel(k);
+        const fi = k >> 1, f = FASES[fi], N = nivel(k), NV = NIVEIS[nivelAtual()];
+        for (const e of N.ini) { e.vx *= NV.vel; if (e.pausa) e.pausa = Math.round(e.pausa / NV.vel); }
+        for (const s of N.plat) if (s.movel) s.vel *= NV.movel;
         c.innerHTML = `<div class="av-jogo"><canvas width="${W}" height="${H}" tabindex="0" aria-label="Caça aos Diamantes: ${esc(f.cliente)}, ${N.missoes ? 'missões' : 'corrida'}"></canvas><div class="av-overlay" hidden></div></div>
           <div class="av-toque" aria-hidden="true"><button type="button" data-k="ArrowLeft">◀</button><button type="button" data-k="ArrowRight">▶</button>${N.missoes ? '<button type="button" data-k="e" class="av-e">E</button>' : ''}<button type="button" data-k=" " class="av-pulo">⤒</button></div>`;
         const cv = c.querySelector('canvas'), g = cv.getContext('2d'), ov = c.querySelector('.av-overlay');
         const keys = {}; let pausa = false, raf = 0, t = 0, acum = 0, ultimo = performance.now();
         const P = { x: 40, y: CHAO - 42, w: 26, h: 40, vx: 0, vy: 0, chao: false, dir: 1, coyote: 0, buffer: 0, inv: 0, passo: 0, poder: 0, sobre: null };
-        let vidas = 3, diamantes = 0, icones = 0, pontos = 0, checkpoint = 40, cam = 0, fim = false;
+        let vidas = NV.vidas, diamantes = 0, icones = 0, pontos = 0, checkpoint = 40, cam = 0, fim = false;
         const flutuantes = [], rastro = [];
         const fl = (x, y, txt, cor = '#fff') => flutuantes.push({ x, y, txt, cor, v: 60 });
         const missoesFeitas = () => N.baloes.filter(b => b.feito).length;
@@ -238,7 +286,7 @@
           if (venceu) { p.diamantes[id] = Math.max(p.diamantes[id] || 0, diamantes); p.aventura[id] = true; p.diamantesTotal = (p.diamantesTotal || 0) + diamantes; p.seguidores += Math.round(diamantes * 2 + icones * 25); A.gravar(p); }
           const temProx = venceu && k < TOTAL - 1 && aberta(A.ler(), k + 1);
           ov.hidden = false;
-          ov.innerHTML = `<div class="av-painel av-fim">${venceu ? `<h3>${N.missoes ? f.ico + ' Cliente feliz!' : '🏁 Corrida concluída!'}</h3>` + A.fala('nany', N.missoes ? `Você entregou tudo para ${esc(f.cliente)}! 💗` : `Chegou na porta de ${esc(f.cliente)}! Agora é hora das missões. 💗`) : '<h3>💔 Fim de jogo</h3>' + A.fala('nena', 'Os haters venceram desta vez. Dica: pegue o 💖 e use as bandeiras 🚩 de checkpoint. Bora de novo? 💪')}
+          ov.innerHTML = `<div class="av-painel av-fim">${venceu ? `<h3>${N.missoes ? f.ico + ' Cliente feliz!' : '🏁 Corrida concluída!'}</h3>` + A.fala('nany', N.missoes ? `Você entregou tudo para ${esc(f.cliente)}! 💗` : `Chegou na porta de ${esc(f.cliente)}! Agora é hora das missões. 💗`) : '<h3>💔 Fim de jogo</h3>' + A.fala('nena', 'Os haters venceram desta vez. Dica: pegue o 💖, use as bandeiras 🚩 de checkpoint' + (NV === NIVEIS.facil ? '' : ' ou escolha o nível 🌱 Fácil') + '. Bora de novo? 💪')}
             <p class="av-stats">💎 ${diamantes} · ${ICONES.join('')} ${icones} · ⭐ ${pontos} pontos</p>
             <div class="ag-acoes">${temProx ? '<button type="button" class="ag-btn" data-a="prox">Próxima fase ▶</button>' : ''}<button type="button" class="ag-btn${temProx ? '2' : ''}" data-a="reini">${venceu ? 'Jogar de novo' : 'Tentar de novo'}</button><button type="button" class="ag-btn2" data-a="sair">Escolher fase</button></div>
             ${venceu && k < TOTAL - 1 && !temProx ? '<p class="av-dica">A próxima corrida abre quando você concluir as missões deste cliente (aqui ou na Agência).</p>' : ''}</div>`;
@@ -262,7 +310,7 @@
           P.vy = Math.min(12, P.vy + .55);
           if (!pular && P.vy < -3) P.vy = Math.max(P.vy, -3);
           P.x += P.vx; P.x = Math.max(0, Math.min(N.fim - P.w, P.x));
-          for (const s of solidos()) if (colide(P, s)) { if (P.vx > 0 || (s.movel && s.dx < 0)) P.x = s.x - P.w; else P.x = s.x + s.w; P.vx = 0; }
+          for (const s of solidos()) if (colide(P, s)) { if (P.vy >= 0 && P.y + P.h - s.y <= NV.borda) { P.y = s.y - P.h; continue; } if (P.vx > 0 || (s.movel && s.dx < 0)) P.x = s.x - P.w; else P.x = s.x + s.w; P.vx = 0; }
           P.y += P.vy; P.chao = false; P.sobre = null;
           for (const s of solidos()) if (colide(P, s)) { if (P.vy > 0) { P.y = s.y - P.h; P.chao = true; P.sobre = s; } else if (P.vy < 0) P.y = s.y + s.h; P.vy = 0; }
           if (P.y > H + 80) { cair(); if (fim) return; }
@@ -273,8 +321,8 @@
           for (const d of N.dia) if (!d.ok && Math.abs(P.x + P.w / 2 - d.x) < 18 && Math.abs(P.y + P.h / 2 - d.y) < 28) { d.ok = true; diamantes++; pontos += 10; window.MarySons?.tocar('moeda'); fl(d.x, d.y - 10, '+💎'); }
           for (const i2 of N.ico) if (!i2.ok && Math.abs(P.x + P.w / 2 - i2.x) < 22 && Math.abs(P.y + P.h / 2 - i2.y) < 30) { i2.ok = true; icones++; pontos += 25; window.MarySons?.tocar('poder'); fl(i2.x, i2.y - 10, '+' + i2.e + ' 25', '#ffd84d'); }
           for (const h of N.coracoes) if (!h.ok && Math.abs(P.x + P.w / 2 - h.x) < 22 && Math.abs(P.y + P.h / 2 - h.y) < 30) {
-            h.ok = true; P.poder = PODER; pontos += 30; window.MarySons?.tocar('fase');
-            if (vidas < VIDAS_MAX) vidas++;
+            h.ok = true; P.poder = Math.round(PODER * NV.poder); pontos += 30; window.MarySons?.tocar('fase');
+            if (NV.coracaoVida && vidas < Math.max(VIDAS_MAX, NV.vidas)) vidas++;
             fl(h.x, h.y - 16, '💖 Poder de fã! Corra e derrube tudo!', '#ff8ac4');
           }
           for (const b of N.bandeiras) if (!b.ok && P.x + P.w > b.x && P.x < b.x + 20) { b.ok = true; checkpoint = b.x; window.MarySons?.tocar('acerto'); fl(b.x, CHAO - 80, '🚩 Checkpoint!', '#ffd84d'); }
@@ -285,7 +333,7 @@
             if (!e.vivo) continue;
             e.x += e.vx; if (e.x < e.min || e.x > e.max) { e.vx *= -1; e.x = Math.max(e.min, Math.min(e.max, e.x)); }
             if (e.drone) e.y = e.y0 + Math.sin(t * 1.6 + e.fase) * e.amp;
-            if (e.troll) { if (e.y >= e.chao0) { e.y = e.chao0; e.vy = 0; if (--e.espera <= 0) { e.vy = -8; e.espera = 70; } } else e.vy += .45; e.y = Math.min(e.chao0, e.y + e.vy); }
+            if (e.troll) { if (e.y >= e.chao0) { e.y = e.chao0; e.vy = 0; if (--e.espera <= 0) { e.vy = -8; e.espera = e.pausa || 70; } } else e.vy += .45; e.y = Math.min(e.chao0, e.y + e.vy); }
             if (colide(P, e)) {
               if (P.poder) derrubar(e, 'atropelado!');
               else if (P.vy > 0 && P.y + P.h - e.y < 16) { derrubar(e, 'bloqueado!'); P.vy = -8; }
@@ -377,10 +425,10 @@
           // placar
           g.fillStyle = 'rgba(59,10,44,.78)'; g.beginPath(); g.roundRect(8, 8, 330, 30, 10); g.fill();
           g.font = '15px "Segoe UI Emoji","Noto Color Emoji",Tahoma'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
-          g.fillText('❤️'.repeat(Math.max(0, vidas)) + (vidas < 3 ? '🤍'.repeat(3 - vidas) : '') + `  💎 ${diamantes}  📷 ${icones}  ⭐ ${pontos}`, 16, 23);
+          g.fillText('❤️'.repeat(Math.max(0, vidas)) + (vidas < NV.vidas ? '🤍'.repeat(NV.vidas - vidas) : '') + `  💎 ${diamantes}  📷 ${icones}  ⭐ ${pontos}`, 16, 23);
           g.fillStyle = 'rgba(59,10,44,.78)'; g.beginPath(); g.roundRect(W - 150, 8, 142, 30, 10); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center';
           g.fillText(N.missoes ? `✉️ missões ${missoesFeitas()}/4` : `🏁 fase ${k + 1}/${TOTAL}`, W - 79, 23);
-          if (P.poder) { g.fillStyle = 'rgba(59,10,44,.78)'; g.beginPath(); g.roundRect(8, 42, 170, 18, 8); g.fill(); g.fillStyle = '#ff4fa8'; g.beginPath(); g.roundRect(12, 46, 162 * P.poder / PODER, 10, 5); g.fill(); g.font = 'bold 9px Tahoma'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText('💖 PODER DE FÃ', 93, 51); }
+          if (P.poder) { g.fillStyle = 'rgba(59,10,44,.78)'; g.beginPath(); g.roundRect(8, 42, 170, 18, 8); g.fill(); g.fillStyle = '#ff4fa8'; g.beginPath(); g.roundRect(12, 46, 162 * Math.min(1, P.poder / (PODER * NV.poder)), 10, 5); g.fill(); g.font = 'bold 9px Tahoma'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText('💖 PODER DE FÃ', 93, 51); }
         }
         function loop(agora) {
           if (!cv.isConnected) return parar();

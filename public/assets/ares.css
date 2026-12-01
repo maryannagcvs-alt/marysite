@@ -153,3 +153,5 @@ body.tem-barra-pub .ar-botao-a{bottom:56px}
 
 /* Área do Cliente e administração: o "M" fica acima da barra de tarefas do XP */
 .ar-botao-a.ar-botao-xp{bottom:60px;right:14px;z-index:99990}
+/* pedido da fundadora (26/11): nada do player na barra de tarefas, só o círculo do "M" */
+.client-os #music-task-controls,.client-os .xp-taskbar [data-xp-task="music"]{display:none!important}

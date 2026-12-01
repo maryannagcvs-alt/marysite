@@ -18,7 +18,7 @@ const PUBLICADOS = ['publicado', 'monitoramento', 'analisado'];
 export const FORMATOS = ['Post', 'Carrossel', 'Reels', 'Stories', 'Campanha', 'Vídeo', 'Outro'];
 export const PLATAFORMAS = ['Instagram', 'TikTok', 'Facebook', 'LinkedIn', 'YouTube', 'Site/Blog', 'Outra'];
 export const FUNIL = ['Descoberta', 'Consideração', 'Conversão', 'Retenção'];
-const CAMPOS = { titulo: 160, objetivo: 500, pilar: 120, roteiro: 8000, copy: 8000, legenda: 4000, cta: 300, hashtags: 1000, referencias: 2000, responsavel: 120, link_publicado: 500, aprovacao_externa: 300, metricas: 4000 };
+const CAMPOS = { titulo: 160, titulo_cliente: 160, objetivo: 500, pilar: 120, roteiro: 8000, copy: 8000, legenda: 4000, cta: 300, hashtags: 1000, referencias: 2000, responsavel: 120, link_publicado: 500, aprovacao_externa: 300, metricas: 4000 };
 const str = (v, max) => String(v ?? '').trim().slice(0, max);
 const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));
 
@@ -31,6 +31,8 @@ export function createCalendario(db) {
     CREATE INDEX IF NOT EXISTS os_conteudos_data ON os_conteudos(data);
     CREATE INDEX IF NOT EXISTS os_conteudos_projeto ON os_conteudos(projeto_id);
   `);
+  // migração (01/12/2026): separa o título do cliente; só copia nos conteúdos que não vieram de ação estratégica
+  for (const r of db.prepare("SELECT id, dados FROM os_conteudos WHERE dados NOT LIKE '%titulo_cliente%'").all()) { const d = JSON.parse(r.dados || '{}'); if (d.origem_acao) continue; d.titulo_cliente = d.titulo || ''; db.prepare('UPDATE os_conteudos SET dados = ? WHERE id = ?').run(JSON.stringify(d), r.id); }
   const projeto = id => { const p = loadProject(db, String(id || '')); if (!p) fail(404, 'Projeto não encontrado.'); return p; };
   const linha = r => r && { ...r, dados: JSON.parse(r.dados), historico: JSON.parse(r.historico) };
   const conteudo = id => linha(db.prepare('SELECT * FROM os_conteudos WHERE id = ?').get(String(id || ''))) || fail(404, 'Conteúdo não encontrado.');
@@ -118,6 +120,8 @@ export function createCalendario(db) {
     if (b.regra_id !== undefined) { if (b.regra_id && !regras.some(r => r.id === b.regra_id)) fail(400, 'Compromisso do contrato inválido.'); if (c.check_period && b.regra_id !== c.regra_id) fail(409, 'Volte o conteúdo de publicado antes de trocar o compromisso.'); c.regra_id = b.regra_id || null; }
     if (b.arquivo_id !== undefined) { if (b.arquivo_id && !entregas.some(f => f.id === b.arquivo_id)) fail(400, 'Entrega inválida.'); c.arquivo_id = b.arquivo_id || null; }
     if (!c.dados.titulo) fail(400, 'Dê um título ao conteúdo.');
+    // título que o cliente vê (Cinema): separado do título interno. Conteúdo novo do calendário nasce com o mesmo título; o que vem de ação estratégica, não.
+    if (!atual && b.titulo_cliente === undefined && !c.dados.origem_acao) c.dados.titulo_cliente = c.dados.titulo;
     let aviso = '';
     if (b.etapa !== undefined && b.etapa !== c.etapa) {
       if (!IDS.includes(b.etapa)) fail(400, 'Etapa inválida.');

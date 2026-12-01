@@ -45,7 +45,7 @@ export function bilheteria(db, p, user) {
     const c = porArquivo.get(f.id); if (c) usadas.add(c.id);
     const tipo = tipoDe(f, c);
     const item = {
-      origem: 'entrega', id: f.id, titulo: c?.dados.titulo || f.name, arquivo: f.name, tipo, tipoNome: tipo ? NOME_TIPO[tipo] : 'Material',
+      origem: 'entrega', id: f.id, titulo: c?.dados.titulo_cliente || f.name, arquivo: f.name, tipo, tipoNome: tipo ? NOME_TIPO[tipo] : 'Material',
       plataforma: c?.plataforma || '', data: c?.data || String(f.at || '').slice(0, 10), horario: c?.horario || '', versao: f.version || 1,
       mime: f.type || '', url: f.asset || `/api/file/${p.row.id}/${f.id}`, link: Boolean(f.link),
       legenda: c?.dados.legenda || '', cta: c?.dados.cta || '', hashtags: c?.dados.hashtags || '',
@@ -62,7 +62,7 @@ export function bilheteria(db, p, user) {
   for (const c of conteudos) {
     if (usadas.has(c.id) || c.etapa === 'ideia') continue; // ideia solta do banco não é lançamento
     const tipo = DO_FORMATO[c.formato] || null;
-    const item = { origem: 'calendario', id: c.id, titulo: c.dados.titulo || 'Conteúdo sem título', tipo, tipoNome: tipo ? NOME_TIPO[tipo] : c.formato || 'Material',
+    const item = { origem: 'calendario', id: c.id, titulo: c.dados.titulo_cliente || [c.formato, c.data ? c.data.split('-').reverse().slice(0, 2).join('/') : ''].filter(Boolean).join(' · ') || 'Conteúdo', tipo, tipoNome: tipo ? NOME_TIPO[tipo] : c.formato || 'Material',
       plataforma: c.plataforma || '', data: c.data || '', horario: c.horario || '', publicadoLink: c.dados.link_publicado || '' };
     if (PUBLICADOS.includes(c.etapa)) sessoes.sucessos.push({ ...item, data: c.publicado_em ? String(c.publicado_em).slice(0, 10) : item.data });
     else if (c.etapa === 'agendado') sessoes.em_cartaz.push({ ...item, programado: true });

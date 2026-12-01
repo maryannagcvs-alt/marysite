@@ -102,3 +102,22 @@
 .mos-campos{border:0;padding:0;margin:0;display:contents}.mos-campos[disabled] input,.mos-campos[disabled] select,.mos-campos[disabled] textarea{opacity:.7}
 .mos-cores{display:flex;gap:.3rem}.mos-cores i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #f3c7a5}
 .mos-prompt{width:100%;font:inherit;padding:.6rem;border:2px solid #f3c7a5;border-radius:10px;background:#fff}.mos-tag.is-ok{background:#e6f8ea;color:#1f7a35}
+
+/* Automações */
+.mos-num{width:4.5rem}
+
+/* Resultados */
+.mos-leituras li{border-left:5px solid #fb0790;background:#fff0f6;border-radius:8px;padding:.45rem .7rem;margin:.35rem 0;list-style:none}
+.mos-leituras li.is-alerta{border-color:#e0661b;background:#fff4e8}.mos-leituras li.is-positivo{border-color:#2f8f4a;background:#eefaf1}.mos-leituras li.is-info{border-color:#6a87b8;background:#f3f7ff}
+.mos-metricas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.4rem}
+
+/* Inteligência */
+.mos-intel-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.6rem}
+.mos-intel-cat{border:2px solid #f3c7a5;border-radius:12px;background:#fff;padding:.5rem .7rem;margin:.5rem 0}.mos-intel-cat.is-falta{border-style:dashed;opacity:.85}
+.mos-intel-cat h4{margin:.1rem 0 .3rem}.mos-intel-cat h4 small{display:block;font-weight:400;color:#8a5a72}
+.mos-swot{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mos-swot section{border:2px solid #f3c7a5;border-radius:12px;padding:.4rem .6rem;background:#fff}
+@media (max-width:600px){.mos-swot{grid-template-columns:1fr}}
+
+/* Ações estratégicas e dossiê */
+.mos-dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem .8rem;margin:.5rem 0}.mos-dl dt{font-weight:800;color:#6b164c}.mos-dl dd{margin:0;white-space:pre-line}
+@media (max-width:600px){.mos-dl{grid-template-columns:1fr}}
