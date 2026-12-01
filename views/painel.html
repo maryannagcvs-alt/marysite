@@ -218,7 +218,7 @@
     for (const project of projects) (app.querySelector('#project-list')||app).insertAdjacentHTML('beforeend','<button class="project-link alt" data-open="'+esc(project.id)+'">'+esc(project.title)+' · '+esc(project.sample?'Projeto de demonstração':status(project))+'</button>');
     if (admin) { await crmDashboard(); await loadAgentVisuals(); await loadScrapsAdmin(); }
     previewReadOnly();
-    windowizeDashboard(admin?'MA RY · administração':'Meus projetos',admin);
+    windowizeDashboard(admin?'MA RY · administração':'Meus projetos',false); // 01/12: a administração não abre sozinha ao entrar (fica no ícone e no Iniciar)
   }
   function previewReadOnly() {
     if (!preview) return;
