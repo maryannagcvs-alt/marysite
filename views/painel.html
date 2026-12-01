@@ -192,6 +192,10 @@
   testimonialsWindow.addEventListener('submit',async event=>{if(event.target.id!=='testimonial-form')return;event.preventDefault();const form=event.target;const data=new FormData(form);const button=form.querySelector('button');button.disabled=true;try{await api('testimonials',{name:data.get('name'),text:data.get('text'),consent:data.get('consent')==='on'});await loadTestimonials();document.querySelector('#testimonial-status').textContent='Depoimento enviado para aprovação da Mary.';}catch(error){document.querySelector('#testimonial-status').textContent=error.message;button.disabled=false;}});
   testimonialsWindow.addEventListener('click',async event=>{const button=event.target.closest('[data-testimonial-action]');if(!button)return;button.disabled=true;try{await api('testimonials/'+button.dataset.id,{action:button.dataset.testimonialAction});await loadTestimonials();}catch(error){msg(error.message);button.disabled=false;}});
   async function dashboard() {
+    app.style.visibility='hidden'; // 01/12: o CRM era montado à vista e só depois virava janela (aparecia por um instante ao entrar)
+    try { return await montarDashboard(); } finally { app.style.visibility=''; }
+  }
+  async function montarDashboard() {
     try { const theme=await api('theme'); applyPanelColor(theme.color); applyCursorChoice(theme.cursor); applyWallpaper(theme.wallpaper); } catch { applyWallpaper('colinas'); }
     let data = await api('projects');
     if (data.admin && !data.projects.some(p => p.sample)) {

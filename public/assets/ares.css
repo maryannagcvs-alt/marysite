@@ -159,3 +159,5 @@ body.tem-barra-pub .ar-botao-a{bottom:56px}
 button.ar-botao-a,button.ar-botao-a.ar-botao-xp,button.ar-botao-a:hover,button.ar-botao-a:focus{border:0!important;border-radius:50%!important;background:none!important;box-shadow:none!important;outline-offset:2px}
 /* celular: o "M" um pouco menor para não cobrir botões */
 @media (max-width:600px){.ar-botao-a{width:46px;height:46px;right:10px}}
+/* celular: com um jogo ou programa aberto, os botões flutuantes (M e bate-papo) saem da frente */
+@media (max-width:600px){body:has(.xp-window.xp-jogo:not([hidden])) .ar-botao-a,body:has(.os-win) .ar-botao-a,body:has(.xp-window.xp-jogo:not([hidden])) .bp-abrir,body:has(.os-win) .bp-abrir{display:none!important}}
