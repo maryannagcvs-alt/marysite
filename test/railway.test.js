@@ -70,3 +70,21 @@ test('importação desligada sem IMPORTAR_TOKEN', async () => {
   const r = await fetch(base + '/importar-dados?parte=1&total=1', { method: 'PUT', body: 'x' });
   assert.equal(r.status, 404);
 });
+
+test('limpeza das contas de teste: só os e-mails de teste, mantém a administradora', async () => {
+  const { limparContasTeste } = await import('../src/limpeza-teste.js');
+  const { createUser } = await import('../src/auth.js');
+  const { newId, now } = await import('../src/db.js');
+  const { emptyProject } = await import('../src/projects.js');
+  createUser(db, { email: 'dona@site.test', role: 'admin', password: 'senha-da-dona-123' });
+  const t = createUser(db, { email: 'cliente1@teste.local', role: 'client', password: 'senha-teste-1234' });
+  createUser(db, { email: 'admin@teste.local', role: 'admin', password: 'senha-teste-1234' });
+  createUser(db, { email: 'cliente-real@site.test', role: 'client', password: 'senha-real-1234' });
+  db.prepare('INSERT INTO projects (id, title, client_id, sample, data, created_at) VALUES (?, ?, ?, 0, ?, ?)').run(newId(), 'Loja Teste 1', t.id, JSON.stringify(emptyProject('Loja Teste 1', [0])), now());
+  assert.equal(limparContasTeste(db, dataDir, () => {}), 2);
+  const emails = db.prepare('SELECT email FROM users').all().map(u => u.email);
+  assert.ok(emails.includes('dona@site.test') && emails.includes('cliente-real@site.test'));
+  assert.ok(!emails.includes('cliente1@teste.local') && !emails.includes('admin@teste.local'));
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM projects WHERE title = 'Loja Teste 1'").get().n, 0);
+  assert.equal(limparContasTeste(db, dataDir, () => {}), 0);
+});

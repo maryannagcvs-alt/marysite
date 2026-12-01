@@ -4,6 +4,7 @@ import path from 'node:path';
 import { openDatabase, newId, now } from './src/db.js';
 import { HttpError, sendJson, sendHtml, serveStatic, redirect, parseCookies, readBody } from './src/http.js';
 import { createPush } from './src/push.js';
+import { limparContasTeste } from './src/limpeza-teste.js';
 import { currentUser, destroySession, clearCookie, createUser, createInvite } from './src/auth.js';
 import { handleApi } from './src/api.js';
 import { createPages } from './src/pages.js';
@@ -169,6 +170,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   aplicarImportacaoPendente(path.resolve(root, process.env.DATA_DIR || 'data'));
   const { server, db } = createApp({ dataDir: path.resolve(root, process.env.DATA_DIR || 'data'), baseUrl: process.env.BASE_URL });
   primeiraAdmin(db);
+  limparContasTeste(db, path.resolve(root, process.env.DATA_DIR || 'data')); // contas de teste do computador (aprovado em 01/12/2026)
   server.listen(port, () => console.log(`MA RY no ar em http://localhost:${port}`));
 }
 
