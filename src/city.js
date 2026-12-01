@@ -3,6 +3,7 @@
 // central (city-motor.js). Nenhuma pergunta é fixa no frontend.
 import fs from 'node:fs';
 import path from 'node:path';
+import { iaLigada } from './ia-config.js';
 import { CITY_BUILDINGS, CITY_QUESTIONS, CITY_ROUTES } from './city-catalog.js';
 import { CITY_BANCO_V2, CITY_REGRAS, APRESENTACAO } from './city-banco.js';
 import * as motor from './city-motor.js';
@@ -257,7 +258,7 @@ function snapshot(db, project, admin = false) {
     signals: regras, requests: pedidos, insights,
     especiais: motor.ESPECIAIS, evidencias: motor.EVIDENCIAS, tipos: motor.TIPOS,
     map: asAsset(db.prepare("SELECT value FROM city_settings WHERE key='map'").get()?.value, project.row.id), admin,
-    ai: Boolean(process.env.ANTHROPIC_API_KEY)
+    ai: Boolean(process.env.ANTHROPIC_API_KEY), nany: iaLigada() // Nena/Nany na cidade só com a chave ASSISTENTES_LIGADAS
   };
 }
 

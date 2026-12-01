@@ -66,17 +66,19 @@
   celQuery.addEventListener?.('change',()=>{if(state&&!building){avatarPos=celular()?[50,66]:[50,79];render();}});
   function celHud(){
     if(!celular())return '';
-    return `<div class="cel-topo"><div class="cel-cliente"><span class="city-guide-portrait" data-guide="nany" aria-hidden="true"></span><div class="cel-cliente-txt"><strong>${esc(state.profile.nome||state.project.title)}</strong><small class="cel-prog">⭐ ${state.progress.done} de ${state.progress.total} respostas necessárias</small><div class="city-meter cel-meter"><span style="width:${state.progress.percent}%"></span></div></div><b class="cel-pct">${state.progress.percent}%</b></div></div>
+    return `<div class="cel-topo"><div class="cel-cliente"><span class="city-guide-portrait" data-guide="${guia('nany')}" aria-hidden="true"></span><div class="cel-cliente-txt"><strong>${esc(state.profile.nome||state.project.title)}</strong><small class="cel-prog">⭐ ${state.progress.done} de ${state.progress.total} respostas necessárias</small><div class="city-meter cel-meter"><span style="width:${state.progress.percent}%"></span></div></div><b class="cel-pct">${state.progress.percent}%</b></div></div>
       <div class="cel-baixo">
         <button type="button" class="cel-cartao" data-action="cinema"><span class="cel-selo cel-selo-cinema">🎬 CINEMA<span class="cin-pill-n" hidden></span></span><span class="cel-txt"><b>Aprovações pendentes</b><small>O que preciso aprovar</small></span><span class="cel-seta" aria-hidden="true">›</span></button>
         <button type="button" class="cel-cartao" data-action="dossier"><span class="cel-selo">📁 Dossiê</span><span class="cel-txt"><b>Visão do seu projeto</b><small>Respostas, etapas e documentos</small></span><span class="cel-seta" aria-hidden="true">›</span></button>
-        <button type="button" class="cel-cartao" data-action="help"><span class="cel-selo">💬 Nany · Ajuda</span><span class="cel-txt"><small>Tire dúvidas e receba dicas</small></span><span class="cel-seta" aria-hidden="true">›</span></button>
+        <button type="button" class="cel-cartao" data-action="help"><span class="cel-selo">💬 ${semNany()?'Ajuda':'Nany · Ajuda'}</span><span class="cel-txt"><small>Tire dúvidas e receba dicas</small></span><span class="cel-seta" aria-hidden="true">›</span></button>
         <nav class="cel-nav" aria-label="Navegação da cidade"><button type="button" data-action="desktop"><span aria-hidden="true">⌂</span><small>Início</small></button><button type="button" data-action="fullscreen"><span aria-hidden="true">⛶</span><small>Tela cheia</small></button><button type="button" class="cel-m" data-action="${state.admin?'maryos':'next'}" aria-label="${state.admin?'MA RY OS':'Próximo local'}"><img src="/assets/ma-ry-logo-transparente.png" alt=""></button><button type="button" data-action="projeto"><span aria-hidden="true">✎</span><small>Meu projeto</small></button><button type="button" data-action="mais"><span aria-hidden="true">▦</span><small>Mais</small></button></nav>
       </div>`;
   }
   function menuMais(){
     showPanel(`<h2>Mais na cidade</h2><div class="cel-mais">${[['passport','🛂 Passaporte'],['next','➡️ Próximo local'],['academia','🏋️ Mary Gym'],['escola','🎓 Mary School'],['copiadora','🖨️ Mary Copy'],['zoomin','＋ Aproximar'],['zoomout','－ Afastar'],['settings','⚙️ Configurações'],...(state.admin?[['maryos','🏙️ MA RY OS'],['admin','✏️ Editar City']]:[])].map(([a,t])=>`<button type="button" class="city-pill" data-action="${a}" data-fecha-painel="1">${t}</button>`).join('')}</div>`);
   }
+  const semNany=()=>state?.nany===false;
+  const guia=g=>semNany()&&(g==='nany'||g==='nena')?'mary':g;
   function render(){
     const bs=state.buildings;
     root.innerHTML=`<div class="city-shell${celular()?' city-celular':''}">
@@ -97,15 +99,15 @@
       <div class="city-hud top"><div class="city-brand city-brand-logo"><img src="/assets/city/mary-city-logo.webp" alt="The Mary City"></div>
         <div class="city-top-actions"><button class="city-pill" data-action="fullscreen" aria-label="Alternar tela cheia">⛶ Tela cheia</button><button class="city-pill" data-action="academia">🏋️ Academia<span class="aca-pill-n" hidden></span></button><button class="city-pill" data-action="escola">🎓 Escola</button><button class="city-pill" data-action="copiadora">🖨️ Copiadora</button><button class="city-pill" data-action="cinema">🎬 Cinema<span class="cin-pill-n" hidden></span></button><button class="city-pill" data-action="projeto">Meu projeto</button><button class="city-pill" data-action="desktop">Voltar ao desktop</button>${state.admin?'<button class="city-pill strong" data-action="maryos">🏙️ MA RY OS</button>':''}<button class="city-pill" data-action="settings">Configurações</button></div></div>
       <div class="city-hud bottom"><div class="city-passport"><h2>Passaporte empresarial</h2><div class="city-passport-list">${bs.map(stampHtml).join('')}</div></div>
-        <div class="city-progress"><span class="city-guide-portrait" data-guide="nany" aria-hidden="true"></span><div><strong>${esc(state.profile.nome||state.project.title)}</strong><div class="city-meter"><span style="width:${state.progress.percent}%"></span></div><small>${esc(progressText())}</small></div></div>
+        <div class="city-progress"><span class="city-guide-portrait" data-guide="${guia('nany')}" aria-hidden="true"></span><div><strong>${esc(state.profile.nome||state.project.title)}</strong><div class="city-meter"><span style="width:${state.progress.percent}%"></span></div><small>${esc(progressText())}</small></div></div>
         <div class="city-bottom-actions"><button class="city-pill city-passport-launch" data-action="passport">Passaporte</button><button class="city-pill" data-action="zoomout" aria-label="Diminuir zoom">−</button><button class="city-pill" data-action="zoomin" aria-label="Aumentar zoom">+</button>
-          <button class="city-pill" data-action="next">Próximo local</button><button class="city-pill" data-action="dossier">Dossiê</button><button class="city-pill" data-action="help">Nany · ajuda</button>${state.admin?'<button class="city-pill" data-action="admin">Editar City</button>':''}</div></div>
+          <button class="city-pill" data-action="next">Próximo local</button><button class="city-pill" data-action="dossier">Dossiê</button><button class="city-pill" data-action="help">${semNany()?'Ajuda':'Nany · ajuda'}</button>${state.admin?'<button class="city-pill" data-action="admin">Editar City</button>':''}</div></div>
       ${celHud()}
       <div id="city-walk-controls" class="city-walk-controls" hidden><button class="city-pill strong" data-action="skipwalk">Pular caminhada</button></div>
       <section class="city-interior" id="city-interior" hidden aria-label="Interior do estabelecimento">
         <img id="city-interior-bg" class="city-interior-bg" alt=""><div class="city-interior-shade"></div>
         <div id="city-assets-missing" class="city-assets-missing" hidden>Cenário interno em produção. As perguntas continuam disponíveis.</div>
-        <div class="city-interior-head"><div class="city-interior-title"><strong id="city-building-name"></strong><small id="city-building-subtitle"></small></div><div class="city-top-actions"><button class="city-pill" id="city-review-open" data-action="review" hidden>Revisar briefing</button><button class="city-pill" id="city-tour-open" data-action="tour" hidden>Girar escritório 360°</button><button class="city-pill" data-action="help">Nany</button><button class="city-pill" data-action="map">Voltar à cidade</button></div></div>
+        <div class="city-interior-head"><div class="city-interior-title"><strong id="city-building-name"></strong><small id="city-building-subtitle"></small></div><div class="city-top-actions"><button class="city-pill" id="city-review-open" data-action="review" hidden>Revisar briefing</button><button class="city-pill" id="city-tour-open" data-action="tour" hidden>Girar escritório 360°</button><button class="city-pill" data-action="help">${semNany()?'Ajuda':'Nany'}</button><button class="city-pill" data-action="map">Voltar à cidade</button></div></div>
         <div class="city-360" id="city-360" hidden><img id="city-360-view" src="/assets/city/sede-360-0.webp" alt="Vista frontal do escritório da Mary"><div class="city-360-controls"><button class="city-pill" data-action="rotateleft" aria-label="Girar 90 graus à esquerda">↶ Esquerda</button><span id="city-360-label">Vista 1 de 4 · arraste para girar</span><button class="city-pill" data-action="rotateright" aria-label="Girar 90 graus à direita">Direita ↷</button><button class="city-pill strong" data-action="closetour">Voltar ao briefing</button></div></div>
         <div class="city-dialog-layout" id="city-dialog-layout"><div class="city-dialog"><div class="city-dialog-guide"><span id="city-guide-image" class="city-guide-portrait" data-guide="nany" aria-hidden="true"></span><span id="city-guide-name"></span></div><p id="city-guide-line"></p></div>
           <section class="city-question"><div class="cq-topo"><div class="city-step" id="city-step"></div></div><div class="cq-barra" aria-hidden="true"><span id="city-building-bar"></span></div><h2 id="city-prompt"></h2><div id="city-extra"></div><form id="city-answer-form"><div id="city-input"></div><div class="city-controls"><button type="button" class="city-pill" data-action="previous">Anterior</button><button type="button" class="city-pill" data-action="skipq" id="city-skip-q" hidden>Pular</button><button type="submit" class="city-pill strong" id="city-next-question">Próxima pergunta</button><button type="button" class="city-pill" data-action="skipstage">Voltar depois</button></div></form></section></div>
@@ -213,8 +215,8 @@
     currentId=(questionId&&list.some(q=>q.id===questionId)?questionId:null)||retomar?.id||list.find(q=>!respondida(answerOf(q)))?.id||list[0]?.id||null;
     root.querySelector('#city-building-name').textContent=b.name;
     root.querySelector('#city-building-subtitle').textContent=b.subtitle;
-    root.querySelector('#city-guide-name').textContent=b.guide;
-    root.querySelector('#city-guide-image').dataset.guide=b.id==='prefeitura'?'nena':b.id==='sede'?'mary':'nany';
+    root.querySelector('#city-guide-name').textContent=semNany()&&/Nena|Nany/.test(b.guide||'')?'Mary':b.guide;
+    root.querySelector('#city-guide-image').dataset.guide=guia(b.id==='prefeitura'?'nena':b.id==='sede'?'mary':'nany');
     const img=root.querySelector('#city-interior-bg'),missing=root.querySelector('#city-assets-missing');
     img.onload=()=>missing.hidden=true;
     img.onerror=()=>{img.hidden=true;missing.hidden=false;};
@@ -241,7 +243,7 @@
     if(pedido)extra.insertAdjacentHTML('beforeend',`<p class="cq-pedido"><strong>A MA RY pediu:</strong> ${esc(pedido.message)}</p>`);
     if(q.reused){const de=state.buildings.find(b=>b.id===q.reused.building);extra.insertAdjacentHTML('beforeend',`<p class="cq-reuso">Você já respondeu isso${de?' em '+esc(de.name):''}. Confira e mude só se quiser.</p>`);}
     const ajuda=[q.guidance,...(q.examples||[]).map(e=>'Exemplo: '+e)].filter(Boolean);
-    if(ajuda.length)extra.insertAdjacentHTML('beforeend',`<details class="cq-ajuda"><summary>💡 Ajuda da Nany</summary><ul>${ajuda.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`);
+    if(ajuda.length)extra.insertAdjacentHTML('beforeend',`<details class="cq-ajuda"><summary>💡 Ajuda${semNany()?'':' da Nany'}</summary><ul>${ajuda.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`);
     const r=window.MaryCityPerguntas.render(input,q,answerOf(q),{especiais:state.especiais,attachments:state.attachments,toast,
       onChange:(payload,{imediato,avancar})=>{pending={id:q.id,payload,avancar};clearTimeout(saveTimer);saveTimer=setTimeout(()=>flush().catch(e=>toast(e.message)),imediato?60:800);},
       upload:file=>uploadFile(q,file),importar:file=>importFile(q,file)});
@@ -300,7 +302,7 @@
     const lacunas=Object.values(state.answers).filter(a=>['nao_sei','nao_definido','orientacao'].includes(a.special)).length;
     const contr=state.signals.filter(s=>s.kind==='contradicao'),sinais=state.signals.filter(s=>s.kind!=='contradicao');
     const propostas=state.insights.filter(i=>i.kind==='ia'&&i.status==='proposta');
-    showPanel(`<h2>Nany · guia da cidade</h2>
+    showPanel(`<h2>${semNany()?'Guia da cidade':'Nany · guia da cidade'}</h2>
       ${q?`<h3>Sobre esta pergunta</h3><p>${esc(q.guidance||'Responda com o que você sabe hoje. Se não souber, use "Não sei responder": isso vira uma pendência para a MA RY investigar com você. "Não se aplica" é diferente: tira o assunto da sua jornada.')}</p>${(q.examples||[]).length?`<ul>${q.examples.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}`:''}
       <p><strong>${esc(progressText())}</strong>. Os locais abrem um de cada vez: termine as perguntas obrigatórias de um para liberar o próximo.</p>
       ${prox?`<p>Próximo local que eu recomendo: <button type="button" class="city-pill strong" data-stamp="${esc(prox.id)}">${esc(prox.name)}</button></p>`:'<p>Você já passou por todos os locais necessários. Vá até a Sede MA RY para revisar e enviar.</p>'}
@@ -309,8 +311,8 @@
       ${contr.length?`<h3>Coisas que parecem não combinar</h3>${contr.map(s=>`<p class="cq-sinal contradicao">${esc(s.text)}</p>`).join('')}<p class="cq-dica">Pode ser que as duas coisas sejam verdade. Se alguma estiver errada, é só corrigir.</p>`:''}
       ${sinais.length?`<h3>Pistas que eu anotei</h3>${sinais.map(s=>`<p class="cq-sinal ${esc(s.kind)}">${esc(s.text)}</p>`).join('')}`:''}
       ${propostas.length?`<h3>Minhas interpretações (confirme)</h3>${propostas.map(i=>`<div class="cq-insight"><span>${esc(i.text)}</span><div><button type="button" class="city-pill" data-insight="${esc(i.id)}" data-insight-status="validada">É isso</button><button type="button" class="city-pill" data-insight="${esc(i.id)}" data-insight-status="rejeitada">Não é isso</button></div></div>`).join('')}`:''}
-      <p>${state.ai?'<button type="button" class="city-pill" data-action="nany-ia">Pedir à Nany para interpretar minhas respostas abertas</button> <small>Usa inteligência artificial. Nada vira fato sem você confirmar.</small>':'<small>Seleções, ramificações, progresso e estas dicas funcionam sem inteligência artificial.</small>'}</p>
-      <p><button type="button" class="city-pill" data-action="nany-chat">Conversar com a Nany no desktop</button></p>`);
+      <p>${state.ai&&!semNany()?'<button type="button" class="city-pill" data-action="nany-ia">Pedir à Nany para interpretar minhas respostas abertas</button> <small>Usa inteligência artificial. Nada vira fato sem você confirmar.</small>':'<small>Seleções, ramificações, progresso e estas dicas funcionam sem inteligência artificial.</small>'}</p>
+      ${semNany()?'':'<p><button type="button" class="city-pill" data-action="nany-chat">Conversar com a Nany no desktop</button></p>'}`);
   }
   function passport(){showPanel(`<h2>Passaporte empresarial</h2><p>Cada local concluído ganha um carimbo. Escolha um local para continuar ou revisar.</p><div class="city-passport-list city-passport-modal">${state.buildings.map(stampHtml).join('')}</div>`);}
   function settings(){
@@ -564,7 +566,7 @@
     if(!avatars.some(a=>a.id===avatarId))avatarId='pink';
     try{
       state=await api(projectId);render();
-      if(state.requests.length)toast(`A MA RY pediu ${state.requests.length} complemento(s). Abra a Nany para ver.`);
+      if(state.requests.length)toast(`A MA RY pediu ${state.requests.length} complemento(s). Abra ${semNany()?'a ajuda':'a Nany'} para ver.`);
       else if(state.resume?.building&&!['concluido','aguardando_validacao','bloqueado'].includes(state.state[state.resume.building])){const b=state.buildings.find(x=>x.id===state.resume.building);if(b)toast(`Bem-vinda de volta! Você parou em ${b.name}. Toque no prédio para continuar.`);}
     }
     catch(error){root.innerHTML='<main class="city-loading"><h1>Não foi possível abrir a cidade</h1><p>'+esc(error.message)+'</p><a href="/cliente">Voltar à Área do Cliente</a></main>';}
