@@ -161,3 +161,4 @@ button.ar-botao-a,button.ar-botao-a.ar-botao-xp,button.ar-botao-a:hover,button.a
 @media (max-width:600px){.ar-botao-a{width:46px;height:46px;right:10px}}
 /* celular: com um jogo ou programa aberto, os botões flutuantes (M e bate-papo) saem da frente */
 @media (max-width:600px){body:has(.xp-window.xp-jogo:not([hidden])) .ar-botao-a,body:has(.os-win) .ar-botao-a,body:has(.xp-window.xp-jogo:not([hidden])) .bp-abrir,body:has(.os-win) .bp-abrir{display:none!important}}
+@media (max-width:600px){body:has(.xp-window:not([hidden]) iframe[src*="/cidade"]) .ar-botao-a,body:has(.xp-window:not([hidden]) iframe[src*="/cidade"]) .bp-abrir{display:none!important}}

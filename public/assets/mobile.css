@@ -88,3 +88,36 @@ img,video{max-width:100%}
   .client-os .xp-clock{display:none}
   .xp-start-xp .xp-start-body button,.xp-start-xp .xp-start-body a{min-height:42px}
 }
+/* ===== Celular no jeito do Orkut mobile, com as cores da MA RY (01/12/2026) ===== */
+.cel-voltar,.cel-menu{display:none}
+@media (max-width:600px){
+  body{background:#f6dbe9}
+  body > header{position:sticky;top:0;z-index:50;padding:0;background:linear-gradient(180deg,#e8329b,#c80d79);box-shadow:0 2px 8px #6d125440;border:0}
+  body > header .nav-inner{display:flex!important;flex-direction:row!important;align-items:center;gap:.4rem!important;min-height:52px;padding:0 .4rem!important;flex-wrap:wrap;width:auto!important}
+  body > header .wordmark{flex:1 1 auto!important;display:flex!important;justify-content:center;padding:0!important;margin:0!important;min-width:0}
+  body > header .wordmark img{height:30px!important;width:auto!important;padding:3px 12px;border-radius:999px;background:#fff;mix-blend-mode:normal!important;box-shadow:0 1px 4px #6d125440}
+  .cel-voltar,.cel-menu{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+  .cel-menu{background:#ffffff26}
+  .cel-voltar svg,.cel-menu svg{width:24px;height:24px}
+  .cel-voltar:focus-visible,.cel-menu:focus-visible{outline:2px solid #fff;outline-offset:1px}
+  body > header nav{display:none!important;order:9;width:100%;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:.2rem 0 .6rem;margin:0}
+  body > header.cel-aberto nav{display:flex!important}
+  body > header nav a{display:block!important;padding:.65rem .9rem!important;border-radius:10px;color:#fff!important;font-size:1rem!important;text-align:left;background:none;border:0}
+  body > header nav a:hover,body > header nav a[aria-current]{background:#ffffff26}
+  body > header nav a.button{margin:.3rem .5rem 0;text-align:center;background:#fff!important;color:#c80d79!important;font-weight:800}
+  main .card,.card{border:1px solid #f3c2dc;border-radius:12px;background:#fff;box-shadow:0 1px 3px #6d125426;margin-inline:8px}
+  .profile-name,.panel-title{color:#b0006a}
+  .communities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .community-card{background:#fdeef6;border-radius:8px;padding:6px;text-align:center}
+}
+@media (max-width:600px){.cel-voltar{order:0}.cel-menu{order:2}body > header .wordmark{order:1}
+  /* abas do perfil numa fileira que desliza */
+  .home-tabs,.tabs,.profile-tabs,[role=tablist]{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding:0 8px!important;gap:4px}
+  .home-tabs::-webkit-scrollbar,.tabs::-webkit-scrollbar,.profile-tabs::-webkit-scrollbar,[role=tablist]::-webkit-scrollbar{display:none}
+  [role=tablist]>*,.home-tabs>*{flex:0 0 auto!important;white-space:nowrap}
+  .home-tabs{justify-content:flex-start!important;margin-inline:0!important}}
+@media (max-width:600px){
+  body > header .nav-inner{width:100%!important;max-width:none!important;justify-content:space-between!important;box-sizing:border-box}
+  .profile-center nav.home-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .profile-center nav.home-tabs>*{flex:0 0 auto!important}
+}

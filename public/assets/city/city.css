@@ -149,3 +149,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   .city-hud.bottom{right:4.4rem;flex-wrap:wrap}
   .city-bottom-actions{justify-content:flex-start}
 }
+/* ===== celular com a arte nova (01/12/2026): igual à arte da fundadora ===== */
+.city-celular{--cel-baixo:252px;font-family:'Trebuchet MS',Verdana,sans-serif}
+.city-celular .city-hud,.city-celular .city-toast{display:none!important}
+.city-celular .city-viewport{bottom:var(--cel-baixo)}
+.city-celular .city-map-backdrop{filter:blur(14px) brightness(.8)}
+.cel-topo{position:absolute;z-index:31;top:.5rem;left:.5rem;right:.5rem;pointer-events:none}
+.cel-cliente{pointer-events:auto;display:flex;align-items:center;gap:.6rem;padding:.45rem .7rem;border:2px solid #fff;border-radius:22px;background:linear-gradient(180deg,#fff,#ffeef7);box-shadow:0 0 0 2px #f3a6cf,0 6px 18px #6d125444;color:#6d1254}
+.cel-cliente .city-guide-portrait{flex:0 0 44px;width:44px;height:44px;border:2px solid #fb0790;border-radius:50%}
+.cel-cliente-txt{flex:1;min-width:0}
+.cel-cliente strong{display:block;font-size:1rem;line-height:1.1;color:#6d1254;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cel-cliente small{display:block;font-size:.72rem;color:#8a3b6d}
+.cel-meter{height:8px;margin-top:.25rem;border-radius:99px;background:#f6d3e6;overflow:hidden}
+.cel-meter span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#fb0790,#b03d9f)}
+.cel-pct{font-size:.85rem;color:#6d1254}
+.cel-baixo{position:absolute;z-index:31;left:0;right:0;bottom:0;height:var(--cel-baixo);display:flex;flex-direction:column;gap:.4rem;padding:.55rem .55rem 0;border-radius:22px 22px 0 0;background:linear-gradient(180deg,#d4087f,#a8006a);box-shadow:0 -6px 18px #4a002f55}
+.cel-baixo::before{content:'';align-self:center;width:44px;height:5px;margin:-.2rem 0 .1rem;border-radius:9px;background:#ffffff88}
+.cel-cartao{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:.55rem;min-height:46px;padding:.3rem .55rem .3rem .3rem;border:2px solid #fff;border-radius:16px;background:linear-gradient(180deg,#fff,#ffe6f3);color:#6d1254;cursor:pointer;box-shadow:0 3px 0 #8a0053}
+.cel-cartao:focus-visible{outline:3px solid #ffd86b;outline-offset:2px}
+.cel-selo{position:relative;flex:0 0 auto;padding:.4rem .6rem;border-radius:12px;background:linear-gradient(180deg,#ff4fb4,#d4087f);color:#fff;font-weight:900;font-size:.85rem;white-space:nowrap}
+.cel-selo .cin-pill-n{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;display:grid;place-items:center;border:2px solid #fff;border-radius:99px;background:#b03d9f;font-size:.7rem}
+.cel-txt{flex:1;min-width:0;line-height:1.15}.cel-txt b{display:block;font-size:.85rem}.cel-txt small{display:block;font-size:.7rem;color:#8a3b6d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cel-seta{font-size:1.5rem;font-weight:900;color:#b03d9f}
+.cel-nav{margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;height:64px;margin-inline:-.55rem;padding:0 .3rem .35rem;background:linear-gradient(180deg,#e81a91,#b8007a)}
+.cel-nav button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:2px;color:#fff;font-size:1.25rem;line-height:1}
+.cel-nav button small{font-size:.68rem;font-weight:700}
+.cel-nav button:focus-visible{outline:2px solid #ffd86b;border-radius:10px}
+.cel-nav .cel-m{justify-self:center;align-self:start;width:62px;height:62px;margin-top:-26px;display:grid;place-items:center;border:4px solid #ffd86b;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7cc8,#d4087f 70%);box-shadow:0 4px 12px #4a002f88;font:900 .95rem/0.9 'Trebuchet MS',sans-serif;text-align:center}
+.cel-mais{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem}
+.cel-mais .city-pill{justify-content:center;text-align:center}
+.city-celular ~ .ar-botao-a,body:has(.city-celular) .ar-botao-a{display:none}

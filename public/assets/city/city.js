@@ -55,16 +55,38 @@
     }catch{}
   }
   const progressText=()=>`${state.progress.done} de ${state.progress.total} respostas necessárias · ${state.progress.percent}%${state.progress.remaining?` · cerca de ${state.progress.minutes} min restantes`:''}`;
+  // ---- celular (01/12/2026): mapa vertical da arte da fundadora + barra e cartões como na arte ----
+  const MAPA_CEL='/assets/city/mapa-v2-celular.png',CEL_W=941,CEL_H=876;
+  const POS_CEL={investigacao:[0,12.3,26,18.3],fabrica:[25.5,3.2,29.8,21.7],cinema:[55.3,5.5,21.5,18.8],escola:[77,7.2,23,22.8],mercado:[15.9,23.2,25.5,21.1],cafeteria:[40.9,23.7,18.6,18.3],boutique:[59.5,24.9,17.5,19.4],academia:[77,32.9,23,20.5],banco:[0,37.4,26.6,20.5],copiadora:[60.6,45.4,19.7,17.1],prefeitura:[2.7,58,29.2,20.5],sede:[70.1,54.6,29.9,42.2],estudio:[52.6,72.8,17.5,20.5],lanhouse:[2.1,75.1,24.4,20.5]};
+  const celQuery=matchMedia('(max-width:600px)');
+  const celular=()=>/mapa-v2/.test(state?.map||'')&&celQuery.matches;
+  const asp=()=>celular()?[CEL_W,CEL_H]:[1672,941];
+  const posDe=b=>{const p=celular()&&POS_CEL[b.id];return p?{x:p[0],y:p[1],w:p[2],h:p[3]}:b;};
+  const entradaDe=b=>{const p=posDe(b);return celular()?[+(p.x+p.w/2).toFixed(1),+(p.y+p.h).toFixed(1)]:b.entrance;};
+  celQuery.addEventListener?.('change',()=>{if(state&&!building){avatarPos=celular()?[50,66]:[50,79];render();}});
+  function celHud(){
+    if(!celular())return '';
+    return `<div class="cel-topo"><div class="cel-cliente"><span class="city-guide-portrait" data-guide="nany" aria-hidden="true"></span><div class="cel-cliente-txt"><strong>${esc(state.profile.nome||state.project.title)}</strong><small class="cel-prog">⭐ ${state.progress.done} de ${state.progress.total} respostas necessárias</small><div class="city-meter cel-meter"><span style="width:${state.progress.percent}%"></span></div></div><b class="cel-pct">${state.progress.percent}%</b></div></div>
+      <div class="cel-baixo">
+        <button type="button" class="cel-cartao" data-action="cinema"><span class="cel-selo cel-selo-cinema">🎬 CINEMA<span class="cin-pill-n" hidden></span></span><span class="cel-txt"><b>Aprovações pendentes</b><small>O que preciso aprovar</small></span><span class="cel-seta" aria-hidden="true">›</span></button>
+        <button type="button" class="cel-cartao" data-action="dossier"><span class="cel-selo">📁 Dossiê</span><span class="cel-txt"><b>Visão do seu projeto</b><small>Respostas, etapas e documentos</small></span><span class="cel-seta" aria-hidden="true">›</span></button>
+        <button type="button" class="cel-cartao" data-action="help"><span class="cel-selo">💬 Nany · Ajuda</span><span class="cel-txt"><small>Tire dúvidas e receba dicas</small></span><span class="cel-seta" aria-hidden="true">›</span></button>
+        <nav class="cel-nav" aria-label="Navegação da cidade"><button type="button" data-action="desktop"><span aria-hidden="true">⌂</span><small>Início</small></button><button type="button" data-action="fullscreen"><span aria-hidden="true">⛶</span><small>Tela cheia</small></button><button type="button" class="cel-m" data-action="${state.admin?'maryos':'next'}" aria-label="${state.admin?'MA RY OS':'Próximo local'}"><span>Ma<br>Ry</span></button><button type="button" data-action="projeto"><span aria-hidden="true">✎</span><small>Meu projeto</small></button><button type="button" data-action="mais"><span aria-hidden="true">▦</span><small>Mais</small></button></nav>
+      </div>`;
+  }
+  function menuMais(){
+    showPanel(`<h2>Mais na cidade</h2><div class="cel-mais">${[['passport','🛂 Passaporte'],['next','➡️ Próximo local'],['academia','🏋️ Mary Gym'],['escola','🎓 Mary School'],['copiadora','🖨️ Mary Copy'],['zoomin','＋ Aproximar'],['zoomout','－ Afastar'],['settings','⚙️ Configurações'],...(state.admin?[['maryos','🏙️ MA RY OS'],['admin','✏️ Editar City']]:[])].map(([a,t])=>`<button type="button" class="city-pill" data-action="${a}" data-fecha-painel="1">${t}</button>`).join('')}</div>`);
+  }
   function render(){
     const bs=state.buildings;
-    root.innerHTML=`<div class="city-shell">
+    root.innerHTML=`<div class="city-shell${celular()?' city-celular':''}">
       <div class="city-viewport" id="city-viewport" aria-label="Mapa da MA RY City">
-        <img class="city-map-backdrop" src="${esc(state.map)}" alt="" aria-hidden="true">
-        <div class="city-scene${pintado()?' mapa-pintado':''}" id="city-scene">
-          <img class="city-map" src="${esc(state.map)}" alt="Cidade isométrica da MA RY com dez estabelecimentos ao redor de uma praça">
+        <img class="city-map-backdrop" src="${celular()?MAPA_CEL:esc(state.map)}" alt="" aria-hidden="true">
+        <div class="city-scene${pintado()?' mapa-pintado':''}" id="city-scene" style="aspect-ratio:${asp()[0]}/${asp()[1]}">
+          <img class="city-map" src="${celular()?MAPA_CEL:esc(state.map)}" alt="Cidade isométrica da MA RY com dez estabelecimentos ao redor de uma praça">
           <!-- 01/12: a fundadora não quer caminho no mapa em nenhum login (sem tracejado e sem números de etapa) -->
           ${bs.map(b=>`<button type="button" class="city-hotspot" data-building="${esc(b.id)}" data-status="${esc(state.state[b.id])}" aria-label="${esc(b.name)}: ${esc(b.subtitle)}; etapa ${journey.indexOf(b.id)+1}; ${esc(statusLabel(state.state[b.id]))}" aria-disabled="${state.state[b.id]==='nao_aplicavel'}"
-            style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%"><span class="city-sign">${esc(b.name)}<small>${esc(b.subtitle)}</small></span></button>`).join('')}
+            style="left:${posDe(b).x}%;top:${posDe(b).y}%;width:${posDe(b).w}%;height:${posDe(b).h}%"><span class="city-sign">${esc(b.name)}<small>${esc(b.subtitle)}</small></span></button>`).join('')}
           ${cinemaSpot()}
           ${academiaSpot()}
           ${escolaSpot()}
@@ -78,6 +100,7 @@
         <div class="city-progress"><span class="city-guide-portrait" data-guide="nany" aria-hidden="true"></span><div><strong>${esc(state.profile.nome||state.project.title)}</strong><div class="city-meter"><span style="width:${state.progress.percent}%"></span></div><small>${esc(progressText())}</small></div></div>
         <div class="city-bottom-actions"><button class="city-pill city-passport-launch" data-action="passport">Passaporte</button><button class="city-pill" data-action="zoomout" aria-label="Diminuir zoom">−</button><button class="city-pill" data-action="zoomin" aria-label="Aumentar zoom">+</button>
           <button class="city-pill" data-action="next">Próximo local</button><button class="city-pill" data-action="dossier">Dossiê</button><button class="city-pill" data-action="help">Nany · ajuda</button>${state.admin?'<button class="city-pill" data-action="admin">Editar City</button>':''}</div></div>
+      ${celHud()}
       <div id="city-walk-controls" class="city-walk-controls" hidden><button class="city-pill strong" data-action="skipwalk">Pular caminhada</button></div>
       <section class="city-interior" id="city-interior" hidden aria-label="Interior do estabelecimento">
         <img id="city-interior-bg" class="city-interior-bg" alt=""><div class="city-interior-shade"></div>
@@ -106,6 +129,7 @@
   function updateHud(){
     root.querySelector('.city-meter span').style.width=state.progress.percent+'%';
     root.querySelector('.city-progress small').textContent=progressText();
+    root.querySelectorAll('.cel-meter span').forEach(x=>x.style.width=state.progress.percent+'%');const cp=root.querySelector('.cel-prog');if(cp)cp.textContent=`⭐ ${state.progress.done} de ${state.progress.total} respostas necessárias`;const pc=root.querySelector('.cel-pct');if(pc)pc.textContent=state.progress.percent+'%';
     const modo=root.querySelector('[data-action=mode]');if(modo)modo.textContent='Modo '+(state.mode==='detalhado'?'detalhado':'rápido');
     root.querySelectorAll('.cq-modo [data-action]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.action==='mode-'+state.mode)));
     for(const b of state.buildings){
@@ -125,7 +149,7 @@
     const viewport=root.querySelector('#city-viewport');
     // o mapa sempre cobre a tela inteira: nunca aparece borda vazia (pedido da fundadora)
     const maxX=0,minX=Math.min(0,viewport.clientWidth-sceneWidth*zoom);
-    const maxY=0,minY=Math.min(0,viewport.clientHeight-sceneWidth*941/1672*zoom);
+    const maxY=0,minY=Math.min(0,viewport.clientHeight-sceneWidth*asp()[1]/asp()[0]*zoom);
     panX=Math.max(Math.min(maxX,panX),Math.min(minX,maxX));
     panY=Math.max(Math.min(maxY,panY),Math.min(minY,maxY));
     root.querySelector('#city-scene').style.transform=`translate(${panX}px,${panY}px) scale(${zoom})`;
@@ -133,10 +157,10 @@
   function sizeScene(){
     const viewport=root.querySelector('#city-viewport');
     if(!viewport)return;
-    sceneWidth=Math.max(viewport.clientWidth,viewport.clientHeight*1672/941);
+    sceneWidth=Math.max(viewport.clientWidth,viewport.clientHeight*asp()[0]/asp()[1]);
     root.querySelector('#city-scene').style.width=sceneWidth+'px';
     panX=(viewport.clientWidth-sceneWidth*zoom)/2;
-    panY=(viewport.clientHeight-sceneWidth*941/1672*zoom)/2;
+    panY=(viewport.clientHeight-sceneWidth*asp()[1]/asp()[0]*zoom)/2;
     updateTransform();
   }
   function changeZoom(delta){
@@ -156,7 +180,7 @@
     walkControls.hidden=false;sprite.classList.add('walking');
     const start=lastBuilding?(lastBuilding.route||[]).slice().reverse():[];
     const destination=b.route||[];
-    const path=[destination.at(-1)||b.entrance]; // sem percorrer trajeto na tela (01/12): vai direto à porta
+    const path=[celular()?entradaDe(b):(destination.at(-1)||b.entrance)]; // sem percorrer trajeto na tela (01/12): vai direto à porta
     for(const point of path){
       if(token!==walkToken)return;
       if(skipWalk||fastWalk||reduced.matches){sprite.style.transition='none';setAvatar(point);break;}
@@ -330,12 +354,12 @@
   // Cinema MA RY (26/11/2026): onde o cliente aprova o que a MA RY produziu. Fica fora da jornada do briefing
   // (não entra no passaporte nem na ordem dos locais). Desenho próprio em SVG, sem imagem de terceiros.
   const pintado=()=>/mapa-v2/.test(state?.map||''); // arte nova: Cine Mary, Mary Gym, Mary School e Mary Copy já estão desenhados no mapa
-  const noMapa=(antigo,novo)=>pintado()?`left:${novo.x}%;top:${novo.y}%;width:${novo.w}%;height:${novo.h}%`:`left:${antigo.x}%;top:${antigo.y}%;width:${antigo.w}%`;
+  const noMapa=(antigo,novo,id)=>celular()&&POS_CEL[id]?`left:${POS_CEL[id][0]}%;top:${POS_CEL[id][1]}%;width:${POS_CEL[id][2]}%;height:${POS_CEL[id][3]}%`:pintado()?`left:${novo.x}%;top:${novo.y}%;width:${novo.w}%;height:${novo.h}%`:`left:${antigo.x}%;top:${antigo.y}%;width:${antigo.w}%`;
   const CINEMA_V2={x:56.2,y:10.6,w:18.5,h:18},ACADEMIA_V2={x:81.9,y:34,w:18,h:16},ESCOLA_V2={x:79.5,y:9,w:19.7,h:25},COPIADORA_V2={x:64,y:47.8,w:12.3,h:19};
   const CINEMA_POS={x:13.5,y:10.5,w:8.5}; // no bosque acima da Delegacia e do Mercado, fora das placas e dos painéis
   function cinemaSpot(){
     const luzes=Array.from({length:9},(_,i)=>`<circle class="cin-bulb" cx="${16+i*11}" cy="19" r="2.2" fill="#FEFFC7"/>`).join('');
-    return `<button type="button" class="city-cinema-spot" data-action="cinema" style="${noMapa(CINEMA_POS,CINEMA_V2)}" aria-label="Cinema MA RY: o que preciso aprovar?">
+    return `<button type="button" class="city-cinema-spot" data-action="cinema" style="${noMapa(CINEMA_POS,CINEMA_V2,'cinema')}" aria-label="Cinema MA RY: o que preciso aprovar?">
       <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M8 40h104v52H8z" fill="#f6c3e0" stroke="#6d1254" stroke-width="2"/><path d="M4 36h112v8H4z" fill="#B03D9F"/>
       <path d="M10 36 18 8h84l8 28z" fill="#FB0790" stroke="#FEFFC7" stroke-width="2.5"/>${luzes}<text x="60" y="31" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="11" font-weight="900" fill="#FEFFC7" letter-spacing="1.5">CINEMA</text>
       <rect x="14" y="50" width="18" height="26" rx="2" fill="#FEFFC7" stroke="#B03D9F" stroke-width="2"/><path d="M18 56h10M18 61h10M18 66h6" stroke="#FB0790" stroke-width="2"/>
@@ -363,7 +387,7 @@
   // Também fica fora da jornada do briefing. Desenho próprio em SVG (halteres), sem imagem de terceiros.
   const ACADEMIA_POS={x:61.5,y:63,w:8}; // no canteiro entre a praça e a Agência, longe dos botões do topo
   function academiaSpot(){
-    return `<button type="button" class="city-academia-spot" data-action="academia" style="${noMapa(ACADEMIA_POS,ACADEMIA_V2)}" aria-label="Academia MA RY: o que eu preciso fazer?">
+    return `<button type="button" class="city-academia-spot" data-action="academia" style="${noMapa(ACADEMIA_POS,ACADEMIA_V2,'academia')}" aria-label="Academia MA RY: o que eu preciso fazer?">
       <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 38h100v54H10z" fill="#FEFFC7" stroke="#6d1254" stroke-width="2"/><path d="M4 30h112v10H4z" fill="#B03D9F"/>
       <rect x="22" y="6" width="76" height="24" rx="6" fill="#FB0790" stroke="#FEFFC7" stroke-width="2.5"/><text x="60" y="23" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="11" font-weight="900" fill="#FEFFC7" letter-spacing="1">ACADEMIA</text>
       <g fill="#6d1254"><rect x="30" y="49" width="60" height="5" rx="2"/><rect x="24" y="42" width="8" height="19" rx="2"/><rect x="16" y="45" width="7" height="13" rx="2"/><rect x="88" y="42" width="8" height="19" rx="2"/><rect x="97" y="45" width="7" height="13" rx="2"/></g>
@@ -393,7 +417,7 @@
   // Escola MA RY ("Como eu devo fazer?") e Copiadora MA RY ("O que posso utilizar?") · 01/12/2026. Fora da jornada do briefing, como Cinema e Academia.
   const ESCOLA_POS={x:29,y:79,w:8},COPIADORA_POS={x:45,y:81,w:7.5}; // calçada e parque ao sul da praça, sem cobrir nenhum prédio
   function escolaSpot(){
-    return `<button type="button" class="city-escola-spot city-extra-spot" data-action="escola" style="${noMapa(ESCOLA_POS,ESCOLA_V2)}" aria-label="Escola MA RY: como eu devo fazer?">
+    return `<button type="button" class="city-escola-spot city-extra-spot" data-action="escola" style="${noMapa(ESCOLA_POS,ESCOLA_V2,'escola')}" aria-label="Escola MA RY: como eu devo fazer?">
       <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M8 44h104v52H8z" fill="#FEFFC7" stroke="#6d1254" stroke-width="2"/><path d="M2 46L60 14l58 32z" fill="#B03D9F" stroke="#6d1254" stroke-width="2"/>
       <rect x="30" y="24" width="60" height="18" rx="5" fill="#FB0790" stroke="#FEFFC7" stroke-width="2"/><text x="60" y="37" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="10" font-weight="900" fill="#FEFFC7" letter-spacing="1">ESCOLA</text>
       <circle cx="60" cy="58" r="7" fill="#fff" stroke="#6d1254" stroke-width="2"/><path d="M60 54v4l3 2" stroke="#6d1254" stroke-width="1.6" fill="none"/>
@@ -401,7 +425,7 @@
       <span class="city-sign">Mary School<small>Revisão e orientação</small></span></button>`;
   }
   function copiadoraSpot(){
-    return `<button type="button" class="city-copiadora-spot city-extra-spot" data-action="copiadora" style="${noMapa(COPIADORA_POS,COPIADORA_V2)}" aria-label="Copiadora MA RY: o que posso utilizar?">
+    return `<button type="button" class="city-copiadora-spot city-extra-spot" data-action="copiadora" style="${noMapa(COPIADORA_POS,COPIADORA_V2,'copiadora')}" aria-label="Copiadora MA RY: o que posso utilizar?">
       <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M10 36h100v56H10z" fill="#FEFFC7" stroke="#6d1254" stroke-width="2"/><path d="M4 28h112v10H4z" fill="#FB0790"/>
       <rect x="20" y="6" width="80" height="22" rx="6" fill="#B03D9F" stroke="#FEFFC7" stroke-width="2.5"/><text x="60" y="21" text-anchor="middle" font-family="Trebuchet MS,Verdana,sans-serif" font-size="10" font-weight="900" fill="#FEFFC7" letter-spacing="1">COPIADORA</text>
       <rect x="34" y="50" width="52" height="22" rx="4" fill="#6d1254"/><rect x="42" y="42" width="36" height="12" fill="#fff" stroke="#6d1254" stroke-width="2"/><rect x="42" y="66" width="36" height="14" fill="#fff" stroke="#6d1254" stroke-width="2"/><path d="M47 71h26M47 75h18" stroke="#FB0790" stroke-width="2"/></svg>
@@ -456,7 +480,7 @@
       if(!pointer||pointer.id!==event.pointerId)return;
       if(pointer.type==='pan'){panX=pointer.px+event.clientX-pointer.x;panY=pointer.py+event.clientY-pointer.y;updateTransform();}
       else{
-        const dx=(event.clientX-pointer.x)/(sceneWidth*zoom)*100,dy=(event.clientY-pointer.y)/(sceneWidth*941/1672*zoom)*100;
+        const dx=(event.clientX-pointer.x)/(sceneWidth*zoom)*100,dy=(event.clientY-pointer.y)/(sceneWidth*asp()[1]/asp()[0]*zoom)*100;
         pointer.b.x=Math.max(0,Math.min(100-pointer.b.w,pointer.bx+dx));
         pointer.b.y=Math.max(0,Math.min(100-pointer.b.h,pointer.by+dy));
         pointer.hot.style.left=pointer.b.x+'%';pointer.hot.style.top=pointer.b.y+'%';pointer.moved=true;
@@ -499,6 +523,8 @@
       if(action==='settings')settings();
       if(action==='passport')passport();
       if(action==='closepanel')root.querySelector('#city-panel').hidden=true;
+      if(action==='mais'){menuMais();return;}
+      if(event.target.closest('[data-fecha-painel]'))root.querySelector('#city-panel').hidden=true;
       if(action==='zoomin')changeZoom(.2);
       if(action==='zoomout')changeZoom(-.2);
       if(action==='route'){updateRoute();}
