@@ -209,7 +209,7 @@
 /* celular: os cantos de baixo têm o botão da Nena e o do player; a pasta fica no meio */
 @media (max-width:600px){.os-pasta{right:auto;left:calc(50% - 39px);z-index:3}}
 /* 01/12/2026 · celular: "Todos os programas" em tela inteira */
-.os-folha{position:fixed;z-index:100010;left:0;right:0;top:0;bottom:42px;display:flex;flex-direction:column;background:#fff6fb;font-family:'Trebuchet MS',Verdana,sans-serif;color:#6d1254}
+.os-folha{position:fixed;z-index:200050;left:0;right:0;top:0;bottom:42px;display:flex;flex-direction:column;background:#fff6fb;font-family:'Trebuchet MS',Verdana,sans-serif;color:#6d1254}
 .os-folha-topo{display:flex;align-items:center;gap:.5rem;min-height:54px;padding:0 .6rem;background:linear-gradient(180deg,#e8329b,#c80d79);color:#fff}
 .os-folha-topo strong{flex:1;font-size:1.05rem}
 .os-folha-logo{height:26px;width:auto;filter:brightness(0) invert(1)}
