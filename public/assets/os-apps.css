@@ -208,20 +208,32 @@
 .xpe-menubar>.xpe-menu>button:hover,.xpe-menubar>.xpe-menu>button[aria-expanded=true]{background:var(--xp-taskbar,#fb0790)!important;color:#fff!important}
 /* celular: os cantos de baixo têm o botão da Nena e o do player; a pasta fica no meio */
 @media (max-width:600px){.os-pasta{right:auto;left:calc(50% - 39px);z-index:3}}
-/* 01/12/2026 · celular: "Todos os programas" em tela inteira */
-.os-folha{position:fixed;z-index:200050;left:0;right:0;top:0;bottom:42px;display:flex;flex-direction:column;background:#fff6fb;font-family:'Trebuchet MS',Verdana,sans-serif;color:#6d1254}
-.os-folha-topo{display:flex;align-items:center;gap:.5rem;min-height:54px;padding:0 .6rem;background:linear-gradient(180deg,#e8329b,#c80d79);color:#fff}
-.os-folha-topo strong{flex:1;font-size:1.05rem}
-.os-folha-logo{height:26px;width:auto;filter:brightness(0) invert(1)}
-.os-folha-voltar{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
-.os-folha-voltar svg{width:24px;height:24px}
-.os-folha-lista{flex:1;overflow:auto;padding:.5rem;display:grid;align-content:start;gap:.4rem}
-.os-folha-item{display:flex;align-items:center;gap:.7rem;min-height:52px;padding:.4rem .8rem;border:1px solid #f3c2dc;border-radius:12px;background:#fff;color:#6d1254;font:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 3px #6d125422}
-.os-folha-item span{font-size:1.35rem;width:1.8rem;text-align:center}
-.os-folha-item b{flex:1;font-size:.98rem}
-.os-folha-item i{font-style:normal;font-size:1.4rem;color:#b03d9f}
-.os-folha .os-folha-topo{background:linear-gradient(180deg,#e8329b,#c80d79)!important;color:#fff!important;border:0!important}
-.os-folha .os-folha-topo strong{color:#fff!important}
-.os-folha .os-folha-voltar{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important;min-width:0!important;padding:0!important}
-.os-folha .os-folha-item{background:#fff!important;box-shadow:0 1px 3px #6d125422!important}
+/* 01/12/2026 · celular: "Todos os programas" em tela inteira · 05/12: no mesmo visual do menu Iniciar */
+.os-folha{--xp-taskbar:#fb0790;--fl-claro:color-mix(in srgb,var(--xp-taskbar) 55%,#fff);--fl-escuro:color-mix(in srgb,var(--xp-taskbar) 72%,#000);position:fixed;z-index:200050;left:0;right:0;top:0;bottom:40px;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:2px solid var(--fl-escuro);border-bottom:0;border-radius:8px 8px 0 0;box-shadow:4px -4px 14px #0004;font-family:Tahoma,Verdana,sans-serif;color:#000;animation:os-folha-entra .16s ease-out}
+@keyframes os-folha-entra{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.os-folha{animation:none}}
+.os-folha .os-folha-topo{display:flex;align-items:center;justify-content:flex-start;gap:.6rem;width:auto!important;max-width:none!important;min-height:74px;margin:0!important;padding:.55rem .7rem .55rem .4rem!important;background:linear-gradient(var(--fl-claro),var(--xp-taskbar) 60%,var(--fl-escuro))!important;border:0!important;border-bottom:2px solid #f59a35!important;border-radius:6px 6px 0 0;color:#fff!important;text-shadow:1px 1px 1px #0005}
+.os-folha .os-folha-voltar{flex:none;display:grid;place-items:center;width:36px!important;height:44px!important;min-width:0!important;padding:0!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:#fff!important;cursor:pointer}
+.os-folha .os-folha-voltar:active{background:#ffffff33!important}
+.os-folha-voltar svg{width:24px;height:24px;filter:drop-shadow(1px 1px 1px #0005)}
+.os-folha-foto{flex:none;display:grid;place-items:center;width:46px;height:46px;border:2px solid #fff;border-radius:6px;background:#fff;font-size:1.7rem;line-height:1;text-shadow:none;box-shadow:0 1px 4px #0004}
+.os-folha-quem{flex:1;min-width:0;display:flex;flex-direction:column}
+.os-folha .os-folha-quem strong{color:#fff!important;font:700 1.08rem/1.15 'Trebuchet MS',Tahoma,sans-serif}
+.os-folha-quem small{font-size:.8rem;opacity:.95}
+.os-folha-logo{flex:none;height:26px;width:auto;filter:brightness(0) invert(1) drop-shadow(1px 1px 1px #0004)}
+.os-folha-lista{flex:1;min-height:0;overflow:auto;padding:.35rem .4rem;display:flex;flex-direction:column;background:#fff;overscroll-behavior:contain}
+.os-folha .os-folha-item{display:flex!important;align-items:center;gap:.75rem;width:100%;min-height:58px;margin:0!important;padding:.45rem .6rem!important;border:0!important;border-bottom:1px solid #f3d6e6!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important;color:#000!important;font:inherit;text-align:left;cursor:pointer}
+.os-folha .os-folha-item:last-child{border-bottom:0!important}
+.os-folha .os-folha-item:active,.os-folha .os-folha-item:focus-visible{background:var(--xp-taskbar)!important;color:#fff!important;outline:none}
+.os-folha .os-folha-item:active small,.os-folha .os-folha-item:focus-visible small{color:#fff!important}
+.os-folha-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;font-size:1.65rem;line-height:1}
+.os-folha-ico svg{width:32px;height:32px}
+.os-folha-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.os-folha-txt b{font-size:1rem;font-weight:700}
+.os-folha-txt small{color:#6d6d6d;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.os-folha-item i{flex:none;display:grid;place-items:center;width:20px;height:20px;border:1px solid #fff;border-radius:3px;background:#3cb34a;box-shadow:0 0 0 1px #2a8a35;color:#fff;font-style:normal;font-size:.7rem}
+.os-folha .os-folha-rodape{position:static!important;flex:none;display:flex;padding:.35rem .6rem!important;width:auto!important;max-width:none!important;margin:0!important;border-radius:0!important;box-shadow:none!important;justify-content:flex-end;padding:.35rem .6rem;background:linear-gradient(var(--fl-claro),var(--xp-taskbar) 60%,var(--fl-escuro))!important;border-top:1px solid var(--fl-escuro)}
+.os-folha .os-folha-sair{display:flex!important;align-items:center;gap:.35rem;min-height:40px;padding:0 .8rem!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;color:#fff!important;font:700 .95rem Tahoma,sans-serif;text-shadow:1px 1px 1px #0005;cursor:pointer}
+.os-folha .os-folha-sair:active{background:#ffffff33!important}
+.os-folha-sair svg{width:20px;height:20px}
 body:has(.os-folha) .bp-abrir,body:has(.os-folha) .ar-botao-a{display:none!important}

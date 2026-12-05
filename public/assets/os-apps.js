@@ -195,9 +195,9 @@
   const JOGOS_ANTIGOS = ['jogo', 'paciencia', 'batalha', 'blocos', 'bichinho'];
   function gruposCascata() {
     const antigos = JOGOS_ANTIGOS.map(id => document.querySelector(`#pub-menu [data-pub-abrir="${id}"], #xp-start-menu [data-xp-action="${id}"]`)).filter(Boolean)
-      .map(b => ({ ico: b.querySelector('img,svg') ? '🎮' : '🎮', nome: ((b.querySelector('b') || b.querySelector('span'))?.textContent || b.textContent).trim(), acao: () => b.click(), botao: b }));
+      .map(b => ({ ico: b.querySelector('img,svg') ? '🎮' : '🎮', nome: ((b.querySelector('b') || b.querySelector('span'))?.textContent || b.textContent).trim(), desc: (b.querySelector('small')?.textContent.trim() || '').replace(/^Jogos\s*·\s*/, '').replace(/^./, c => c.toUpperCase()), icoHtml: b.querySelector('svg')?.outerHTML || '', acao: () => b.click(), botao: b }));
     const grupos = {};
-    for (const [g, ids] of Object.entries(GRUPOS)) grupos[g] = ids.filter(id => APPS[id]).map(id => ({ ico: APPS[id].icone, nome: APPS[id].nome, acao: () => abrir(id) }));
+    for (const [g, ids] of Object.entries(GRUPOS)) grupos[g] = ids.filter(id => APPS[id]).map(id => ({ ico: APPS[id].icone, nome: APPS[id].nome, desc: APPS[id].desc || '', acao: () => abrir(id) }));
     grupos.Jogos = [...grupos.Jogos, ...antigos];
     grupos.Acessórios = [{ ico: '📝', nome: 'Bloco de notas', acao: blocoDeNotas }, { ico: '🌌', nome: 'Protetores de tela', acao: () => abrir('protetor') }];
     if (souAdmin) grupos.Administração = [{ ico: '💬', nome: 'Mensagens dos clientes', acao: () => abrir('mensagens') }, { ico: '🛡️', nome: 'Moderação', acao: () => abrir('moderacao') }, { ico: '📔', nome: 'Cadernos recebidos', acao: () => abrir('cadernos') }, { ico: '🧸', nome: 'Cantinho das Crianças', acao: () => abrir('criancas') }, { ico: '👁️', nome: 'Ver o site como visitante', acao: verComoVisitante }, { ico: '🎭', nome: 'Ensaiar conversa com a Nena', acao: ensaioNena }];
@@ -304,27 +304,38 @@
   // ---------- celular: "Todos os programas" numa folha de tela inteira (pastas → programas, com voltar) ----------
   function folhaCelular(botao) {
     const grupos = gruposCascata();
-    const pastas = Object.entries(grupos).filter(([, it]) => it.length).map(([nome, itens]) => ({ ico: ICONE_GRUPO[nome] || '📁', nome, itens }));
+    const pastas = Object.entries(grupos).filter(([, it]) => it.length).map(([nome, itens]) => ({ ico: ICONE_GRUPO[nome] || '📁', nome, itens, desc: itens.length + (itens.length === 1 ? ' programa' : ' programas') }));
     const folha = el('section', 'os-folha'); folha.setAttribute('role', 'dialog'); folha.setAttribute('aria-label', 'Todos os programas');
+    // 05/12: mesmo visual do menu Iniciar (topo na cor da barra, lista branca, rodapé na cor da barra)
+    const cor = getComputedStyle(botao).getPropertyValue('--xp-taskbar').trim(); if (cor) folha.style.setProperty('--xp-taskbar', cor);
     ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => folha.addEventListener(ev, e => e.stopPropagation()));
+    const svgVoltar = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const desenhar = pasta => {
       folha.innerHTML = '';
+      const volta = e => { e.stopPropagation(); if (pasta) desenhar(null); else fecharCascata(); };
       const topo = el('header', 'os-folha-topo');
-      const voltar = el('button', 'os-folha-voltar'); voltar.type = 'button'; voltar.setAttribute('aria-label', pasta ? 'Voltar às pastas' : 'Fechar');
-      voltar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      voltar.addEventListener('click', e => { e.stopPropagation(); if (pasta) desenhar(null); else fecharCascata(); });
-      const t = el('strong', '', pasta ? pasta.ico + ' ' + pasta.nome : 'Todos os programas');
+      const voltar = el('button', 'os-folha-voltar'); voltar.type = 'button'; voltar.setAttribute('aria-label', pasta ? 'Voltar às pastas' : 'Voltar ao Iniciar');
+      voltar.innerHTML = svgVoltar; voltar.addEventListener('click', volta);
+      const foto = el('span', 'os-folha-foto', pasta ? pasta.ico : '📂'); foto.setAttribute('aria-hidden', 'true');
+      const quem = el('span', 'os-folha-quem');
+      quem.append(el('strong', '', pasta ? pasta.nome : 'Todos os programas'), el('small', '', pasta ? pasta.desc : 'Escolha uma pasta'));
       const logo = el('img', 'os-folha-logo'); logo.src = '/assets/ma-ry-logo-transparente.png'; logo.alt = 'MA RY';
-      topo.append(voltar, t, logo);
+      topo.append(voltar, foto, quem, logo);
       const lista = el('div', 'os-folha-lista');
       for (const it of (pasta ? pasta.itens : pastas)) {
         const b = el('button', 'os-folha-item'); b.type = 'button';
-        b.innerHTML = '<span aria-hidden="true"></span><b></b>' + (pasta ? '' : '<i aria-hidden="true">›</i>');
-        b.querySelector('span').textContent = it.ico; b.querySelector('b').textContent = it.nome;
+        b.innerHTML = '<span class="os-folha-ico" aria-hidden="true"></span><span class="os-folha-txt"><b></b><small></small></span>' + (pasta ? '' : '<i aria-hidden="true">▶</i>');
+        if (it.icoHtml) b.querySelector('.os-folha-ico').innerHTML = it.icoHtml; else b.querySelector('.os-folha-ico').textContent = it.ico; b.querySelector('b').textContent = it.nome;
+        const d = b.querySelector('small'); if (it.desc) d.textContent = it.desc; else d.remove();
         b.addEventListener('click', e => { e.stopPropagation(); if (pasta) { fecharCascata(); fecharMenus(); it.acao(); } else desenhar(it); });
         lista.append(b);
       }
-      folha.append(topo, lista);
+      const rodape = el('footer', 'os-folha-rodape');
+      const sair = el('button', 'os-folha-sair'); sair.type = 'button';
+      sair.innerHTML = svgVoltar + '<span></span>'; sair.querySelector('span').textContent = pasta ? 'Voltar às pastas' : 'Voltar ao Iniciar';
+      sair.addEventListener('click', volta);
+      rodape.append(sair);
+      folha.append(topo, lista, rodape);
     };
     desenhar(null);
     document.body.append(folha); cascataEl = folha;
