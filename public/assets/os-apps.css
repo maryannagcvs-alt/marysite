@@ -71,7 +71,7 @@
 .sc-desafio-mini:first-of-type{border-top:0}
 .sc-desafio-mini p{margin:0}
 .sc-desafio-mini small{color:#7a4a68}
-/* Burn Book da galera (seção nova no fim da página do Burn Book) */
+/* Livro do Arraso da galera (seção nova no fim da página do Livro do Arraso) */
 .bb-galera{margin-top:14px}
 .bb-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0}
 .bb-foto{display:grid;gap:3px;padding:5px 5px 7px;border:0;border-radius:3px;background:#fff;color:#3b0a2c;box-shadow:0 3px 8px #69275933;font:11px Tahoma,sans-serif;cursor:pointer;transform:rotate(-1.5deg)}

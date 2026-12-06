@@ -97,25 +97,25 @@ export function createPages(viewsDir) {
       return sendHtml(res, 200, shell('Política de Privacidade', 'pagina-privacidade', privacidadeHtml(empresa, { retencaoDias: Number(process.env.ATENDIMENTO_RETENCAO_DIAS || 180) })));
     }
 
-    // ---------- Burn Book ----------
+    // ---------- Livro do Arraso ----------
     if (p === '/burn-book') {
       const posts = db.prepare('SELECT * FROM posts WHERE published = 1 ORDER BY date DESC, created_at DESC').all();
       const list = posts.length ? '<div class="burn-posts">' + posts.map(postCard).join('') + '</div>' : '<p>Os primeiros artigos aparecerão aqui.</p>';
-      return sendHtml(res, 200, fill(view('burn-book.html'), { POSTS: list + (isAdmin ? '<p><a href="/burn-book/editar">+ Escrever no Burn Book</a></p>' : '') }));
+      return sendHtml(res, 200, fill(view('burn-book.html'), { POSTS: list + (isAdmin ? '<p><a href="/burn-book/editar">+ Escrever no Livro do Arraso</a></p>' : '') }));
     }
     if (p === '/burn-book/editar' || p === '/burn-book/editar/') {
       if (!isAdmin) return redirect(res, user ? '/burn-book' : '/cliente');
       const editing = url.searchParams.get('id') ? db.prepare('SELECT * FROM posts WHERE id = ?').get(url.searchParams.get('id')) : null;
       if (req.method === 'POST') return savePost(ctx, editing);
       const all = db.prepare('SELECT id, title, date, published FROM posts ORDER BY date DESC').all();
-      return sendHtml(res, 200, shell('Editar Burn Book', 'burn-book burn-editor', editorHtml(editing, all, url.searchParams.get('ok'))));
+      return sendHtml(res, 200, shell('Editar Livro do Arraso', 'burn-book burn-editor', editorHtml(editing, all, url.searchParams.get('ok'))));
     }
     const post = /^\/burn-book\/([a-z0-9-]{1,90})$/.exec(p);
     if (post) {
       const row = db.prepare('SELECT * FROM posts WHERE slug = ?').get(post[1]);
       if (!row || (!row.published && !isAdmin)) return false;
       const paragraphs = row.content.split(/\n{2,}/).map(par => '<p>' + esc(par).replace(/\n/g, '<br>') + '</p>').join('');
-      return sendHtml(res, 200, shell(row.title, 'burn-book', `<section class="card"><a href="/burn-book">← Burn Book</a><p class="burn-meta">${esc(row.category)} · ${esc(fmtDate(row.date))}</p><h1>${esc(row.title)}</h1>${row.cover_upload_id ? `<img class="burn-cover" src="/burn-book/capa/${esc(row.id)}" alt="">` : ''}${paragraphs}${isAdmin ? `<p><a href="/burn-book/editar?id=${esc(row.id)}">Editar</a></p>` : ''}</section>`));
+      return sendHtml(res, 200, shell(row.title, 'burn-book', `<section class="card"><a href="/burn-book">← Livro do Arraso</a><p class="burn-meta">${esc(row.category)} · ${esc(fmtDate(row.date))}</p><h1>${esc(row.title)}</h1>${row.cover_upload_id ? `<img class="burn-cover" src="/burn-book/capa/${esc(row.id)}" alt="">` : ''}${paragraphs}${isAdmin ? `<p><a href="/burn-book/editar?id=${esc(row.id)}">Editar</a></p>` : ''}</section>`));
     }
     const capa = /^\/burn-book\/capa\/([0-9a-f-]{36})$/.exec(p);
     if (capa) {
@@ -156,7 +156,7 @@ const postCard = r => `<article class="burn-post">${r.cover_upload_id ? `<img lo
 
 function editorHtml(post, all, saved) {
   const v = post || { title: '', category: '', date: new Date().toISOString().slice(0, 10), content: '', published: 1 };
-  return `<section class="card"><a href="/burn-book">← Burn Book</a><h1>${post ? 'Editar publicação' : 'Nova publicação'}</h1>${saved ? '<p class="notice">Publicação salva.</p>' : ''}
+  return `<section class="card"><a href="/burn-book">← Livro do Arraso</a><h1>${post ? 'Editar publicação' : 'Nova publicação'}</h1>${saved ? '<p class="notice">Publicação salva.</p>' : ''}
   <form method="post" enctype="multipart/form-data" action="/burn-book/editar${post ? '?id=' + esc(post.id) : ''}">
   <label>Título<input name="title" maxlength="160" required value="${esc(v.title)}"></label>
   <label>Categoria<input name="category" maxlength="60" value="${esc(v.category)}" placeholder="Marketing, Cultura pop, Desabafo…"></label>

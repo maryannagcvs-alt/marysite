@@ -81,7 +81,7 @@ export function createSocial({ db, dataDir, lixeira, conquistas }) {
     // ---------------- FLOGÃO ----------------
     if (route === 'flogao') {
       if (m === 'GET' && !id && url.searchParams.get('recentes')) {
-        // fotos aprovadas mais recentes (para a seção da galera na página do Burn Book)
+        // fotos aprovadas mais recentes (para a seção da galera na página do Livro do Arraso)
         const fotos = db.prepare(`SELECT f.id, f.legenda, f.criado_em, u.id AS user_id, u.name AS autor FROM flogao_posts f JOIN users u ON u.id = f.user_id
           LEFT JOIN flogao_perfis p ON p.user_id = u.id LEFT JOIN membros_status s ON s.user_id = u.id
           WHERE f.status = 'aprovado' AND COALESCE(p.privado, 0) = 0 AND COALESCE(s.bloqueado, 0) = 0 ORDER BY f.criado_em DESC LIMIT 12`).all();
@@ -112,7 +112,7 @@ export function createSocial({ db, dataDir, lixeira, conquistas }) {
       }
       if (id === 'foto' && m === 'POST') {
         precisaMembro();
-        limite('flog|' + user.id, 3, 24 * 3600e3, 'No Burn Book são até 3 fotos por dia. Volte amanhã! 📸');
+        limite('flog|' + user.id, 3, 24 * 3600e3, 'No Livro do Arraso são até 3 fotos por dia. Volte amanhã! 📸');
         const b = await readBody(req, 6 * MB);
         const up = imagem(b, 'flogao', user.id);
         const pid = newId();
@@ -125,7 +125,7 @@ export function createSocial({ db, dataDir, lixeira, conquistas }) {
         precisaMembro();
         const p = db.prepare('SELECT * FROM flogao_posts WHERE id = ?').get(sub);
         if (!p || p.user_id !== user.id) fail(404, 'Foto não encontrada.');
-        lixeira.mover({ tipo: 'flogao', titulo: 'Foto do Burn Book de ' + nomeDe(user.id), tabela: 'flogao_posts', id: sub, donoId: user.id, por: user.id });
+        lixeira.mover({ tipo: 'flogao', titulo: 'Foto do Livro do Arraso de ' + nomeDe(user.id), tabela: 'flogao_posts', id: sub, donoId: user.id, por: user.id });
         return ok({ ok: true });
       }
       if (id && !sub && m === 'GET') {

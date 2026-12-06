@@ -4,7 +4,7 @@
   for (const h of ['/assets/apps/social.css', '/assets/apps/cabine.css']) if (!document.querySelector(`link[href^="${h}"]`)) { const L = document.createElement('link'); L.rel = 'stylesheet'; L.href = h + '?v=2'; document.head.append(L); }
   const FILTROS = { normal: 'Normal', y2k: 'Y2K', filme: 'Filme', pb: 'P&B', sepia: 'Sépia', rosa: 'Rosa MA RY', vhs: 'VHS', webcam2005: 'Webcam 2005', pixel: 'Pixel', sonho: 'Sonho' };
   const MOLDURAS = {
-    nenhuma: 'Nenhuma', adesivos: 'Adesivos brilhantes', 'tv-rosa': 'TV rosa', 'camera-rosa': 'Câmera rosa', digicam: 'Câmera digital', filmadora: 'Filmadora Y2K', memphis: 'Quadro memphis', polaroid: 'Polaroid', fotolog: 'Burn Book (fotolog)',
+    nenhuma: 'Nenhuma', adesivos: 'Adesivos brilhantes', 'tv-rosa': 'TV rosa', 'camera-rosa': 'Câmera rosa', digicam: 'Câmera digital', filmadora: 'Filmadora Y2K', memphis: 'Quadro memphis', polaroid: 'Polaroid', fotolog: 'Livro do Arraso (fotolog)',
     figurinha: 'Figurinha', fita: 'Fita adesiva', neon: 'Neon MA RY', revista: 'Capa de revista', celular: 'Celular flip', janela: 'Janela XP',
     webcam: 'Webcam 2005', pixel: 'Corações 8-bit', coracoes: 'Corações', glitter: 'Glitter', cd: 'Capa de CD', ticket: 'Ingresso de show', scrapbook: 'Scrapbook', perfil: 'Perfil 2004', chat: 'Janela de chat', vhs: 'Fita VHS', selo: 'Selo de carta', arcoiris: 'Arco-íris', estrelas: 'Noite de estrelas', bolhas: 'Bolhas de sabão', lacinhos: 'Lacinhos e pérolas', cupcake: 'Docinho',
   };
@@ -101,7 +101,7 @@
         <div class="cb-galeria-tit"><b>Molduras</b></div>
         <div class="cb-galeria" role="listbox" aria-label="Molduras"></div>
         <div class="cb-ades" role="group" aria-label="Adesivos: escolha e clique na foto">${ADESIVOS.map(a => `<button type="button" data-ad="${a}">${a}</button>`).join('')}</div>
-        <div class="sc-acoes"><button type="button" class="os-btn" data-a="baixar" disabled>💾 Baixar</button><button type="button" class="sc-b2" data-a="publicar" disabled>📤 Publicar no Burn Book ou num desafio</button><button type="button" class="sc-b2" data-a="limpar" disabled>Limpar adesivos</button></div>
+        <div class="sc-acoes"><button type="button" class="os-btn" data-a="baixar" disabled>💾 Baixar</button><button type="button" class="sc-b2" data-a="publicar" disabled>📤 Publicar no Livro do Arraso ou num desafio</button><button type="button" class="sc-b2" data-a="limpar" disabled>Limpar adesivos</button></div>
         <p class="sc-msg" role="status"></p>`;
 
       const v = document.createElement('video'); v.playsInline = true; v.muted = true;
@@ -208,7 +208,7 @@
         } else if (m === 'polaroid') {
           texto(ctx, 'MA RY · ' + new Date().toLocaleDateString('pt-BR'), W / 2, H - H * .07, { font: '22px "Comic Sans MS", cursive', cor: '#3b0a2c', alinhar: 'center' });
         } else if (m === 'fotolog') {
-          ctx.fillStyle = '#fb0790'; ctx.fillRect(0, 0, W, 30); texto(ctx, '📸 foto do dia · burn book MA RY', 10, 21, { font: 'bold 15px Tahoma, sans-serif' });
+          ctx.fillStyle = '#fb0790'; ctx.fillRect(0, 0, W, 30); texto(ctx, '📸 foto do dia · livro do arraso MA RY', 10, 21, { font: 'bold 15px Tahoma, sans-serif' });
           ctx.strokeStyle = '#fb0790'; ctx.lineWidth = 8; ctx.strokeRect(4, 4, W - 8, H - 8);
         } else if (m === 'figurinha') {
           ctx.strokeStyle = '#fff'; ctx.lineWidth = 12; ctx.strokeRect(x - 4, y - 4, w2 + 8, h2 + 8); ctx.shadowColor = '#0003'; ctx.shadowBlur = 10;

@@ -57,7 +57,7 @@
     identidade: { nome: 'Identidade expressa', icone: '🎨', desc: 'Paletas, fontes e direção visual', src: '/assets/apps/marca.js', largura: 700, grupo: 'Marca' },
     briefing: { nome: 'Briefing.exe', icone: '📋', desc: 'Conte seu desafio para a MA RY', src: '/assets/apps/briefing.js', largura: 620, grupo: 'Marca' },
     cabine: { nome: 'Cabine de webcam', icone: '📷', desc: 'Filtros, molduras e tirinhas', src: '/assets/apps/cabine.js', largura: 560 },
-    flogao: { nome: 'Burn Book', icone: '📓', desc: 'Sua página de fotolog', src: '/assets/apps/social.js', largura: 680 },
+    flogao: { nome: 'Livro do Arraso', icone: '📓', desc: 'Sua página de fotolog', src: '/assets/apps/social.js', largura: 680 },
     presentes: { nome: 'Presentes', icone: '🎁', desc: 'Mande carinho em pixel', src: '/assets/apps/social.js', largura: 520 },
     desafios: { nome: 'Desafios criativos', icone: '🏁', desc: 'Participe nas comunidades', src: '/assets/apps/social.js', largura: 680 },
     moderacao: { nome: 'Moderação', icone: '🛡️', desc: 'Aprovar, destacar e cuidar', src: '/assets/apps/social.js', largura: 720, admin: true },
@@ -562,7 +562,7 @@ Pistas para quem gosta de fuçar:
     if (d.conta && document.body.classList.contains('client-os') && !document.querySelector('[data-os-app=seguranca]')) { const col = document.querySelector('#xp-start-menu .xp-start-right'); if (col) col.insertBefore(itemMenu('🔒', 'Segurança da conta', '', () => abrir('seguranca'), 'seguranca'), col.querySelector('.xp-start-sep') || null); }
     if (souAdmin && !document.querySelector('[data-os-app=visitante]')) { const col = document.querySelector('#pub-menu .xp-start-right') || document.querySelector('#xp-start-menu .xp-start-right'); if (col) col.append(itemMenu('👁️', 'Ver como visitante', '', verComoVisitante, 'visitante')); }
     if (souAdmin && xm && !xm.querySelector('[data-os-app=cadernos]')) { const b = el('button', 'os-menu-item'); b.type = 'button'; b.dataset.osApp = 'cadernos'; const i = el('span', 'xp-ico os-emoji', '📔'); i.setAttribute('aria-hidden', 'true'); const sp = el('span'); sp.append(el('b', '', 'Cadernos recebidos'), el('small', '', 'Visitantes e clientes')); b.append(i, sp); b.addEventListener('click', e => { e.stopPropagation(); abrir('cadernos'); }); xm.append(b); }
-    if (souAdmin && xm && !xm.querySelector('[data-os-app=moderacao]')) { const b = el('button', 'os-menu-item'); b.type = 'button'; b.dataset.osApp = 'moderacao'; const i = el('span', 'xp-ico os-emoji', '🛡️'); i.setAttribute('aria-hidden', 'true'); const sp = el('span'); sp.append(el('b', '', 'Moderação MA RY'), el('small', '', 'Burn Book, desafios, membros')); b.append(i, sp); b.addEventListener('click', e => { e.stopPropagation(); abrir('moderacao'); }); xm.append(b); }
+    if (souAdmin && xm && !xm.querySelector('[data-os-app=moderacao]')) { const b = el('button', 'os-menu-item'); b.type = 'button'; b.dataset.osApp = 'moderacao'; const i = el('span', 'xp-ico os-emoji', '🛡️'); i.setAttribute('aria-hidden', 'true'); const sp = el('span'); sp.append(el('b', '', 'Moderação MA RY'), el('small', '', 'Livro do Arraso, desafios, membros')); b.append(i, sp); b.addEventListener('click', e => { e.stopPropagation(); abrir('moderacao'); }); xm.append(b); }
   }).catch(() => {});
   async function publicar(blob, origem) { await carregar(APPS.flogao.src); return window.MarySocial.publicar(blob, origem); }
   const qs = new URLSearchParams(location.search);
@@ -578,21 +578,21 @@ Pistas para quem gosta de fuçar:
     alvo.append(sec);
   }).catch(() => {});
 
-  // Burn Book: a página da Mary ganha, no fim, a seção com as páginas da galera (Burn Book dos membros)
+  // Livro do Arraso: a página da Mary ganha, no fim, a seção com as páginas da galera (Livro do Arraso dos membros)
   if (location.pathname === '/burn-book') fetch('/api/flogao?recentes=1').then(r => r.json()).then(d => {
     const main = document.querySelector('main.burn-book'); if (!main) return;
     const sec = el('section', 'card bb-galera');
-    sec.append(el('h2', 'panel-title', '📸 Burn Book da galera'));
+    sec.append(el('h2', 'panel-title', '📸 Livro do Arraso da galera'));
     const grade = el('div', 'bb-grade');
     for (const f of d.fotos || []) {
-      const b = el('button', 'bb-foto'); b.type = 'button'; b.title = 'Ver o Burn Book de ' + f.autor;
+      const b = el('button', 'bb-foto'); b.type = 'button'; b.title = 'Ver o Livro do Arraso de ' + f.autor;
       const img = el('img'); img.src = '/api/flogao/img/' + f.id; img.alt = f.legenda || 'Foto de ' + f.autor; img.loading = 'lazy';
       b.append(img, el('small', '', f.autor)); b.addEventListener('click', () => abrir('flogao', { usuario: f.user_id })); grade.append(b);
     }
     if (!(d.fotos || []).length) grade.append(el('p', 'bb-vazio', 'Ainda não tem fotos da galera. A primeira página pode ser a sua!'));
     const acoes = el('div', 'bb-acoes');
     const ver = el('button', 'os-btn', 'Ver todas as páginas'); ver.type = 'button'; ver.addEventListener('click', () => abrir('flogao'));
-    const meu = el('button', 'os-btn', 'Criar o meu Burn Book'); meu.type = 'button'; meu.addEventListener('click', () => abrir('flogao', { usuario: '__eu' }));
+    const meu = el('button', 'os-btn', 'Criar o meu Livro do Arraso'); meu.type = 'button'; meu.addEventListener('click', () => abrir('flogao', { usuario: '__eu' }));
     acoes.append(ver, meu); sec.append(grade, acoes); main.append(sec);
   }).catch(() => {});
 

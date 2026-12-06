@@ -51,7 +51,7 @@
       "nome": "Tirou uma foto na cabine"
     },
     "flogao_post": {
-      "nome": "Publicou no Burn Book"
+      "nome": "Publicou no Livro do Arraso"
     },
     "presente_enviado": {
       "nome": "Enviou um presente"
@@ -299,7 +299,7 @@
     {
       "id": "flogueira",
       "nome": "Foto do dia",
-      "descricao": "Publicou a primeira foto no Burn Book.",
+      "descricao": "Publicou a primeira foto no Livro do Arraso.",
       "icone": "🖼️",
       "evento": "flogao_post",
       "vezes": 1

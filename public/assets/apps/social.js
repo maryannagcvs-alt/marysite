@@ -9,11 +9,11 @@
   const minhaConta = () => api('/api/membro/eu').then(d => (conta = d.conta)).catch(() => (conta = null));
   // Cadastro/entrada dentro da própria janela (nada de abrir outra janela por trás)
   const precisaConta = (box, depois) => {
-    box.innerHTML = `<div class="sc-entrar"><div class="sc-entrar-topo"><span aria-hidden="true">📓</span><div><b>Seu Burn Book em 30 segundos</b></div></div>
+    box.innerHTML = `<div class="sc-entrar"><div class="sc-entrar-topo"><span aria-hidden="true">📓</span><div><b>Seu Livro do Arraso em 30 segundos</b></div></div>
       <nav class="sc-abas"><button type="button" class="is-on" data-m="criar">Criar conta</button><button type="button" data-m="entrar">Já tenho conta</button></nav>
       <form class="sc-form" data-f="criar"><label>Como quer aparecer? <input name="nome" maxlength="40" required autocomplete="nickname" placeholder="ex.: Mari Glitter"></label><label>E-mail <input name="email" type="email" required autocomplete="email"></label><label>Senha (10+ caracteres) <input name="senha" type="password" minlength="10" required autocomplete="new-password"></label>
         <label class="sc-ck"><input type="checkbox" name="idade" required> Tenho 13 anos ou mais</label><label class="sc-ck"><input type="checkbox" name="aceite" required> Aceito a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a></label>
-        <button type="submit" class="os-btn">Criar meu Burn Book ✨</button><p class="sc-msg" role="alert"></p></form>
+        <button type="submit" class="os-btn">Criar meu Livro do Arraso ✨</button><p class="sc-msg" role="alert"></p></form>
       <form class="sc-form" data-f="entrar" hidden><label>E-mail <input name="email" type="email" required autocomplete="email"></label><label>Senha <input name="senha" type="password" required autocomplete="current-password"></label><button type="submit" class="os-btn">Entrar</button><p class="sc-msg" role="alert"></p></form></div>`;
     box.querySelector('.sc-abas').addEventListener('click', e => {
       const b = e.target.closest('[data-m]'); if (!b) return;
@@ -21,7 +21,7 @@
       box.querySelectorAll('form').forEach(f => (f.hidden = f.dataset.f !== b.dataset.m));
       box.querySelector(`form[data-f=${b.dataset.m}] input`)?.focus();
     });
-    const pronto = async () => { await window.MaryConquistas?.sincronizar?.(); await minhaConta(); box.innerHTML = '<p class="sc-ok">Pronto! 🎉 Abrindo o seu Burn Book…</p>'; setTimeout(() => (depois ? depois() : null), 500); };
+    const pronto = async () => { await window.MaryConquistas?.sincronizar?.(); await minhaConta(); box.innerHTML = '<p class="sc-ok">Pronto! 🎉 Abrindo o seu Livro do Arraso…</p>'; setTimeout(() => (depois ? depois() : null), 500); };
     box.querySelector('[data-f=criar]').addEventListener('submit', async e => { e.preventDefault(); const f = e.target, m = f.querySelector('.sc-msg'); m.textContent = 'Criando…'; try { await api('/api/membro/cadastro', { nome: f.nome.value, email: f.email.value, senha: f.senha.value, idade: f.idade.checked, aceite: f.aceite.checked }); await pronto(); } catch (err) { m.textContent = err.message; } });
     box.querySelector('[data-f=entrar]').addEventListener('submit', async e => { e.preventDefault(); const f = e.target, m = f.querySelector('.sc-msg'); m.textContent = 'Entrando…'; try { await api('/api/login', { email: f.email.value, password: f.senha.value }); await pronto(); } catch (err) { m.textContent = err.message; } });
     box.querySelector('[data-f=criar] input')?.focus();
@@ -39,7 +39,7 @@
     const url = URL.createObjectURL(blob);
     let desafios = []; try { desafios = (await api('/api/desafios')).itens; } catch {}
     w.corpo.innerHTML = `<img class="sc-previa" src="${url}" alt="Prévia da imagem"><form class="sc-form">
-      <label>Onde publicar? <select name="destino"><option value="flogao">No meu Burn Book</option>${desafios.map(d => `<option value="${esc(d.id)}">Desafio: ${esc(d.titulo)}</option>`).join('')}</select></label>
+      <label>Onde publicar? <select name="destino"><option value="flogao">No meu Livro do Arraso</option>${desafios.map(d => `<option value="${esc(d.id)}">Desafio: ${esc(d.titulo)}</option>`).join('')}</select></label>
       <label>Legenda <input name="legenda" maxlength="200" placeholder="Escreva algo sobre a imagem"></label>
       <button type="submit" class="os-btn">Publicar</button><p class="sc-msg" role="status"></p></form>`;
     w.corpo.querySelector('form').addEventListener('submit', async e => {
@@ -59,14 +59,14 @@
   async function flogao(w, { el }, alvo) {
     const c = w.corpo; c.className = 'os-win-corpo sc';
     await minhaConta();
-    c.innerHTML = `<nav class="sc-abas"><button type="button" data-v="lista">📸 Burn Book da galera</button><button type="button" data-v="eu">Meu Burn Book</button></nav><div class="sc-palco"></div>`;
+    c.innerHTML = `<nav class="sc-abas"><button type="button" data-v="lista">📸 Livro do Arraso da galera</button><button type="button" data-v="eu">Meu Livro do Arraso</button></nav><div class="sc-palco"></div>`;
     const palco = c.querySelector('.sc-palco');
     const abas = v => c.querySelectorAll('.sc-abas button').forEach(b => b.classList.toggle('is-on', b.dataset.v === v));
     c.querySelector('.sc-abas').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; abas(b.dataset.v); b.dataset.v === 'eu' ? minha() : lista(); });
     async function lista() {
       palco.innerHTML = '<p class="sc-nota">Carregando…</p>';
       const d = await api('/api/flogao').catch(() => ({ itens: [] }));
-      palco.innerHTML = d.itens.length ? `<ul class="sc-flogs">${d.itens.map(x => `<li><button type="button" data-u="${esc(x.id)}" class="fl-tema-${esc(x.tema || 'rosa')}"><b>${esc(x.nome)}</b><small>${x.fotos} foto${x.fotos > 1 ? 's' : ''} · ${data(x.ultima)}</small></button></li>`).join('')}</ul>` : '<p class="sc-nota">Ainda não há páginas no Burn Book da galera. Que tal ser a primeira pessoa? 📸</p>';
+      palco.innerHTML = d.itens.length ? `<ul class="sc-flogs">${d.itens.map(x => `<li><button type="button" data-u="${esc(x.id)}" class="fl-tema-${esc(x.tema || 'rosa')}"><b>${esc(x.nome)}</b><small>${x.fotos} foto${x.fotos > 1 ? 's' : ''} · ${data(x.ultima)}</small></button></li>`).join('')}</ul>` : '<p class="sc-nota">Ainda não há páginas no Livro do Arraso da galera. Que tal ser a primeira pessoa? 📸</p>';
       palco.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => ver(b.dataset.u)));
     }
     async function ver(uid) {
@@ -95,13 +95,13 @@
       const figs = (cat?.itens || []).filter(i => i.tipo === 'figurinha');
       palco.innerHTML = `<div class="sc-grid2"><form class="sc-form" data-f="foto"><h4>📸 Nova foto do dia</h4><label>Imagem <input type="file" name="arquivo" accept="image/png,image/jpeg,image/webp,image/gif" required></label>
           <label>Legenda <input name="legenda" maxlength="300"></label><button type="submit" class="os-btn">Publicar</button><p class="sc-msg" role="status"></p></form>
-        <form class="sc-form" data-f="perfil"><h4>🎨 Meu Burn Book</h4><label>Tema <select name="tema">${Object.entries(TEMAS).map(([k, n]) => `<option value="${k}"${p.tema === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+        <form class="sc-form" data-f="perfil"><h4>🎨 Meu Livro do Arraso</h4><label>Tema <select name="tema">${Object.entries(TEMAS).map(([k, n]) => `<option value="${k}"${p.tema === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
           <label>Fundo <select name="fundo">${Object.entries(FUNDOS).map(([k, n]) => `<option value="${k}"${p.fundo === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
           <label>Bio <textarea name="bio" maxlength="300" rows="2">${esc(p.bio)}</textarea></label>
           ${figs.length ? `<fieldset><legend>Figurinhas na página</legend>${figs.map(i => `<label class="sc-ck"><input type="checkbox" name="fig" value="${esc(i.id)}"${p.figurinhas.includes(i.id) ? ' checked' : ''}> ${esc(i.icone)} ${esc(i.nome.replace('Figurinha: ', ''))}</label>`).join('')}</fieldset>` : ''}
           <label class="sc-ck"><input type="checkbox" name="privado"${p.privado ? ' checked' : ''}> Página privada (só eu vejo)</label><button type="submit" class="os-btn">Salvar</button><p class="sc-msg" role="status"></p></form></div>
         <h4>Minhas fotos</h4><div class="fl-fotos fl-minhas">${p.posts.map(x => `<figure><img src="/api/flogao/img/${esc(x.id)}" alt="${esc(x.legenda || 'Minha foto')}"><figcaption>${esc(x.legenda)}<small>${x.status === 'pendente' ? '⏳ aguardando aprovação' : '✔ publicada'} · <button type="button" class="fl-link" data-apagar="${esc(x.id)}">apagar</button></small></figcaption></figure>`).join('') || '<p class="sc-nota">Nenhuma foto ainda.</p>'}</div>
-        <p><button type="button" class="fl-link" data-ver>Ver meu Burn Book como os outros veem →</button></p>`;
+        <p><button type="button" class="fl-link" data-ver>Ver meu Livro do Arraso como os outros veem →</button></p>`;
       palco.querySelector('[data-f=foto]').addEventListener('submit', async e => { e.preventDefault(); const m = e.target.querySelector('.sc-msg'); try { mostrarConquistas(await api('/api/flogao/foto', new FormData(e.target))); m.textContent = 'Foto enviada! Aguardando aprovação. 📸'; setTimeout(minha, 900); } catch (err) { m.textContent = err.message; } });
       palco.querySelector('[data-f=perfil]').addEventListener('submit', async e => { e.preventDefault(); const f = e.target, m = f.querySelector('.sc-msg'); try { await api('/api/flogao/perfil', { tema: f.tema.value, fundo: f.fundo.value, bio: f.bio.value, privado: f.privado.checked, figurinhas: [...f.querySelectorAll('[name=fig]:checked')].map(x => x.value) }); m.textContent = 'Salvo! ✔'; } catch (err) { m.textContent = err.message; } });
       palco.querySelectorAll('[data-apagar]').forEach(b => b.addEventListener('click', async () => { if (!confirm('Apagar esta foto? (vai para a Lixeira da MA RY)')) return; try { await api('/api/flogao/apagar/' + b.dataset.apagar, {}); minha(); } catch (err) { alert(err.message); } }));
@@ -168,7 +168,7 @@
     const acao = async (b, extra = {}) => { try { await api('/api/moderacao', { acao: b.dataset.acao, tipo: b.dataset.tipo, id: b.dataset.id, ...extra }); moderacao(w); } catch (err) { alert(err.message); } };
     const bts = (tipo, id) => `<span class="sc-acoes"><button type="button" data-acao="aprovar" data-tipo="${tipo}" data-id="${esc(id)}">✔ Aprovar</button><button type="button" data-acao="recusar" data-tipo="${tipo}" data-id="${esc(id)}">✕ Recusar</button></span>`;
     c.innerHTML = `<h3>🛡️ Moderação da MA RY</h3>
-      <section><h4>Fotos do Burn Book da galera aguardando (${d.flogao.length})</h4>${d.flogao.map(x => `<div class="sc-mod"><img src="/api/flogao/img/${esc(x.id)}" alt=""><div><b>${esc(x.autor)}</b> <small>${data(x.criado_em)}</small><p>${esc(x.legenda)}</p></div>${bts('flogao', x.id)}</div>`).join('') || '<p class="sc-nota">Nada pendente.</p>'}</section>
+      <section><h4>Fotos do Livro do Arraso da galera aguardando (${d.flogao.length})</h4>${d.flogao.map(x => `<div class="sc-mod"><img src="/api/flogao/img/${esc(x.id)}" alt=""><div><b>${esc(x.autor)}</b> <small>${data(x.criado_em)}</small><p>${esc(x.legenda)}</p></div>${bts('flogao', x.id)}</div>`).join('') || '<p class="sc-nota">Nada pendente.</p>'}</section>
       <section><h4>Recados em livros de visitas (${d.recados.length})</h4>${d.recados.map(x => `<div class="sc-mod"><div><b>${esc(x.nome)}</b> → ${esc(x.dono)} <small>${data(x.criado_em)}</small><p>${esc(x.texto)}</p></div>${bts('recado', x.id)}</div>`).join('') || '<p class="sc-nota">Nada pendente.</p>'}</section>
       <section><h4>Participações em desafios (${d.desafios.length})</h4>${d.desafios.map(x => `<div class="sc-mod"><img src="/api/desafios/img/${esc(x.id)}" alt=""><div><b>${esc(x.autor)}</b> em <i>${esc(x.titulo)}</i><p>${esc(x.legenda)}</p></div>${bts('desafio', x.id)}</div>`).join('') || '<p class="sc-nota">Nada pendente.</p>'}
         ${d.aprovadosDesafio.length ? `<details><summary>Aprovadas (escolher destaques)</summary>${d.aprovadosDesafio.map(x => `<div class="sc-mod"><img src="/api/desafios/img/${esc(x.id)}" alt=""><div><b>${esc(x.autor)}</b> · ${esc(x.titulo)}</div><span class="sc-acoes"><button type="button" data-acao="destaque" data-id="${esc(x.id)}">${x.destaque ? '★ Tirar destaque' : '☆ Destacar'}</button><button type="button" data-acao="apagar" data-tipo="desafio" data-id="${esc(x.id)}">🗑 Lixeira</button></span></div>`).join('')}</details>` : ''}</section>

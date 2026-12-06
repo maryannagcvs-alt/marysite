@@ -85,7 +85,7 @@ export function createLixeira({ db, dataDir }) {
     saveProject(db, p.row.id, p.data);
   }
 
-  const TIPOS = { wink: 'Wink', depoimento: 'Depoimento', scrap: 'Scrap', musica: 'Música', documento: 'Documento', acesso: 'Conta/acesso', interno: 'Documento interno', atendimento: 'Conversa', conhecimento: 'Base de conhecimento', lancamento: 'Lançamento financeiro', burnbook: 'Burn Book', foto: 'Foto do perfil', entrega: 'Entrega não aprovada' };
+  const TIPOS = { wink: 'Wink', depoimento: 'Depoimento', scrap: 'Scrap', musica: 'Música', documento: 'Documento', acesso: 'Conta/acesso', interno: 'Documento interno', atendimento: 'Conversa', conhecimento: 'Base de conhecimento', lancamento: 'Lançamento financeiro', burnbook: 'Livro do Arraso', foto: 'Foto do perfil', entrega: 'Entrega não aprovada' };
   function listar(user) {
     const admin = user.role === 'admin';
     const rows = admin ? db.prepare('SELECT * FROM lixeira ORDER BY apagado_em DESC LIMIT 500').all() : db.prepare('SELECT * FROM lixeira WHERE dono_id = ? ORDER BY apagado_em DESC LIMIT 500').all(user.id);

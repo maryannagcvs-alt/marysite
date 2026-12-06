@@ -52,7 +52,7 @@ img,video{max-width:100%}
   .community-gallery{grid-template-columns:1fr 1fr!important}
   .mini-grid{grid-template-columns:1fr!important}
 
-  /* Burn Book, música e outras páginas simples */
+  /* Livro do Arraso, música e outras páginas simples */
   .burn-book,.music-admin{width:auto!important;margin:10px 10px 110px!important}
 
   /* Login da Área do Cliente */

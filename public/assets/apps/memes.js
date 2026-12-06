@@ -27,7 +27,7 @@
           <div class="mm-linha"><label>Fundo <input type="color" data-m="fundo" value="#ffd1ea"></label><label>Letra <input type="range" data-m="tam" min="24" max="72" value="48"></label></div>
           <button type="button" class="mm-tirar" hidden>Tirar a imagem</button>
           <button type="button" class="os-btn mm-salvar">💾 Salvar meme (PNG)</button>
-          <button type="button" class="mm-tirar mm-publicar">📤 Publicar no Burn Book ou num desafio</button>
+          <button type="button" class="mm-tirar mm-publicar">📤 Publicar no Livro do Arraso ou num desafio</button>
         </div>
         <div class="mm-palco"><canvas width="${T}" height="${T}" aria-label="Prévia do meme"></canvas></div>`;
       const cv = c.querySelector('canvas'), g = cv.getContext('2d');
