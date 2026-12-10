@@ -134,7 +134,7 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
     const kb = db.prepare(`SELECT titulo, categoria, conteudo FROM conhecimento ${assistant === 'nena' ? 'WHERE publico = 1' : ''} ORDER BY ordem, titulo`).all()
       .map(k => `## ${k.titulo}${k.categoria ? ' (' + k.categoria + ')' : ''}\n${k.conteudo}`).join('\n\n');
     const parts = assistant === 'nena'
-      ? [read('nena.md'), read('regras-comuns.md'), read('metodologia-comercial.md'), '# BASE DE CONHECIMENTO (informações oficiais da MA RY)\n\n' + kb, '# TEXTO DAS PÁGINAS PÚBLICAS DO SITE\n\n' + pages]
+      ? [read('nena.md'), read('regras-comuns.md'), read('metodologia-comercial.md'), '# BASE DE CONHECIMENTO (informações oficiais da MA RY)\n\n' + semWhatsApp(kb), '# TEXTO DAS PÁGINAS PÚBLICAS DO SITE\n\n' + semWhatsApp(pages)]
       : assistant === 'nany' ? [read('nany.md'), read('regras-comuns.md'), '# BASE DE CONHECIMENTO (informações oficiais da MA RY)\n\n' + kb]
       : assistant === 'nana' ? [read('nana.md'), INTERNAL_RULES, '# BASE DE CONHECIMENTO (informações oficiais da MA RY)\n\n' + kb]
       : [read('mary.md'), INTERNAL_RULES, '# REPERTÓRIO DE ESTUDO DA MARY (manual próprio feito a partir de 24 livros de marketing, persuasão e vendas; use como repertório e cite o autor ao usar uma ideia, sem copiar trechos longos nem prometer resultado)\n\n' + read('base-mestra-marketing.md'), '# BASE DE CONHECIMENTO (informações oficiais da MA RY)\n\n' + kb, '# PERFIL, MANIFESTO E PÁGINAS DO SITE (DNA da marca)\n\n' + pages];
@@ -378,6 +378,7 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
       let reply = response.stop_reason === 'refusal'
         ? 'Esse assunto eu não consigo conversar por aqui. Posso te ajudar com outra coisa?'
         : response.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+      if (assistant === 'nena') reply = semWhatsApp(reply); // a Nena atende por aqui: nunca passa número nem link de WhatsApp
       if (!reply) reply = 'Anotado! Quer me contar um pouco mais?';
       db.prepare('UPDATE atendimentos SET api_messages = ?, user_turns = user_turns + 1, updated_at = ? WHERE id = ?').run(JSON.stringify(messages), now(), row.id);
       const fresh = db.prepare('SELECT status FROM atendimentos WHERE id = ?').get(row.id);
@@ -495,6 +496,12 @@ function seedKnowledge(db) {
 }
 
 /** Texto das páginas públicas (comunidades, álbuns, perfil, manifesto). */
+/** Tira número de telefone/WhatsApp e links do WhatsApp (o atendimento da Nena é pelo chat). */
+export const semWhatsApp = t => String(t ?? '')
+  .replace(/https?:\/\/(?:wa\.me|api\.whatsapp\.com|(?:web\.)?whatsapp\.com)\S*/gi, '')
+  .replace(/\(?(?:\+?\d[\s().-]*){8,}\d/g, '')
+  .replace(/[ \t]{2,}/g, ' ').trim();
+
 function sitePages(viewsDir) {
   const strip = html => html.replace(/<(script|style|form|details)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')
     .replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
