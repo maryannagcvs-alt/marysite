@@ -38,6 +38,10 @@ Script com `saveUpload(...)` (kind `gallery`, `IMAGES`) + `INSERT INTO gallery (
 - Testes de regressão: `test/auditoria.test.js`. Backup verificado antes da auditoria: `data-dev/backups/auditoria-*.db`.
 - Pendências conhecidas: pagamento parcial não existe no financeiro; recuperação de senha é só por novo convite; fotos enviadas em data-dev precisam ir junto para produção.
 
+## IA pela OpenAI (10/12/2026)
+- `src/ia-openai.js` faz a OpenAI responder no formato que o site já usa: prompts, ferramentas e histórico das agentes não mudaram. Com `OPENAI_API_KEY` ela tem preferência; sem ela, vale `ANTHROPIC_API_KEY`.
+- Ligar: `OPENAI_API_KEY` + `ASSISTENTES_LIGADAS=1` (no `.env.dev` e nas variáveis do Railway). Modelo: `OPENAI_MODEL` (padrão `gpt-5-mini`). Testes: `test/ia-openai.test.js`.
+
 ## O que ainda falta
 - Configurar `ANTHROPIC_API_KEY` quando houver crédito (pela própria Central, não pelo chat).
 - Telas do PortexLite e do Sentinella (só as logos foram enviadas).

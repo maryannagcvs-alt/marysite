@@ -2,6 +2,7 @@
 // O mapa, os prédios e as imagens são dados; as perguntas moram no banco (city_questions) e passam pelo motor
 // central (city-motor.js). Nenhuma pergunta é fixa no frontend.
 import fs from 'node:fs';
+import { criarClienteOpenAI } from './ia-openai.js';
 import path from 'node:path';
 import { iaLigada } from './ia-config.js';
 import { CITY_BUILDINGS, CITY_QUESTIONS, CITY_ROUTES } from './city-catalog.js';
@@ -258,7 +259,7 @@ function snapshot(db, project, admin = false) {
     signals: regras, requests: pedidos, insights,
     especiais: motor.ESPECIAIS, evidencias: motor.EVIDENCIAS, tipos: motor.TIPOS,
     map: asAsset(db.prepare("SELECT value FROM city_settings WHERE key='map'").get()?.value, project.row.id), admin,
-    ai: Boolean(process.env.ANTHROPIC_API_KEY), nany: iaLigada() // Nena/Nany na cidade só com a chave ASSISTENTES_LIGADAS
+    ai: Boolean(process.env.OPENAI_API_KEY || process.env.ANTHROPIC_API_KEY), nany: iaLigada() // Nena/Nany na cidade só com a chave ASSISTENTES_LIGADAS
   };
 }
 
@@ -432,6 +433,7 @@ function paginaEscolha(projetos, embed, admin = false) {
 
 function criarIA(aiClient) {
   if (aiClient) return aiClient;
+  const openai = criarClienteOpenAI(); if (openai) return openai; // chave da OpenAI tem preferência
   if (!process.env.ANTHROPIC_API_KEY) return null;
   let cliente = null;
   return { messages: { create: async params => { if (!cliente) { const { default: Anthropic } = await import('@anthropic-ai/sdk'); cliente = new Anthropic(); } return cliente.messages.create(params); } } };

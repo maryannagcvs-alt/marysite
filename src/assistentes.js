@@ -1,6 +1,7 @@
 // Nena (site público) e Nany (Área do Cliente): assistentes de IA da MA RY, via Claude API.
 // Os dados de clientes só chegam à IA por funções do servidor que checam identidade e permissão.
 import fs from 'node:fs';
+import { criarClienteOpenAI } from './ia-openai.js';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
@@ -125,7 +126,7 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
     CREATE TABLE IF NOT EXISTS uso_ia (dia TEXT PRIMARY KEY, mensagens INTEGER NOT NULL DEFAULT 0);
   `);
   seedKnowledge(db);
-  const apiClient = client ?? (process.env.ANTHROPIC_API_KEY ? new Anthropic() : null);
+  const apiClient = client ?? criarClienteOpenAI() ?? (process.env.ANTHROPIC_API_KEY ? new Anthropic() : null); // OpenAI quando houver OPENAI_API_KEY
   const read = f => fs.readFileSync(path.join(promptsDir, f), 'utf8');
   const pages = sitePages(viewsDir);
 
@@ -321,7 +322,7 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
         db.prepare("UPDATE atendimentos SET status = 'aguardando_mary', unread_admin = 1 WHERE id = ?").run(row.id);
         return { ...out([mine, addEntry(row, 'sistema', 'Nossa conversa ficou longa! Deixei tudo guardado para a Mary continuar daqui.')]), status: 'aguardando_mary' };
       }
-      if (internal && (!apiClient || countUsage() > DAILY_LIMIT)) return { ...out([mine, addEntry(row, 'sistema', AGENTES[assistant].nome + ' está indisponível: falta a chave da API do Claude ou o limite diário foi atingido.')]), offline: true };
+      if (internal && (!apiClient || countUsage() > DAILY_LIMIT)) return { ...out([mine, addEntry(row, 'sistema', AGENTES[assistant].nome + ' está indisponível: falta a chave da IA ou o limite diário foi atingido.')]), offline: true };
       // 01/12/2026: enquanto a Nena e a Nany não estão ligadas (sem chave da IA), a conversa vai direto para a Mary
       if (!apiClient || process.env.ASSISTENTES_LIGADAS === '0') {
         const primeira = row.status !== 'humano';
@@ -368,6 +369,7 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
         if (error instanceof Anthropic.RateLimitError) console.warn('Assistentes: limite de uso da API.');
         else if (error instanceof Anthropic.AuthenticationError) console.error('Assistentes: ANTHROPIC_API_KEY inválida.');
         else if (error instanceof Anthropic.APIError) console.error(`Assistentes: erro da API ${error.status}:`, error.message);
+        else if (error?.name === 'ErroIA') console.error('Assistentes:', error.message);
         else console.error('Assistentes:', error);
         audit(db, user?.id, 'assistente_erro', String(error?.status || error?.name || 'erro'));
         db.prepare("UPDATE atendimentos SET status = CASE WHEN status = 'ia' THEN 'aguardando_mary' ELSE status END, unread_admin = 1 WHERE id = ?").run(row.id);

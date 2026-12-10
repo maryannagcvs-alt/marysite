@@ -173,7 +173,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   aplicarImportacaoPendente(path.resolve(root, process.env.DATA_DIR || 'data'));
   const { server, db } = createApp({ dataDir: path.resolve(root, process.env.DATA_DIR || 'data'), baseUrl: process.env.BASE_URL });
   primeiraAdmin(db);
-  limparContasTeste(db, path.resolve(root, process.env.DATA_DIR || 'data')); // contas de teste do computador (aprovado em 01/12/2026)
+  // só no site no ar: no computador, as contas de teste são usadas nos testes e não podem sumir
+  if (process.env.NODE_ENV === 'production') limparContasTeste(db, path.resolve(root, process.env.DATA_DIR || 'data')); // contas de teste do computador (aprovado em 01/12/2026)
   server.listen(port, () => console.log(`MA RY no ar em http://localhost:${port}`));
 }
 
