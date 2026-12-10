@@ -50,7 +50,7 @@ test('Nena não recebe ferramentas nem conhecimento restrito; registra contato n
   const r = await agent().post('/api/assistente/nena', { message: 'Sou a Bia, bia@teste.com, quero orçamento' });
   assert.equal(r.status, 200);
   const params = calls[0];
-  assert.deepEqual(params.tools.map(t => t.name).sort(), ['enviar_wink', 'registrar_contato', 'transferir_para_mary']);
+  assert.deepEqual(params.tools.map(t => t.name).sort(), ['enviar_wink', 'ler_pagina_do_site', 'registrar_contato', 'transferir_para_mary']);
   assert.ok(!params.system[0].text.includes('TEXTO-INTERNO-XYZ'), 'conhecimento interno não vai para a Nena');
   const leads = (await admin.get('/api/crm')).data.leads;
   assert.ok(leads.some(l => l.name === 'Bia' && l.source === 'Nena · site' && l.notes.includes('não confirmado')));

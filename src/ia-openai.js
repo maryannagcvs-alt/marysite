@@ -4,6 +4,17 @@
 // Modelo: OPENAI_MODEL (padrão abaixo). Sem dependências: usa o fetch do Node.
 
 export const OPENAI_MODELO_PADRAO = 'gpt-5-mini';
+export const OPENAI_MODELO_SUPERIOR_PADRAO = 'gpt-5'; // só para conversas complexas (objeção, negociação, texto longo)
+
+// Preço em dólares por 1 milhão de tokens (entrada, entrada em cache, saída). Confira na OpenAI e ajuste em OPENAI_PRECOS (JSON) se mudar.
+const PRECOS_PADRAO = { 'gpt-5-nano': [0.05, 0.005, 0.4], 'gpt-5-mini': [0.25, 0.025, 2], 'gpt-5': [1.25, 0.125, 10] };
+export function custoUSD(modelo, entrada, cache, saida) {
+  let precos = PRECOS_PADRAO; try { if (process.env.OPENAI_PRECOS) precos = { ...PRECOS_PADRAO, ...JSON.parse(process.env.OPENAI_PRECOS) }; } catch {}
+  const chave = Object.keys(precos).filter(k => String(modelo).startsWith(k)).sort((a, b) => b.length - a.length)[0];
+  if (!chave) return null;
+  const [pe, pc, ps] = precos[chave];
+  return ((Math.max(0, entrada - cache) * pe) + (cache * pc) + (saida * ps)) / 1e6;
+}
 
 export class ErroIA extends Error {
   constructor(status, message) { super(message); this.status = status; this.name = 'ErroIA'; }
@@ -22,6 +33,7 @@ export function paraOpenAI({ system, messages = [] }) {
     if (m.role === 'assistant') {
       const calls = blocos.filter(b => b.type === 'tool_use').map(b => ({ id: b.id, type: 'function', function: { name: b.name, arguments: JSON.stringify(b.input ?? {}) } }));
       const t = texto(blocos);
+      if (!t && !calls.length) continue; // assistente sem texto nem ferramenta: a OpenAI recusa
       out.push({ role: 'assistant', content: t || null, ...(calls.length ? { tool_calls: calls } : {}) });
     } else {
       // resultados de ferramenta viram mensagens "tool"; o resto continua como mensagem da pessoa
@@ -62,22 +74,30 @@ export function criarClienteOpenAI({ apiKey = process.env.OPENAI_API_KEY, modelo
   async function create(params) {
     const tools = ferramentasParaOpenAI(params.tools);
     const corpo = {
-      model: modelo, // o modelo pedido no código é do Claude; aqui vale sempre o modelo da OpenAI configurado
+      // o modelo pedido no código é do Claude; aqui vale o modelo da OpenAI configurado (o superior só quando escalar)
+      model: params.escalar ? (process.env.OPENAI_MODELO_SUPERIOR || OPENAI_MODELO_SUPERIOR_PADRAO) : modelo,
       messages: paraOpenAI(params),
       max_completion_tokens: params.max_tokens || 2000,
       ...(tools.length ? { tools } : {}),
-      ...(process.env.OPENAI_ESFORCO ? { reasoning_effort: process.env.OPENAI_ESFORCO } : {}),
+      ...((params.esforco || process.env.OPENAI_ESFORCO) ? { reasoning_effort: params.esforco || process.env.OPENAI_ESFORCO } : {}),
+      ...(params.verbosidade ? { verbosity: params.verbosidade } : {}),
     };
+    let r = await enviar(corpo);
+    // modelo sem ajuste de raciocínio: tenta de novo sem ele, uma vez
+    // modelo sem esses ajustes: tenta de novo sem eles, uma vez
+    if (r.status === 400 && (corpo.reasoning_effort || corpo.verbosity) && /reasoning|verbosity/i.test(JSON.stringify(r.data))) { delete corpo.reasoning_effort; delete corpo.verbosity; r = await enviar(corpo); }
+    if (!r.ok) throw new ErroIA(r.status, 'OpenAI ' + r.status + ': ' + String(r.data?.error?.message || 'erro').slice(0, 300));
+    return deOpenAI(r.data);
+  }
+  async function enviar(corpo) {
     const r = await fetchImpl(baseUrl + '/chat/completions', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
       body: JSON.stringify(corpo),
       signal: AbortSignal.timeout(90_000),
     });
-    const data = await r.json().catch(() => ({}));
     // nunca registra a chave; só o código e a mensagem de erro da OpenAI
-    if (!r.ok) throw new ErroIA(r.status, 'OpenAI ' + r.status + ': ' + String(data?.error?.message || 'erro').slice(0, 300));
-    return deOpenAI(data);
+    return { ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) };
   }
   return { provedor: 'openai', modelo, messages: { create }, beta: { messages: { create } } };
 }

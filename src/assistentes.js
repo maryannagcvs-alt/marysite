@@ -1,7 +1,7 @@
 // Nena (site público) e Nany (Área do Cliente): assistentes de IA da MA RY, via Claude API.
 // Os dados de clientes só chegam à IA por funções do servidor que checam identidade e permissão.
 import fs from 'node:fs';
-import { criarClienteOpenAI } from './ia-openai.js';
+import { criarClienteOpenAI, custoUSD } from './ia-openai.js';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
@@ -39,7 +39,11 @@ const NENA_TOOLS = [{
   name: 'registrar_contato',
   description: 'Registra um pedido de contato/orçamento na Central da Mary. Use só quando a pessoa informou nome e um contato e concordou em receber retorno. Não invente nada: deixe vazio o que não foi dito.',
   strict: true,
-  input_schema: { type: 'object', additionalProperties: false, required: ['nome', 'contato', 'servico_interesse', 'necessidade', 'preferencia_horario', 'qualificacao', 'resumo'], properties: {
+  input_schema: { type: 'object', additionalProperties: false, required: ['nome', 'contato', 'email', 'empresa_atividade', 'servico_interesse', 'necessidade', 'objetivos', 'objecoes', 'urgencia', 'orcamento_informado', 'servicos_recomendados', 'temperatura', 'preferencia_horario', 'qualificacao', 'resumo'], properties: {
+    email: { type: 'string', description: 'E-mail, ou vazio.' }, empresa_atividade: { type: 'string', description: 'Empresa, segmento ou atividade, ou vazio.' },
+    objetivos: { type: 'string' }, objecoes: { type: 'string', description: 'Objeções levantadas, ou vazio.' }, urgencia: { type: 'string', description: 'Prazo/urgência dita pela pessoa, ou vazio.' },
+    orcamento_informado: { type: 'string', description: 'Só se a pessoa disse; senão vazio.' }, servicos_recomendados: { type: 'string' },
+    temperatura: { type: 'string', enum: ['quente', 'morno', 'frio', 'nutrição', 'não qualificado'] },
     nome: { type: 'string' }, contato: { type: 'string', description: 'E-mail ou telefone informado.' },
     servico_interesse: { type: 'string' }, necessidade: { type: 'string', description: 'Nas palavras da pessoa.' },
     preferencia_horario: { type: 'string', description: 'Preferência de dia/horário para conversar, ou vazio. Não é confirmação.' },
@@ -129,12 +133,51 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
   const apiClient = client ?? criarClienteOpenAI() ?? (process.env.ANTHROPIC_API_KEY ? new Anthropic() : null); // OpenAI quando houver OPENAI_API_KEY
   const read = f => fs.readFileSync(path.join(promptsDir, f), 'utf8');
   const pages = sitePages(viewsDir);
+  const openai = apiClient?.provedor === 'openai';
+  const paginas = paginasDoSite(pages); // a Nena lê uma página só quando precisa (ler_pagina_do_site)
+  const TOOL_PAGINA = { name: 'ler_pagina_do_site', description: 'Lê o texto de uma página pública do site da MA RY (comunidades, álbuns de projetos, perfil, manifesto). Use só quando precisar de um detalhe que não está na base de conhecimento.',
+    input_schema: { type: 'object', additionalProperties: false, required: ['pagina'], properties: { pagina: { type: 'string', enum: Object.keys(paginas) } } } };
+  for (const [c, def] of [['resumo', "TEXT NOT NULL DEFAULT ''"], ['resumo_ate', 'INTEGER NOT NULL DEFAULT 0']]) {
+    if (!db.prepare('PRAGMA table_info(atendimentos)').all().some(x => x.name === c)) db.exec(`ALTER TABLE atendimentos ADD COLUMN ${c} ${def}`);
+  }
+  db.exec(`CREATE TABLE IF NOT EXISTS uso_ia_detalhe (id INTEGER PRIMARY KEY AUTOINCREMENT, atendimento_id TEXT, agente TEXT NOT NULL, modelo TEXT NOT NULL DEFAULT '',
+    entrada INTEGER NOT NULL DEFAULT 0, cache INTEGER NOT NULL DEFAULT 0, saida INTEGER NOT NULL DEFAULT 0, custo_usd REAL, em TEXT NOT NULL);
+    CREATE INDEX IF NOT EXISTS uso_ia_detalhe_em ON uso_ia_detalhe(em);`);
+
+  /** Guarda tokens e custo de cada chamada (entrada, saída, cache). */
+  function registrarUso(atendimentoId, agente, resposta) {
+    try {
+      const u = resposta?.usage || {};
+      const entrada = u.prompt_tokens ?? ((u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0));
+      const cache = u.prompt_tokens_details?.cached_tokens ?? u.cache_read_input_tokens ?? 0;
+      const saida = u.completion_tokens ?? u.output_tokens ?? 0;
+      const modelo = String(resposta?.model || '');
+      db.prepare('INSERT INTO uso_ia_detalhe (atendimento_id, agente, modelo, entrada, cache, saida, custo_usd, em) VALUES (?,?,?,?,?,?,?,?)')
+        .run(atendimentoId || null, agente, modelo, entrada, cache, saida, custoUSD(modelo, entrada, cache, saida), now());
+    } catch { /* o registro de custo nunca derruba o atendimento */ }
+  }
+
+  /** Resume em lotes o que sai da janela, com o modelo econômico (memória da conversa). */
+  async function atualizarResumo(row, msgs, idxAtual) {
+    const inicio = msgs.length - recorteJanela(msgs, idxAtual).length;
+    const feito = row.resumo_ate || 0;
+    if (inicio - feito < 4) return;
+    const trecho = msgs.slice(feito, inicio).map(m => (m.role === 'user' ? 'Pessoa' : 'Nena') + ': ' + textoDe(m.content)).filter(l => !/: $/.test(l)).join('\n').slice(0, 6000);
+    try {
+      const r = await apiClient.messages.create({ ...(openai ? { esforco: 'minimal' } : { model: MODEL }), max_tokens: 500,
+        system: 'Você atualiza a memória de um atendimento comercial da MA RY para a própria Nena continuar a conversa. Em até 120 palavras, frases curtas separadas por ";": quem é a pessoa, negócio/segmento, necessidade, objetivos, objeções, urgência, orçamento, dados já coletados (nome, contato, e-mail), o que já foi oferecido ou combinado, temperatura do lead e próximo passo. Só fatos ditos; marque suposições com (hipótese). Responda só com o resumo.',
+        messages: [{ role: 'user', content: 'Resumo anterior: ' + (row.resumo || '(nenhum)') + '\n\nNovas mensagens:\n' + trecho }] });
+      registrarUso(row.id, 'nena-resumo', r);
+      const t = (r.content || []).filter(b => b.type === 'text').map(b => b.text).join(' ').trim().slice(0, 1500);
+      if (t) { db.prepare('UPDATE atendimentos SET resumo = ?, resumo_ate = ? WHERE id = ?').run(t, inicio, row.id); row.resumo = t; row.resumo_ate = inicio; }
+    } catch { /* sem resumo, a conversa segue com a janela */ }
+  }
 
   function systemFor(assistant) {
     const kb = db.prepare(`SELECT titulo, categoria, conteudo FROM conhecimento ${assistant === 'nena' ? 'WHERE publico = 1' : ''} ORDER BY ordem, titulo`).all()
       .map(k => `## ${k.titulo}${k.categoria ? ' (' + k.categoria + ')' : ''}\n${k.conteudo}`).join('\n\n');
     const parts = assistant === 'nena'
-      ? [read('nena.md'), read('regras-comuns.md'), read('metodologia-comercial.md'), '# BASE DE CONHECIMENTO (informações oficiais da MA RY)\n\n' + semWhatsApp(kb), '# TEXTO DAS PÁGINAS PÚBLICAS DO SITE\n\n' + semWhatsApp(pages)]
+      ? [read('nena.md'), '# BASE DE CONHECIMENTO (informações oficiais da MA RY)\n\n' + semWhatsApp(kb), '# PÁGINAS DO SITE (leia com ler_pagina_do_site se precisar): ' + Object.keys(paginas).join(', ')]
       : assistant === 'nany' ? [read('nany.md'), read('regras-comuns.md'), '# BASE DE CONHECIMENTO (informações oficiais da MA RY)\n\n' + kb]
       : assistant === 'nana' ? [read('nana.md'), INTERNAL_RULES, '# BASE DE CONHECIMENTO (informações oficiais da MA RY)\n\n' + kb]
       : [read('mary.md'), INTERNAL_RULES, '# REPERTÓRIO DE ESTUDO DA MARY (manual próprio feito a partir de 24 livros de marketing, persuasão e vendas; use como repertório e cite o autor ao usar uma ideia, sem copiar trechos longos nem prometer resultado)\n\n' + read('base-mestra-marketing.md'), '# BASE DE CONHECIMENTO (informações oficiais da MA RY)\n\n' + kb, '# PERFIL, MANIFESTO E PÁGINAS DO SITE (DNA da marca)\n\n' + pages];
@@ -154,7 +197,7 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
   }
   function toolsFor(assistant) {
     const agenda = google?.status().conectado;
-    if (assistant === 'nena') return [...(agenda ? [...NENA_TOOLS, ...AGENDA_TOOLS] : NENA_TOOLS), ...winkTool()];
+    if (assistant === 'nena') return [...(agenda ? [...NENA_TOOLS, ...AGENDA_TOOLS] : NENA_TOOLS), TOOL_PAGINA, ...winkTool()];
     if (assistant === 'nany') return [...NANY_TOOLS, ...winkTool()];
     if (assistant === 'nana') return agenda ? [...NANA_TOOLS, ...NANA_AGENDA_TOOLS] : NANA_TOOLS;
     return MARY_TOOLS;
@@ -243,13 +286,17 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
         return { content: `Reunião marcada na agenda da Mary para ${r.quando}.${r.convite_por_email ? ' O convite foi enviado para o e-mail informado.' : ''} O link da reunião será enviado pela Mary.` };
       } catch (error) { return { content: 'Não foi possível marcar: ' + error.message, is_error: true }; }
     }
+    if (row.assistant === 'nena' && block.name === 'ler_pagina_do_site') {
+      const t = paginas[String(input.pagina || '')];
+      return t ? { content: semWhatsApp(t).slice(0, 3000) } : { content: 'Página não encontrada.', is_error: true };
+    }
     if (row.assistant === 'nena' && block.name === 'registrar_contato') {
       const nome = clip(input.nome, 140), contato = clip(input.contato, 254);
       if (!nome || !contato) return { content: 'Faltam nome ou contato. Peça à pessoa antes de registrar.', is_error: true };
       const pref = clip(input.preferencia_horario, 200);
-      const lead = { id: newId(), name: nome, business: '', source: 'Nena · site', contact: contato, nextDate: '',
+      const lead = { id: newId(), name: nome, business: clip(input.empresa_atividade, 140), source: 'Nena · site', contact: contato + (input.email ? ' · ' + clip(input.email, 254) : ''), nextDate: '', temperature: clip(input.temperatura, 20),
         evidence: clip(input.necessidade, 1200),
-        notes: `Serviço de interesse: ${clip(input.servico_interesse, 140)}\nQualificação: ${clip(input.qualificacao, 40)}${pref ? '\nPreferência de horário (não confirmado): ' + pref : ''}\n\n${clip(input.resumo, 2000)}`,
+        notes: `Serviço de interesse: ${clip(input.servico_interesse, 140)}\nQualificação: ${clip(input.qualificacao, 40)} · Temperatura: ${clip(input.temperatura, 20)}${input.objetivos ? '\nObjetivos: ' + clip(input.objetivos, 400) : ''}${input.objecoes ? '\nObjeções: ' + clip(input.objecoes, 400) : ''}${input.urgencia ? '\nUrgência: ' + clip(input.urgencia, 120) : ''}${input.orcamento_informado ? '\nOrçamento informado: ' + clip(input.orcamento_informado, 120) : ''}${input.servicos_recomendados ? '\nServiços indicados: ' + clip(input.servicos_recomendados, 300) : ''}${pref ? '\nPreferência de horário (não confirmado): ' + pref : ''}\n\n${clip(input.resumo, 2000)}`,
         nextAction: pref ? 'Confirmar horário com o visitante' : 'Responder pelo contato informado', meeting: '', proposal: '', stage: 'Novo',
         history: [{ at: now(), event: 'Contato registrado pela Nena (atendimento ' + row.id.slice(0, 8) + ')' }] };
       db.prepare('INSERT INTO leads (id, data, created_at) VALUES (?, ?, ?)').run(lead.id, JSON.stringify(lead), now());
@@ -287,6 +334,16 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
 
   return {
     available: () => Boolean(apiClient),
+    /** Tokens e custo por agente, por atendimento e por reunião agendada (últimos N dias). */
+    custos({ dias = 30 } = {}) {
+      const desde = new Date(Date.now() - dias * 864e5).toISOString();
+      const porAgente = db.prepare("SELECT CASE WHEN agente = 'nena-resumo' THEN 'nena' ELSE agente END agente, COUNT(*) chamadas, COUNT(DISTINCT atendimento_id) atendimentos, SUM(entrada) entrada, SUM(cache) cache, SUM(saida) saida, ROUND(SUM(COALESCE(custo_usd,0)), 4) custo_usd FROM uso_ia_detalhe WHERE em >= ? GROUP BY 1 ORDER BY custo_usd DESC").all(desde);
+      const temReunioes = db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'reunioes'").get();
+      const reunioes = temReunioes ? db.prepare("SELECT COUNT(*) n FROM reunioes WHERE criado >= ? AND atendimento_id IS NOT NULL").get(desde).n : 0;
+      const nena = porAgente.find(x => x.agente === 'nena');
+      return { dias, porAgente: porAgente.map(x => ({ ...x, custo_por_atendimento_usd: x.atendimentos ? Math.round(x.custo_usd / x.atendimentos * 10000) / 10000 : null })),
+        reunioes_agendadas: reunioes, custo_por_reuniao_usd: nena && reunioes ? Math.round(nena.custo_usd / reunioes * 10000) / 10000 : null };
+    },
 
     /** Mensagem do visitante (Nena) ou do cliente (Nany). */
     async send({ assistant, conversationId, text, ip, user, wink, nudge }) {
@@ -344,23 +401,29 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
 [A pessoa também enviou o wink "${w.nome}".]` : '') + context });
       const actions = [];
       let response;
+      const idxAtual = messages.length - 1;
+      const ehNena = assistant === 'nena';
+      if (ehNena) await atualizarResumo(row, messages, idxAtual);
+      const escalar = ehNena && openai && precisaEscalar(message);
+      const jaFeitas = new Map(); // a mesma ferramenta com os mesmos dados não roda duas vezes no mesmo turno
       try {
         for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
-          response = await apiClient.beta.messages.create({
-            model: MODEL,
-            max_tokens: 4000,
-            betas: ['server-side-fallback-2026-07-01'],
-            fallbacks: 'default',
-            output_config: { effort: 'low' },
-            system: [{ type: 'text', text: systemFor(assistant), cache_control: { type: 'ephemeral' } }],
-            tools: toolsFor(assistant),
-            messages,
-          });
-          messages.push({ role: 'assistant', content: response.content });
+          // Nena: só as últimas mensagens + a memória resumida; o histórico completo fica guardado no servidor
+          const enviadas = ehNena ? recorteJanela(messages, idxAtual) : messages;
+          const system = [{ type: 'text', text: systemFor(assistant), cache_control: { type: 'ephemeral' } },
+            ...(ehNena && row.resumo ? [{ type: 'text', text: '# MEMÓRIA DESTA CONVERSA (resumo do que veio antes)\n' + row.resumo }] : [])];
+          response = await apiClient.beta.messages.create(openai
+            ? { max_tokens: ehNena ? (escalar ? 3000 : 700) : 4000, system, tools: toolsFor(assistant), messages: enviadas, ...(ehNena ? { esforco: escalar ? 'low' : 'minimal', escalar, verbosidade: 'low' } : {}) }
+            : { model: MODEL, max_tokens: ehNena ? 700 : 4000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: 'low' }, system, tools: toolsFor(assistant), messages: enviadas });
+          registrarUso(row.id, assistant, response);
+          // resposta vazia não entra vazia no histórico (quebraria as próximas chamadas)
+          messages.push({ role: 'assistant', content: response.content?.length ? response.content : [{ type: 'text', text: '…' }] });
           if (response.stop_reason !== 'tool_use') break;
           const results = [];
           for (const block of response.content.filter(b => b.type === 'tool_use')) {
-            const r = await runTool(block, row, user, actions);
+            const chave = block.name + JSON.stringify(block.input ?? {});
+            const r = jaFeitas.get(chave) || await runTool(block, row, user, actions);
+            jaFeitas.set(chave, r);
             results.push({ type: 'tool_result', tool_use_id: block.id, content: r.content, ...(r.is_error ? { is_error: true } : {}) });
           }
           messages.push({ role: 'user', content: results });
@@ -501,6 +564,26 @@ export const semWhatsApp = t => String(t ?? '')
   .replace(/https?:\/\/(?:wa\.me|api\.whatsapp\.com|(?:web\.)?whatsapp\.com)\S*/gi, '')
   .replace(/\(?(?:\+?\d[\s().-]*){8,}\d/g, '')
   .replace(/[ \t]{2,}/g, ' ').trim();
+
+const JANELA = 6;
+/** Últimas mensagens, começando numa fala da pessoa (nunca corta uma ferramenta ao meio) e sem pular a mensagem atual. */
+export function recorteJanela(msgs, idxAtual = msgs.length - 1, n = JANELA) {
+  let i = Math.max(0, Math.min(idxAtual, msgs.length - n));
+  while (i > 0 && !(msgs[i].role === 'user' && typeof msgs[i].content === 'string')) i--;
+  return msgs.slice(i);
+}
+const textoDe = c => typeof c === 'string' ? c.replace(/\n\n\[Contexto do servidor[\s\S]*$/, '').slice(0, 800)
+  : (c || []).map(b => b.type === 'text' ? b.text : b.type === 'tool_use' ? '(usou ' + b.name + ')' : b.type === 'tool_result' ? '(resultado: ' + String(typeof b.content === 'string' ? b.content : '').slice(0, 200) + ')' : '').join(' ').slice(0, 800);
+/** Mensagens complexas (objeção, negociação, texto longo) vão para o modelo superior. */
+export const precisaEscalar = t => String(t || '').length > 500 || /\b(caro|desconto|concorr|contrato|garantia|reclam|cancel|insatisf|negoci|parcel|multa|reembols)/i.test(String(t || ''));
+function paginasDoSite(texto) {
+  const out = {};
+  for (const parte of String(texto).split(/\n\n(?=## )/)) {
+    const m = /^## (?:Página )?(.+)\n([\s\S]*)$/.exec(parte.trim());
+    if (m) out[m[1].startsWith('/') ? m[1] : m[1].toLowerCase().replace(/\s+da mary$/, '').replace(/\s+/g, '-')] = m[2];
+  }
+  return out;
+}
 
 function sitePages(viewsDir) {
   const strip = html => html.replace(/<(script|style|form|details)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')

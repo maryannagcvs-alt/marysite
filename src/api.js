@@ -343,6 +343,7 @@ export async function handleApi(ctx) {
   if (route === 'giphy-config') return ok({ key: process.env.GIPHY_KEY || '' });
 
   // ---------- Assistentes de IA: Nena (site) e Nany (Área do Cliente) ----------
+  if (route === 'ia-custos' && method === 'GET') { needAdmin(); return ok(ctx.assistentes.custos({ dias: Math.min(365, Number(url.searchParams.get('dias')) || 30) })); }
   if (route === 'assistente' && ['nena', 'nany', 'nana', 'mary'].includes(id)) {
     const A = ctx.assistentes;
     if (method === 'GET' && !sub) return ok({ available: A.available() });
