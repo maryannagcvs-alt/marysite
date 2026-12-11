@@ -239,6 +239,22 @@ export function applyAction(db, user, p, body) {
       log(d, actor, `Decisão sobre "${file.name}" v${file.version || 1}: ${body.decision}`);
       break;
     }
+    case 'delivery_link': {
+      // entrega de site ou sistema: link + acesso de demonstração, no mesmo fluxo de aprovação das entregas em arquivo
+      requireAdmin();
+      const name = str(body.name, 180); let link;
+      try { link = new URL(String(body.link)); } catch { fail(400, 'Link inválido.'); }
+      if (!['http:', 'https:'].includes(link.protocol)) fail(400, 'Use um link http ou https.');
+      if (!name) fail(400, 'Informe o nome da entrega.');
+      const entry = { id: newId(), name, link: link.href, asset: link.href, type: 'link', at: now(), by: actor, delivery: true, workflow: {},
+        material: /^(site|sistema)$/.test(String(body.material || '')) ? body.material : 'site',
+        demo: { usuario: str(body.usuario, 160), senha: str(body.senha, 160), instrucoes: str(body.instrucoes, 2000) } };
+      const previous = d.files.find(f => f.id === body.previous && f.delivery);
+      if (previous) { entry.previous = previous.id; entry.version = (previous.version || 1) + 1; previous.superseded = true; } else entry.version = 1;
+      d.files.push(entry);
+      log(d, actor, 'Entrega publicada para revisão: ' + name);
+      break;
+    }
     case 'delivery_gate': {
       requireAdmin();
       const file = d.files.find(f => f.id === body.file && f.delivery && f.workflow); if (!file) fail(404, 'Entrega não encontrada.');

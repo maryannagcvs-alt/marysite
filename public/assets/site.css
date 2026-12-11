@@ -268,3 +268,6 @@ body.public-page>.classic-home,body.public-page>.community-page{overflow:visible
 .client-os .portal.xp-desktop[data-wallpaper="colinas"],.wallpaper-colinas{background:url("/assets/fundos/colinas.webp") center 62%/cover no-repeat,#7cc64e}
 .client-os .portal.xp-desktop[data-wallpaper="colinas-mary"],.wallpaper-colinas-mary{background:linear-gradient(180deg,#fb07905c 0%,#ffb3dd40 24%,#feffc733 42%,transparent 58%),radial-gradient(circle at 82% 12%,#feffc7cc 0 4%,transparent 16%),linear-gradient(0deg,#b03d9f33 0%,transparent 30%),url("/assets/fundos/colinas.webp") center 62%/cover no-repeat,#7cc64e}
 .client-os .xp-desktop[data-wallpaper="colinas"] .xp-wallpaper-label,.client-os .xp-desktop[data-wallpaper="colinas-mary"] .xp-wallpaper-label{color:#fff;text-shadow:0 2px 6px #2d5a1e}
+/* acesso de demonstração na entrega de site/sistema */
+.demo-acesso{background:#fff7e0;border:1px dashed #e0b84a;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.6}
+.demo-acesso code{user-select:all;background:#fff;padding:1px 5px;border-radius:3px}
