@@ -136,8 +136,8 @@ export function maryOnline(date) {
 }
 import { iaLigada } from './ia-config.js';
 const SEM_NENA = {
-  offline: 'offline agora. Até diva precisa do sono de beleza. 💋 Deixa um recado ou chama no WhatsApp (botão rosa) que eu respondo a partir das 10h.',
-  weekend: 'offline no fim de semana, recarregando a criatividade. 💋 Deixa um recado ou chama no WhatsApp (botão rosa) que eu respondo na segunda, a partir das 10h.',
+  offline: 'offline agora. Até diva precisa do sono de beleza. 💋 Deixa um recado que eu respondo a partir das 10h.',
+  weekend: 'offline no fim de semana, recarregando a criatividade. 💋 Deixa um recado que eu respondo na segunda, a partir das 10h.',
 };
 export const STATUS_TEXT = {
   online: 'estou online, bora tirar uma ideia do papel? ✨',
@@ -147,8 +147,8 @@ export const STATUS_TEXT = {
 function statusHtml(date) {
   const s = maryOnline(date);
   const key = s.online ? 'online' : (s.weekend || (s.day === 'Fri' && !s.beforeOpen)) ? 'weekend' : 'offline';
-  return `<p class="profile-status is-${s.online ? 'online' : 'offline'}" id="mary-status"><span class="status-dot" aria-hidden="true"></span><strong>status da MA RY:</strong> <span class="status-text">${(!iaLigada() && SEM_NENA[key]) || STATUS_TEXT[key]}</span> ${s.online ? '<a href="https://wa.me/5511942796857" target="_blank" rel="noopener noreferrer">Chamar agora 💗</a>' : '<a href="/?aba=scraps" data-view="scraps">Deixar um recado 💌</a>'}</p>
-<script>(function(){const T=${JSON.stringify(iaLigada() ? STATUS_TEXT : { ...STATUS_TEXT, ...SEM_NENA })};function upd(){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()),p={};f.forEach(x=>p[x.type]=x.value);const we=p.weekday==='Sat'||p.weekday==='Sun',h=+p.hour,on=!we&&h>=10&&h<18,key=on?'online':(we||(p.weekday==='Fri'&&h>=10))?'weekend':'offline';const el=document.getElementById('mary-status');if(!el)return;el.className='profile-status is-'+(on?'online':'offline');el.querySelector('.status-text').textContent=T[key];const a=el.querySelector('a');if(on){a.href='https://wa.me/5511942796857';a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('data-view');a.textContent='Chamar agora 💗';}else{a.href='/?aba=scraps';a.removeAttribute('target');a.setAttribute('data-view','scraps');a.textContent='Deixar um recado 💌';}}upd();setInterval(upd,60000);})();</script>`;
+  return `<p class="profile-status is-${s.online ? 'online' : 'offline'}" id="mary-status"><span class="status-dot" aria-hidden="true"></span><strong>status da MA RY:</strong> <span class="status-text">${(!iaLigada() && SEM_NENA[key]) || STATUS_TEXT[key]}</span> ${s.online ? '<a href="/?aba=scraps" onclick="if(window.MaryNena){event.preventDefault();window.MaryNena.open();}">Chamar agora 💗</a>' : '<a href="/?aba=scraps" data-view="scraps">Deixar um recado 💌</a>'}</p>
+<script>(function(){const T=${JSON.stringify(iaLigada() ? STATUS_TEXT : { ...STATUS_TEXT, ...SEM_NENA })};function upd(){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()),p={};f.forEach(x=>p[x.type]=x.value);const we=p.weekday==='Sat'||p.weekday==='Sun',h=+p.hour,on=!we&&h>=10&&h<18,key=on?'online':(we||(p.weekday==='Fri'&&h>=10))?'weekend':'offline';const el=document.getElementById('mary-status');if(!el)return;el.className='profile-status is-'+(on?'online':'offline');el.querySelector('.status-text').textContent=T[key];const a=el.querySelector('a');if(on){a.href='/?aba=scraps';a.removeAttribute('target');a.removeAttribute('data-view');a.onclick=function(e){if(window.MaryNena){e.preventDefault();window.MaryNena.open();}};a.textContent='Chamar agora 💗';}else{a.onclick=null;a.href='/?aba=scraps';a.removeAttribute('target');a.setAttribute('data-view','scraps');a.textContent='Deixar um recado 💌';}}upd();setInterval(upd,60000);})();</script>`;
 }
 
 const fmtDate = d =>(d ? d.split('-').reverse().join('/') : '');

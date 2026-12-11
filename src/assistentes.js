@@ -137,7 +137,7 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
   const paginas = paginasDoSite(pages); // a Nena lê uma página só quando precisa (ler_pagina_do_site)
   const TOOL_PAGINA = { name: 'ler_pagina_do_site', description: 'Lê o texto de uma página pública do site da MA RY (comunidades, álbuns de projetos, perfil, manifesto). Use só quando precisar de um detalhe que não está na base de conhecimento.',
     input_schema: { type: 'object', additionalProperties: false, required: ['pagina'], properties: { pagina: { type: 'string', enum: Object.keys(paginas) } } } };
-  for (const [c, def] of [['resumo', "TEXT NOT NULL DEFAULT ''"], ['resumo_ate', 'INTEGER NOT NULL DEFAULT 0']]) {
+  for (const [c, def] of [['resumo', "TEXT NOT NULL DEFAULT ''"], ['resumo_ate', 'INTEGER NOT NULL DEFAULT 0'], ['pedidos_humano', 'INTEGER NOT NULL DEFAULT 0']]) {
     if (!db.prepare('PRAGMA table_info(atendimentos)').all().some(x => x.name === c)) db.exec(`ALTER TABLE atendimentos ADD COLUMN ${c} ${def}`);
   }
   db.exec(`CREATE TABLE IF NOT EXISTS uso_ia_detalhe (id INTEGER PRIMARY KEY AUTOINCREMENT, atendimento_id TEXT, agente TEXT NOT NULL, modelo TEXT NOT NULL DEFAULT '',
@@ -393,6 +393,16 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
         return { ...out([mine, addEntry(row, 'sistema', OFFLINE[assistant])]), status: 'aguardando_mary', offline: true };
       }
 
+      // Pedido de atendimento humano: no 3º pedido da mesma conversa, a Mary recebe um push no celular.
+      if (!internal && PEDE_HUMANO.test(message)) {
+        const n = (row.pedidos_humano || 0) + 1;
+        db.prepare('UPDATE atendimentos SET pedidos_humano = ?, unread_admin = 1 WHERE id = ?').run(n, row.id); row.pedidos_humano = n;
+        if (n === 3) {
+          audit(db, row.user_id, 'pediu_humano_3x', row.id);
+          if (push) push.notificar(push.admins(), { titulo: '🙋 Pedido de atendimento humano', texto: (assistant === 'nany' ? (user?.name || user?.email || 'Cliente') : 'Visitante do site') + ' pediu para falar com você 3 vezes: ' + message.slice(0, 120), url: '/cliente?painel=1', tag: 'humano-' + row.id });
+        }
+      }
+
       // O histórico da IA fica no servidor; o navegador só manda a mensagem nova.
       const messages = JSON.parse(row.api_messages);
       const agora = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'full', timeStyle: 'short' }).format(new Date());
@@ -564,6 +574,9 @@ export const semWhatsApp = t => String(t ?? '')
   .replace(/https?:\/\/(?:wa\.me|api\.whatsapp\.com|(?:web\.)?whatsapp\.com)\S*/gi, '')
   .replace(/\(?(?:\+?\d[\s().-]*){8,}\d/g, '')
   .replace(/[ \t]{2,}/g, ' ').trim();
+
+/** A pessoa pede para falar com gente (a Mary, um atendente, um humano). */
+export const PEDE_HUMANO = /\b(humano|humana|atendente|pessoa (de verdade|real)|falar com (a |uma |algu[eé]m)|quero (a |falar com a )?mary|chama(r)? a mary|cad[eê] a mary)/i;
 
 const JANELA = 6;
 /** Últimas mensagens, começando numa fala da pessoa (nunca corta uma ferramenta ao meio) e sem pular a mensagem atual. */
