@@ -726,3 +726,7 @@ html .client-os .xp-window-bar,html .client-os .xp-window-bar *{cursor:inherit!i
 @media (max-width:720px){#jogo-bichinho > .bv-casca{width:300px!important}#jogo-bichinho > .bv-extras{width:auto}}
 /* celular: sem marcação ao tocar nos botões do sistema */
 @media (max-width:600px){.client-os *{-webkit-tap-highlight-color:transparent}.client-os button:focus:not(:focus-visible),.client-os a:focus:not(:focus-visible){outline:none!important}}
+/* aviso com o link de convite logo depois de criar um cliente */
+.cl-convite{margin:0!important;padding:8px 12px!important;background:#fff4d6!important;border-bottom:1px solid #e8d48a!important;font:12px Tahoma,sans-serif!important;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cl-convite input{flex:1 1 220px;min-width:0;font:12px Tahoma,sans-serif;padding:2px 4px}
+.cl-convite button{width:auto!important;padding:3px 10px!important;min-height:0!important;font:12px Tahoma,sans-serif!important}

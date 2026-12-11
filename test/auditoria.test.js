@@ -123,3 +123,13 @@ test('chaves e prompts internos não aparecem para visitante nem cliente', async
     assert.ok(!/sk-ant-|GOOGLE_CLIENT_SECRET|INTEGRACOES_CHAVE|password_hash|token_hash/.test(txt), p);
   }
 });
+
+test('criar cliente em Meus projetos devolve o id do cliente e a ficha nasce para a administradora completar', async () => {
+  const m = await entrar('mary@teste.com', 'senha-da-mary-123');
+  const r = await m.post('/api/projects', { title: 'Loja Nova', email: 'nova@teste.com', services: [0] });
+  assert.equal(r.status, 200);
+  assert.ok(r.data.clientId && /\/convite\//.test(r.data.inviteUrl));
+  assert.equal((await m.post('/api/ficha?cliente=' + r.data.clientId, { tipo: 'pj', nome: 'Loja Nova LTDA', documento: '12.345.678/0001-90' })).status, 200);
+  const f = await m.get('/api/ficha?cliente=' + r.data.clientId);
+  assert.equal(f.data.ficha.nome, 'Loja Nova LTDA');
+});

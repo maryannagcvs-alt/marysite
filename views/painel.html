@@ -504,7 +504,10 @@
       else if (form.id === 'lead-create') { const lead = await api('crm',fields); activeLead=lead.id; await crmDashboard(); }
       else if (form.id === 'lead-edit') { await api('lead/'+form.dataset.leadId,fields); await crmDashboard(); }
       else if (form.id === 'gallery-upload') { await api('gallery',data); await dashboard(); }
-      else if (form.id === 'create') { const project = await api('projects',{...fields,services:data.getAll('service').map(Number)}); await open(project.id); if(project.inviteUrl){msg('Projeto criado. Envie ao cliente este link para ele criar a senha: '+project.inviteUrl);return;} }
+      else if (form.id === 'create') { const project = await api('projects',{...fields,services:data.getAll('service').map(Number)}); form.reset(); await open(project.id);
+        // próximo passo da administradora: completar a ficha cadastral do cliente (alimenta contrato e cobrança)
+        if (window.MaryClientes && project.clientId) { await MaryClientes.abrirFicha(project.clientId, project.inviteUrl); msg('Projeto criado. Complete agora a ficha cadastral do cliente.'); return; }
+        if(project.inviteUrl){msg('Projeto criado. Envie ao cliente este link para ele criar a senha: '+project.inviteUrl);return;} }
       else if (form.id === 'brief') { await api('project/'+id,{kind:'brief',answers:fields,palette:data.getAll('palette'),submit:action==='send'}); if(action==='send') await open(id); }
       else if (form.id === 'alignment') { await api('project/'+id,{kind:'alignment',text:fields.text}); await open(id); }
       else if (form.id === 'confirm') { await api('project/'+id,{kind:'confirm',confirm:action==='confirm',comment:fields.comment}); await open(id); }

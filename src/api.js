@@ -163,7 +163,7 @@ export async function handleApi(ctx) {
       .run(pid, title, client.id, JSON.stringify(emptyProject(title, [...new Set(services)])), now());
     db.prepare("INSERT OR IGNORE INTO fichas (user_id, email, atualizado) VALUES (?, ?, ?)").run(client.id, email, now());
     audit(db, user.id, 'projeto_criado', pid + ' ' + email);
-    return ok({ id: pid, inviteUrl: invite ? baseUrl + '/convite/' + invite : null });
+    return ok({ id: pid, clientId: client.id, inviteUrl: invite ? baseUrl + '/convite/' + invite : null });
   }
   if (route === 'sessoes') {
     needUser();

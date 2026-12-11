@@ -5,7 +5,7 @@
   const { api, esc, when } = MaryArquivo;
   const brl = n => Number(n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const openWindow = w => document.querySelector(`#xp-start-menu [data-xp-action="${w}"], #xp-start-menu [data-xp-section="${w}"]`)?.click();
-  let clientes = [], atual = null, aba = 'arquivo';
+  let clientes = [], atual = null, aba = 'arquivo', convite = null; // convite: { id, url } do cliente recém-criado
 
   async function lista() {
     try { clientes = (await api('clientes')).items; } catch (e) { boxC.textContent = e.message; return; }
@@ -16,13 +16,28 @@
     const c = clientes.find(x => x.id === atual);
     boxC.innerHTML = `<div class="cl-wrap"><aside class="cl-side"><button type="button" class="cl-empresa" data-aba-global="empresa">🏢 Dados da MA RY</button><button type="button" class="cl-empresa" data-aba-global="internos">🔒 Área interna</button>
       ${clientes.map(x => `<button type="button" class="cl-item ${x.id === atual ? 'is-current' : ''} ${x.ativo === 0 ? 'is-off' : ''}" data-cliente="${esc(x.id)}"><strong>${esc(x.nome || x.email)}</strong><small>${esc(x.email)}${x.ativou ? '' : ' · convite pendente'}${x.ativo === 0 ? ' · desativado' : ''}</small>${x.pendencias ? `<span class="cl-badge">${x.pendencias}</span>` : ''}</button>`).join('') || '<p class="at-empty">Crie um projeto para cadastrar o primeiro cliente.</p>'}</aside>
-      <section class="cl-main">${c ? `<header class="cl-head"><div><strong>${esc(c.nome || c.email)}</strong><small>Portal individual e arquivo digital</small></div><button type="button" data-ativo="${c.ativo === 0 ? 1 : 0}">${c.ativo === 0 ? 'Reativar acesso' : 'Desativar acesso'}</button></header>
+      <section class="cl-main">${c && convite?.id === c.id && convite.url ? `<p class="cl-convite" role="status">Cliente criado. Envie este link para ele criar a senha: <input readonly value="${esc(convite.url)}" aria-label="Link de convite" onclick="this.select()"> <button type="button" data-copiar-convite>Copiar link</button></p>` : ''}${c ? `<header class="cl-head"><div><strong>${esc(c.nome || c.email)}</strong><small>Portal individual e arquivo digital</small></div><button type="button" data-ativo="${c.ativo === 0 ? 1 : 0}">${c.ativo === 0 ? 'Reativar acesso' : 'Desativar acesso'}</button></header>
         <div class="at-filters">${[['arquivo', 'Arquivo e pendências'], ['contratos', 'Contratos'], ['documentos', 'Enviar documento']].map(([k, l]) => `<button type="button" data-aba="${k}" aria-pressed="${aba === k}">${l}</button>`).join('')}</div><div class="cl-body"></div>` : ''}</section></div>`;
     const body = boxC.querySelector('.cl-body'); if (!body) return;
     if (aba === 'arquivo') MaryArquivo.render(body, { cliente: atual, admin: true, openWindow });
     if (aba === 'contratos') contratos(body);
     if (aba === 'documentos') documentos(body);
   }
+
+  /** Depois de criar um cliente em Meus projetos: abre Clientes já na ficha cadastral dele, com o link de convite à vista. */
+  window.MaryClientes = {
+    async abrirFicha(clienteId, conviteUrl) {
+      atual = clienteId; aba = 'arquivo'; convite = { id: clienteId, url: conviteUrl || '' };
+      openWindow('clientes');
+      await lista();
+      for (let i = 0; i < 30; i++) { const b = boxC.querySelector('.cl-body [data-ficha]'); if (b) { b.click(); for (let j = 0; j < 20 && !boxC.querySelector('.arq-ficha'); j++) await new Promise(r => setTimeout(r, 100)); boxC.querySelector('.arq-ficha')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); boxC.querySelector('.arq-ficha [name=nome]')?.focus({ preventScroll: true }); break; } await new Promise(r => setTimeout(r, 100)); }
+    },
+  };
+  boxC.addEventListener('click', e => {
+    if (!e.target.closest('[data-copiar-convite]')) return;
+    const inp = boxC.querySelector('.cl-convite input');
+    navigator.clipboard?.writeText(inp.value).then(() => { e.target.textContent = 'Copiado!'; }, () => { inp.select(); });
+  });
 
   // ---------- Contratos ----------
   async function contratos(body) {
