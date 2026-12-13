@@ -225,6 +225,7 @@
         const cv = c.querySelector('canvas'), g = cv.getContext('2d'), ov = c.querySelector('.av-overlay');
         const keys = {}; let pausa = false, raf = 0, t = 0, acum = 0, ultimo = performance.now();
         const P = { x: 40, y: CHAO - 42, w: 26, h: 40, vx: 0, vy: 0, chao: false, dir: 1, coyote: 0, buffer: 0, inv: 0, passo: 0, poder: 0, sobre: null };
+        let avisoPortao = 0;
         let vidas = NV.vidas, diamantes = 0, icones = 0, pontos = 0, checkpoint = 40, cam = 0, fim = false;
         const flutuantes = [], rastro = [];
         const fl = (x, y, txt, cor = '#fff') => flutuantes.push({ x, y, txt, cor, v: 60 });
@@ -358,6 +359,9 @@
             }
           }
           if (P.x > N.loja - 30 && !portaoFechado()) { fimJogo(true); return; }
+          // portão fechado: avisa o que falta (antes não havia explicação e a fase parecia sem saída)
+          if (avisoPortao > 0) avisoPortao--;
+          else if (portaoFechado() && P.x + P.w >= N.portao - 6 && P.x < N.portao) { fl(N.portao - 60, CHAO - 150, `Faltam ${4 - missoesFeitas()} missões: volte aos balões ❓ e aperte E`, "#ffd84d"); avisoPortao = 150; }
           cam += ((P.x - W * 0.38) - cam) * .15; cam = Math.max(0, Math.min(N.fim - W, cam));
           for (const x of flutuantes) { x.y -= .6; x.v--; }
           for (let j = flutuantes.length - 1; j >= 0; j--) if (flutuantes[j].v <= 0) flutuantes.splice(j, 1);
@@ -456,6 +460,15 @@
           desenhar();
         }
         desenhar(); raf = requestAnimationFrame(loop);
+        // fase de Missões: explica no começo como abrir o portão
+        if (N.missoes) {
+          pausa = true; ov.hidden = false;
+          ov.innerHTML = `<div class="av-painel ag" style="--cor:${f.cor}"><p class="ag-sub">${f.ico} ${esc(f.cliente)} · fase de Missões</p>${A.fala("nany", "Nesta fase o portão 🚧 do fim só abre depois das <b>4 missões</b>. Pare em cada balão ❓ e aperte <b>E</b> (no celular, o botão <b>E</b>) para responder. Errou? É só tentar de novo!")}<div class="ag-acoes"><button type="button" class="ag-btn" data-comecar>Começar (Enter)</button></div></div>`;
+          const comecar = () => { document.removeEventListener("keydown", tecC, true); ov.hidden = true; ov.innerHTML = ""; pausa = false; ultimo = performance.now(); cv.focus({ preventScroll: true }); };
+          const tecC = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); comecar(); } };
+          setTimeout(() => document.addEventListener("keydown", tecC, true), 200);
+          ov.querySelector("[data-comecar]").addEventListener("click", comecar); ov.querySelector("[data-comecar]").focus({ preventScroll: true });
+        }
       }
       escolher();
     },
