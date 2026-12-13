@@ -51,8 +51,8 @@
   }
 
   // Fase k: cliente = k >> 1; ato 0 = Corrida, ato 1 = Missões. A dificuldade d sobe a cada fase (0 a 11).
-  function nivel(k) {
-    const r = rng(k * 977 + 13), d = k, missoes = k % 2 === 1;
+  function gerar(k, d, dv = d) { // d: obstáculos e terreno; dv: velocidade dos inimigos
+    const r = rng(k * 977 + 13), missoes = k % 2 === 1;
     const plat = [], dia = [], ico = [], ini = [], baloes = [], fogo = [], molas = [], bandeiras = [], coracoes = [];
     const fimAlvo = 2500 + d * 230;
     const chaoP = (x, w) => { const p = { x, y: CHAO, w, h: 80, chao: true }; plat.push(p); return p; };
@@ -60,7 +60,7 @@
     // Curva de dificuldade (pedido da fundadora: "ir dificultando"): as fases 1–3 continuam tranquilas e, da 4 em diante,
     // sobem inimigos mais rápidos, mais obstáculos por chão, chão mais curto, buracos maiores, plataformas móveis menores e
     // mais rápidas, checkpoints mais espaçados e menos corações. Tudo continua passável (test/aventura.test.js confere).
-    const velIni = 0.9 + d * 0.12, duro = Math.max(0, d - 3); // duro: 0 nas fases 1–4, até 8 na fase 12
+    const velIni = 0.9 + dv * 0.12, duro = Math.max(0, d - 3); // duro: 0 nas fases 1–4, até 8 na fase 12
     while (x < fimAlvo) {
       // 1) o vão: buraco simples (pulável) ou vão largo com plataforma que vai e volta
       if (d >= 2 && r() < .2 + d * .028) {
@@ -127,7 +127,7 @@
     // corações de fã: um no primeiro terço e (a partir da fase 4) outro perto do fim, sempre no chão firme
     const chaos = plat.filter(p => p.chao && p.w > 200 && p.x > 300 && p.x < ultimo.x);
     const perto = alvo => chaos.reduce((a, b) => Math.abs(b.x + b.w / 2 - alvo) < Math.abs(a.x + a.w / 2 - alvo) ? b : a);
-    const alvosCoracao = d >= 9 ? [0.55] : d >= 3 ? [0.3, 0.72] : [0.35]; // nas 3 últimas fases só um coração, no meio
+    const alvosCoracao = d >= 6 ? [0.55] : [0.3, 0.72]; // corações só diminuem: 2 nas fases iniciais, 1 (no meio) nas finais
     alvosCoracao.forEach(fr => { const p = perto(fr * ultimo.x); coracoes.push({ x: p.x + 60, y: CHAO - 44, ok: false }); });
     if (missoes) {
       [0.15, 0.37, 0.6, 0.82].forEach((fr, j) => { const p = perto(fr * ultimo.x); baloes.push({ x: p.x + p.w / 2 - (baloes.some(b => Math.abs(b.x - (p.x + p.w / 2)) < 60) ? 70 : 0), j, feito: false }); });
@@ -164,6 +164,23 @@
       portao: missoes ? fim - 90 : null, loja: fim - 20, fim: fim + FIM_EXTRA };
   }
 
+  // Cada fase é mais difícil que a anterior (pedido da fundadora em 13/12): o nível d nunca repete e, se a fase gerada
+  // sair menos perigosa que a anterior (as Missões abrem espaço para os balões), o nível sobe até ela passar a anterior.
+  const perigo = N => (N.ini.length + N.fogo.length * 1.2 + N.plat.filter(p => p.movel).length + N.ini.filter(e => e.troll || e.drone).length * .5) / N.fim * 1000;
+  // dificuldade = densidade de perigos × velocidade dos inimigos; as Missões (com balões, menos obstáculos) compensam na velocidade
+  const dificuldade = (N, dv) => perigo(N) * (0.9 + dv * 0.12);
+  const cacheNivel = []; // guarda só o nível escolhido; a fase é montada de novo a cada partida (o jogo altera o objeto)
+  function nivel(k) {
+    if (!cacheNivel[k]) {
+      const ant = k > 0 ? (nivel(k - 1), cacheNivel[k - 1]) : null;
+      const d = ant ? Math.max(k, ant.d + 0.25) : 0;
+      let dv = ant ? Math.max(k, ant.dv + 0.25) : 0, N = gerar(k, d, dv);
+      for (let i = 0; ant && i < 32 && dificuldade(N, dv) <= ant.dif * 1.06; i++) { dv += 0.25; N = gerar(k, d, dv); }
+      cacheNivel[k] = { d, dv, dif: dificuldade(N, dv) };
+    }
+    const c = cacheNivel[k];
+    return gerar(k, c.d, c.dv);
+  }
   window.MaryAventuraNivel = nivel; // usado pelo teste automático que confere se todas as fases são passáveis
   window.MaryAppsRegistro.aventura = {
     aoFechar: () => { parar(); return true; },

@@ -72,3 +72,17 @@ test('a dificuldade sobe ao longo das fases', () => {
   for (let c = 1; c < 6; c++) assert.ok(p[2 * c] + p[2 * c + 1] > p[2 * c - 2] + p[2 * c - 1], `cliente ${c + 1} não ficou mais difícil que o ${c}`);
   for (let k = 1; k < 12; k++) assert.ok(vel(FASES[k]) > vel(FASES[k - 1]), `inimigos da fase ${k + 1} não são mais rápidos`);
 });
+
+test('cada fase é mais difícil que a anterior (perigos × velocidade dos inimigos)', () => {
+  const perigo = N => (N.ini.length + N.fogo.length * 1.2 + N.plat.filter(p => p.movel).length + N.ini.filter(e => e.troll || e.drone).length * .5) / N.fim * 1000;
+  const vel = N => Math.max(...N.ini.filter(e => !e.drone).map(e => Math.abs(e.vx)));
+  const dif = FASES.map(N => perigo(N) * vel(N));
+  for (let k = 1; k < 12; k++) assert.ok(dif[k] > dif[k - 1], `fase ${k + 1} (${dif[k].toFixed(2)}) não ficou mais difícil que a ${k} (${dif[k - 1].toFixed(2)})`);
+  for (let k = 1; k < 12; k++) assert.ok(FASES[k].coracoes.length <= FASES[k - 1].coracoes.length, 'corações não podem aumentar');
+  assert.ok(vel(FASES[11]) < 4.2, 'inimigo nunca mais rápido que a personagem');
+});
+
+test('a fase é montada de novo a cada partida (nada fica marcado de uma partida para outra)', () => {
+  const a = nivel(3); a.dia[0].ok = true;
+  assert.equal(nivel(3).dia[0].ok, false);
+});
