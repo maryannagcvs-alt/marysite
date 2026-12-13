@@ -22,7 +22,8 @@
     f.allow = 'autoplay; encrypted-media; clipboard-write; fullscreen; picture-in-picture';
     box.append(t, f);
     player.querySelector('.mini-player-main').prepend(box);
-    player.querySelector('#mini-track').textContent = (p.titulo || 'Playlist') + ' · aperte o play no tocador';
+    // Não apaga o nome da música do Mary Player que já está tocando (ou continuando da página anterior).
+    if (audio.paused && !audio.currentTime && !audio.src) player.querySelector('#mini-track').textContent = (p.titulo || 'Playlist') + ' · aperte o play no tocador';
   }).catch(() => {});
   player.querySelector('.mini-player-bar strong').textContent = 'MA RY Media Player';
 
