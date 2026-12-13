@@ -21,6 +21,7 @@
   // Som de chamar atenção: o arquivo que a MA RY cadastrou na Biblioteca de Winks (com licença) ou o som próprio abaixo.
   let somAtencao = null;
   function attentionSound() {
+    try { navigator.vibrate?.([400, 120, 400, 120, 400]); } catch {} // celular: vibra forte, mesmo no silencioso
     if (window.MaryWinks && !MaryWinks.prefs().som) return;
     if (window.MaryWinks) return MaryWinks.load().then(c => {
       if (!c.somAtencao) return synthAttention();

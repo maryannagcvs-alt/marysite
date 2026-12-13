@@ -82,6 +82,7 @@
   /** Som de inicialização (tela de boas-vindas): o arquivo da MA RY, se houver, ou um acorde próprio. */
   /** Som do aviso "acabou de entrar". Se o navegador bloquear (ninguém clicou ainda), toca no primeiro clique. */
   function onlineSound() {
+    try { navigator.vibrate?.([180, 90, 180]); } catch {} // celular: vibradinha quando a Nena entra
     if (!prefs().som) return;
     const proprio = () => tone([[659, 0, .12], [988, .1, .12], [1319, .2, .3]], { type: 'triangle', vol: .18 });
     load().then(c => {

@@ -5,7 +5,7 @@ self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { texto: e.data && e.data.text() }; }
   e.waitUntil(self.registration.showNotification(d.titulo || 'MA RY', {
     body: d.texto || 'Você tem uma mensagem nova.', icon: '/assets/app-icon-192.png', badge: '/assets/favicon-64.png',
-    tag: d.tag || 'mary', renotify: true, data: { url: d.url || '/cliente' }
+    tag: d.tag || 'mary', renotify: true, vibrate: [300, 100, 300], data: { url: d.url || '/cliente' }
   }));
 });
 self.addEventListener('notificationclick', e => {
