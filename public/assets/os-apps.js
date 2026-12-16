@@ -78,11 +78,12 @@
     labirinto: { nome: 'Labirinto Viral', icone: '👾', desc: 'Pegue as curtidas e fuja dos haters', src: '/assets/apps/labirinto.js', largura: 640 },
     criancas: { nome: 'Cantinho das Crianças', icone: '🧸', desc: 'Contas dos sobrinhos e perguntas da Cidade do Saber', src: '/assets/apps/criancas-admin.js', largura: 860, admin: true },
     duelo: { nome: 'Duelo de Algoritmos', icone: '🃏', desc: 'Cartas: MA RY contra o Algoritmo', src: '/assets/apps/duelo.js', largura: 1180 },
+    pinball: { nome: 'Pinball da Ma Ry', icone: '🎱', desc: 'Fliperama com 5 mesas cor-de-rosa', src: '/assets/apps/pinball.js', largura: 440 },
     navinha: { nome: 'Ma Ry Space', icone: '🚀', desc: 'Navinha em pixel: 20 fases com chefões', src: '/assets/apps/navinha.js', largura: 720 },
   };
   const NO_MENU = ['caderno', 'agencia', 'anos00', 'milhao', 'paint', 'memes', 'protetor'];
   // quiz, diagnóstico, identidade e Briefing.exe saíram do menu a pedido da fundadora (os arquivos continuam no projeto)
-  const GRUPOS = { Jogos: ['agencia', 'aventura', 'labirinto', 'duelo', 'navinha', 'anos00', 'milhao', 'cobrinha', 'stop', 'forca'], Criatividade: ['paint', 'memes', 'cabine'], Explorar: ['museu', 'protetor'], Social: ['caderno', 'flogao', 'presentes', 'desafios'] };
+  const GRUPOS = { Jogos: ['agencia', 'pinball', 'aventura', 'labirinto', 'duelo', 'navinha', 'anos00', 'milhao', 'cobrinha', 'stop', 'forca'], Criatividade: ['paint', 'memes', 'cabine'], Explorar: ['museu', 'protetor'], Social: ['caderno', 'flogao', 'presentes', 'desafios'] };
   // sonzinhos próprios dos joguinhos (MarySons), para todos os jogos do site e da Área do Cliente
   if (!window.MarySons && !document.querySelector('script[src^="/assets/sons-jogos.js"]')) { const s = document.createElement('script'); s.src = '/assets/sons-jogos.js?v=' + VER; document.head.append(s); }
   const carregando = {};

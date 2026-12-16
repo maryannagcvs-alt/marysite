@@ -1,0 +1,32 @@
+/* Pinball da Ma Ry: menu de mesas e mesa em canvas, tudo cor-de-rosa */
+.pb{padding:10px;background:linear-gradient(#fff5fb,#ffe0ef);color:#5a0a36;font:13px/1.35 Tahoma,Verdana,sans-serif;user-select:none;-webkit-user-select:none}
+.pb-menu h2{margin:2px 0 4px;text-align:center;font:900 22px Georgia,serif;color:#d1127a;text-shadow:0 2px #ffc2e0}
+.pb-menu>p{margin:4px 0;text-align:center}
+.pb-menu ol{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.pb-menu li button{width:100%;display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto auto;column-gap:10px;align-items:center;text-align:left;padding:9px 12px;border:2px solid #fff;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));color:var(--t);box-shadow:0 3px 10px #c2186b40;cursor:pointer;font:inherit}
+.pb-menu li button:hover,.pb-menu li button:focus-visible{transform:translateY(-1px);box-shadow:0 5px 14px #c2186b66;outline:none}
+.pb-ico{grid-row:1/4;width:40px;height:71px;object-fit:cover;border-radius:6px;border:2px solid #fff}
+.pb-menu b{font-size:15px}.pb-menu small{opacity:.9}.pb-menu em{font-style:normal;font-size:12px;opacity:.85}
+.pb-ajuda{margin:6px 0 0;font-size:11.5px;text-align:center;color:#8a1550}
+.pb-jogo{display:grid;gap:6px;justify-items:center}
+.pb-placar{display:flex;gap:6px;width:min(100%,400px)}
+.pb-placar span{flex:1;padding:3px 6px;border-radius:8px;background:#d1127a;color:#fff;text-align:center}
+.pb-placar small,.pb-titulo small{display:block;font-size:10px;opacity:.85;text-transform:uppercase;letter-spacing:1px}
+.pb-placar b{font:700 16px "Courier New",monospace}
+.pb-titulo{width:min(100%,400px);padding:3px 8px;border-radius:8px;background:#ffe3f1;border:1px solid #ff9ccf;text-align:center}
+.pb-titulo small{display:inline}
+.pb-missao{width:min(100%,400px);min-height:2.6em;font-size:12px;text-align:center;color:#8a1550}
+.pb-mesa{position:relative;width:min(100%,400px);aspect-ratio:400/600;border:4px solid #d1127a;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px #a4086b55}
+.pb-mesa canvas{display:block;width:100%;height:100%;touch-action:none}
+.pb-aviso{position:absolute;left:8%;right:8%;top:38%;padding:10px;border-radius:12px;background:#fffffff0;color:#a3005a;text-align:center;font-weight:700;box-shadow:0 4px 14px #0004}
+.pb-aviso button{margin-top:8px;padding:5px 10px;border:0;border-radius:8px;background:#d1127a;color:#fff;font:inherit;cursor:pointer}
+.pb-botoes{display:flex;gap:6px;width:min(100%,400px)}
+.pb-botoes button,.pb-rodape button{flex:1;padding:9px 4px;border:2px solid #fff;border-radius:12px;background:linear-gradient(#ff7cc0,#d1127a);color:#fff;font:700 13px Tahoma,sans-serif;touch-action:none;cursor:pointer}
+.pb-botoes button.is-on{filter:brightness(1.2);transform:scale(.97)}
+.pb-rodape{display:flex;gap:6px;width:min(100%,400px)}
+.pb-rodape button{padding:5px;background:#ffe3f1;color:#a3005a;border-color:#ff9ccf;font-weight:400}
+@media (hover:hover) and (pointer:fine){.pb-botoes{display:none}}
+.pb-treme{animation:pb-treme .25s}
+@keyframes pb-treme{25%{transform:translate(-4px,1px)}50%{transform:translate(4px,-1px)}75%{transform:translate(-2px,0)}}
+@media (prefers-reduced-motion:reduce){.pb-treme{animation:none}}
+@media (max-width:600px){.pb{padding:6px}.pb-jogo{gap:4px}.pb-placar b{font-size:14px}.pb-titulo{padding:1px 6px;font-size:12px}.pb-missao{min-height:0;font-size:11px}.pb-botoes button{padding:12px 2px}.pb-rodape button{padding:3px}}
