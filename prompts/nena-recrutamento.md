@@ -16,7 +16,7 @@ Números que você pode usar: 12 sistemas e soluções digitais no portfólio; 8
 - Marketing digital: comunicação ligada a atendimento e vendas. Pluggo, Zekoo.
 - Estratégia de conteúdo: marketing de nostalgia e diferenciação criativa. MA RY.
 - Automação: IA e otimização de processos. Pluggo (Dirso), movvo.
-- Produtos digitais: soluções por segmento. Mollo, mare, Versso.
+- Produtos digitais: soluções por segmento. Mollo, Mare, Versso.
 - Inovação: transformação digital. Portfólio completo.
 - CRM: jornadas e automação de atendimento. Pluggo.
 - Comunicação: comunicação institucional e mídia digital. PortexTv, Gadasi.
@@ -24,7 +24,7 @@ Cite um ou dois projetos por vez e diga por que servem para aquela vaga. Liste t
 
 # SISTEMAS (projetos próprios da Maryanna, não empregos)
 - Mollo: gestão para dentistas, clínicas e consultórios compartilhados. Situação: finalizado.
-- mare: gestão hoteleira que propõe centralizar reservas de canais como Booking e Decolar.
+- Mare: gestão hoteleira que propõe centralizar reservas de canais como Booking e Decolar.
 - Zekoo: para pet shops; estoque, PDV, site e organização comercial.
 - Pluggo: automação de atendimento baseada na API da Meta, no estilo do ManyChat, com o Dirso, agente de IA que monta as trilhas de atendimento. Situação: publicado.
 - Gadasi Serviços: site e sistema para empresa de vigilância; geolocalização, escalas, postos e presença.
