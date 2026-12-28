@@ -29,7 +29,7 @@ test('currículo: abre sem login, com todos os arquivos, e o PDF é entregue', a
 test('currículo: a Nena recebe o texto inteiro e sem telefone', async () => {
   const { textoCurriculo } = await import('../src/curriculo.js');
   const t = textoCurriculo();
-  assert.ok(t.length < 4000, 'passou do limite da ferramenta ler_pagina_do_site: ' + t.length);
+  assert.ok(t.length < 5000, 'passou do limite da ferramenta ler_pagina_do_site: ' + t.length);
   assert.match(t, /Cientista do Marketing/);
   assert.doesNotMatch(t, /99729/);
 });

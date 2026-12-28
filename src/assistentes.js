@@ -311,7 +311,7 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
     }
     if (row.assistant === 'nena' && block.name === 'ler_pagina_do_site') {
       const t = paginas[String(input.pagina || '')];
-      return t ? { content: semWhatsApp(t).slice(0, 4000) } : { content: 'Página não encontrada.', is_error: true };
+      return t ? { content: semWhatsApp(t).slice(0, 5000) } : { content: 'Página não encontrada.', is_error: true };
     }
     if (row.assistant === 'nena' && row.modo === 'recrutamento' && block.name === 'mudar_para_comercial') {
       row.modo = 'comercial'; db.prepare("UPDATE atendimentos SET modo = 'comercial' WHERE id = ?").run(row.id);

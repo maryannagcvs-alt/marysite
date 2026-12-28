@@ -37,6 +37,7 @@
   };
 
   document.addEventListener('click', e => {
+    const cara = e.target.closest('.cv-rosto'); if (cara) { cara.classList.remove('gira'); void cara.offsetWidth; cara.classList.add('gira'); cara.onanimationend = () => cara.classList.remove('gira'); }
     const x = e.target.closest('[data-extra]'); if (x) { fecharMenu(); return extras[x.dataset.extra](); }
     const a = e.target.closest('[data-abrir]'); if (a) { e.preventDefault(); return abrir(a.dataset.abrir); }
     const u = e.target.closest('[data-entrar]'); if (u) return entrar(u.dataset.entrar.split(','));

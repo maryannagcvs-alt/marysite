@@ -263,3 +263,4 @@ Relatório completo (matrizes, inconsistências, agentes, pendências): `documen
 - Nena no currículo (ou quando alguém fala em vaga/CLT/recrutador) usa `prompts/nena-recrutamento.md`; a vaga vira lead "Nena · recrutamento" e tarefa na Central.
 - Texto único em `src/curriculo.js` (página, PDF e o que a Nena lê). Mudou o texto? Rode `npm run curriculo` para refazer o PDF.
 - Visual em `public/assets/curriculo.css`; barra e player em `curriculo-barra.css` (copiado de `site.css`). Usa do site: Nena, winks, chamar atenção, sons, Mary Player e jogos.
+- Perfil em três colunas estilo Orkut, comunidades (cursos), carinhas que giram ao clicar e tipo de cada peça vieram do "Currículo criativo.html" da Mary. Direito ficou de fora a pedido.
