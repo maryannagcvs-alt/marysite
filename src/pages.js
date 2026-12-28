@@ -4,6 +4,7 @@ import { newId, now, audit } from './db.js';
 import { fail, sendHtml, redirect, readBody, sendFile } from './http.js';
 import { findInvite } from './auth.js';
 import { privacidadeHtml } from './privacidade.js';
+import { paginaCurriculo, impressaoCurriculo } from './curriculo.js';
 import { ocultarContato } from './contato.js';
 import { saveUpload, uploadPath, deleteUpload, MB, IMAGES } from './storage.js';
 
@@ -90,6 +91,9 @@ export function createPages(viewsDir) {
       if (!isAdmin) return redirect(res, user ? '/cliente?painel=1' : '/cliente');
       return sendHtml(res, 200, view('musicas-admin.html'));
     }
+
+    // ---------- Currículo interativo (?imprimir=1 é a versão que vira PDF) ----------
+    if (p === '/curriculo' && ['GET', 'HEAD'].includes(req.method)) return sendHtml(res, 200, url.searchParams.has('imprimir') ? impressaoCurriculo(ctx.baseUrl || '') : paginaCurriculo(ctx.baseUrl || '', view('shell.html').match(/<section id="mini-player"[\s\S]*?(?=<script src="\/assets\/player\.js")/)?.[0] || ''));
 
     // ---------- Política de privacidade ----------
     if (p === '/privacidade' && ['GET', 'HEAD'].includes(req.method)) {

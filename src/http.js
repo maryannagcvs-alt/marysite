@@ -70,7 +70,7 @@ export async function readMultipart(req, limit) {
   return { fields, files, multipart: true };
 }
 
-const MIME = { '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.otf': 'font/otf', '.ttf': 'font/ttf', '.woff': 'font/woff', '.woff2': 'font/woff2' };
+const MIME = { '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.otf': 'font/otf', '.ttf': 'font/ttf', '.woff': 'font/woff', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
 
 const COMPRIMIR = /\.(css|js|svg|json|webmanifest|html|txt)$/i;
 const gzCache = new Map(); // arquivo → { chave, buf } (comprime uma vez por versão do arquivo)

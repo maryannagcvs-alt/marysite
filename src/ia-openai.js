@@ -3,11 +3,12 @@
 // ferramentas nem o histórico salvo das conversas. A chave fica só no servidor (variável OPENAI_API_KEY).
 // Modelo: OPENAI_MODEL (padrão abaixo). Sem dependências: usa o fetch do Node.
 
-export const OPENAI_MODELO_PADRAO = 'gpt-5-mini';
-export const OPENAI_MODELO_SUPERIOR_PADRAO = 'gpt-5'; // só para conversas complexas (objeção, negociação, texto longo)
+// 28/12/2026: a OpenAI desligou gpt-5-mini e gpt-5 em 11/12/2026; trocados por modelos atuais e mais baratos.
+export const OPENAI_MODELO_PADRAO = 'gpt-6-luna';
+export const OPENAI_MODELO_SUPERIOR_PADRAO = 'gpt-6.1-terra'; // só para conversas complexas (objeção, negociação, texto longo)
 
 // Preço em dólares por 1 milhão de tokens (entrada, entrada em cache, saída). Confira na OpenAI e ajuste em OPENAI_PRECOS (JSON) se mudar.
-const PRECOS_PADRAO = { 'gpt-5-nano': [0.05, 0.005, 0.4], 'gpt-5-mini': [0.25, 0.025, 2], 'gpt-5': [1.25, 0.125, 10] };
+const PRECOS_PADRAO = { 'gpt-6-luna': [0.1, 0.01, 0.5], 'gpt-6.1-terra': [1, 0.05, 5], 'gpt-5-nano': [0.05, 0.005, 0.4], 'gpt-5-mini': [0.25, 0.025, 2], 'gpt-5': [1.25, 0.125, 10] };
 export function custoUSD(modelo, entrada, cache, saida) {
   let precos = PRECOS_PADRAO; try { if (process.env.OPENAI_PRECOS) precos = { ...PRECOS_PADRAO, ...JSON.parse(process.env.OPENAI_PRECOS) }; } catch {}
   const chave = Object.keys(precos).filter(k => String(modelo).startsWith(k)).sort((a, b) => b.length - a.length)[0];
@@ -82,10 +83,12 @@ export function criarClienteOpenAI({ apiKey = process.env.OPENAI_API_KEY, modelo
       ...((params.esforco || process.env.OPENAI_ESFORCO) ? { reasoning_effort: params.esforco || process.env.OPENAI_ESFORCO } : {}),
       ...(params.verbosidade ? { verbosity: params.verbosidade } : {}),
     };
+    // GPT-6: com ferramentas só aceita raciocínio 'none' neste endereço da API, e 'minimal' deixou de existir
+    if (/^gpt-6/.test(corpo.model) && (tools.length || corpo.reasoning_effort === 'minimal')) corpo.reasoning_effort = 'none';
     let r = await enviar(corpo);
     // modelo sem ajuste de raciocínio: tenta de novo sem ele, uma vez
     // modelo sem esses ajustes: tenta de novo sem eles, uma vez
-    if (r.status === 400 && (corpo.reasoning_effort || corpo.verbosity) && /reasoning|verbosity/i.test(JSON.stringify(r.data))) { delete corpo.reasoning_effort; delete corpo.verbosity; r = await enviar(corpo); }
+    if (r.status === 400 && (corpo.reasoning_effort || corpo.verbosity) && /reasoning|verbosity/i.test(JSON.stringify(r.data))) { if (corpo.reasoning_effort !== 'none') delete corpo.reasoning_effort; delete corpo.verbosity; r = await enviar(corpo); }
     if (!r.ok) throw new ErroIA(r.status, 'OpenAI ' + r.status + ': ' + String(r.data?.error?.message || 'erro').slice(0, 300));
     return deOpenAI(r.data);
   }

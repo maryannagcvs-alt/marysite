@@ -1,5 +1,6 @@
 // Nena (site público) e Nany (Área do Cliente): assistentes de IA da MA RY, via Claude API.
 // Os dados de clientes só chegam à IA por funções do servidor que checam identidade e permissão.
+import { textoCurriculo } from './curriculo.js';
 import fs from 'node:fs';
 import { criarClienteOpenAI, custoUSD } from './ia-openai.js';
 import path from 'node:path';
@@ -67,6 +68,26 @@ const AGENDA_TOOLS = [{
     assunto: { type: 'string' }, resumo: { type: 'string', description: 'Contexto para a Mary se preparar.' },
   } },
 }];
+/** Modo de recrutamento da Nena: quem procura a Maryanna para uma vaga (não para um serviço). */
+const RECRUTA = /(?:^|[^a-zà-ú])(clt|recrutador[ae]?s?|headhunters?|carteira assinada|processo seletivo|entrevista de emprego|vagas? (?:de emprego|de trabalho|aberta|clt|(?:de|para|pra) (?:analista|social|marketing|estrategista|redatora?|gerente|coordena|assistente))|(?:temos|tenho|com) (?:uma |um )?vagas?|curr[ií]culo d[ae] (?:mary|maryanna))(?![a-zà-ú])/i;
+export const ehRecrutamento = t => RECRUTA.test(String(t || ''));
+const RECRUTA_TOOLS = [{
+  name: 'registrar_oportunidade',
+  description: 'Registra na Central da Maryanna uma oportunidade de emprego ou entrevista. Use só quando a pessoa informou nome e um contato e concordou. Não invente nada: deixe vazio o que não foi dito.',
+  strict: true,
+  input_schema: { type: 'object', additionalProperties: false, required: ['nome', 'contato', 'empresa', 'cargo_de_quem_fala', 'vaga', 'responsabilidades', 'regime', 'modelo', 'local', 'jornada', 'faixa_salarial', 'beneficios', 'preferencia_horario', 'resumo'], properties: {
+    nome: { type: 'string' }, contato: { type: 'string', description: 'E-mail ou telefone profissional informado.' }, empresa: { type: 'string' }, cargo_de_quem_fala: { type: 'string' },
+    vaga: { type: 'string' }, responsabilidades: { type: 'string' }, regime: { type: 'string', description: 'CLT, PJ, estágio… ou vazio.' }, modelo: { type: 'string', description: 'Presencial, híbrido ou remoto, ou vazio.' },
+    local: { type: 'string' }, jornada: { type: 'string' }, faixa_salarial: { type: 'string', description: 'Só se a pessoa disse; senão vazio.' }, beneficios: { type: 'string' },
+    preferencia_horario: { type: 'string', description: 'Preferência de dia/horário para a entrevista, ou vazio. Não é confirmação.' },
+    resumo: { type: 'string', description: 'Resumo para a Maryanna: o que a empresa busca, o que foi apresentado, perguntas em aberto e próximo passo.' },
+  } },
+}, {
+  name: 'mudar_para_comercial',
+  description: 'Use quando a pessoa quer contratar um serviço da MA RY (site, social media, sistema…), e não contratar a Maryanna para uma vaga.',
+  strict: true,
+  input_schema: { type: 'object', additionalProperties: false, required: [], properties: {} },
+}, TOOL_TRANSFER];
 const NANY_TOOLS = [{
   name: 'consultar_meus_projetos',
   description: 'Lista os projetos do cliente que está conversando (id, nome e etapa).',
@@ -134,10 +155,10 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
   const read = f => fs.readFileSync(path.join(promptsDir, f), 'utf8');
   const pages = sitePages(viewsDir);
   const openai = apiClient?.provedor === 'openai';
-  const paginas = paginasDoSite(pages); // a Nena lê uma página só quando precisa (ler_pagina_do_site)
+  const paginas = { ...paginasDoSite(pages), curriculo: textoCurriculo() }; // a Nena lê uma página só quando precisa (ler_pagina_do_site)
   const TOOL_PAGINA = { name: 'ler_pagina_do_site', description: 'Lê o texto de uma página pública do site da MA RY (comunidades, álbuns de projetos, perfil, manifesto). Use só quando precisar de um detalhe que não está na base de conhecimento.',
     input_schema: { type: 'object', additionalProperties: false, required: ['pagina'], properties: { pagina: { type: 'string', enum: Object.keys(paginas) } } } };
-  for (const [c, def] of [['resumo', "TEXT NOT NULL DEFAULT ''"], ['resumo_ate', 'INTEGER NOT NULL DEFAULT 0'], ['pedidos_humano', 'INTEGER NOT NULL DEFAULT 0']]) {
+  for (const [c, def] of [['resumo', "TEXT NOT NULL DEFAULT ''"], ['resumo_ate', 'INTEGER NOT NULL DEFAULT 0'], ['pedidos_humano', 'INTEGER NOT NULL DEFAULT 0'], ['modo', "TEXT NOT NULL DEFAULT ''"]]) {
     if (!db.prepare('PRAGMA table_info(atendimentos)').all().some(x => x.name === c)) db.exec(`ALTER TABLE atendimentos ADD COLUMN ${c} ${def}`);
   }
   db.exec(`CREATE TABLE IF NOT EXISTS uso_ia_detalhe (id INTEGER PRIMARY KEY AUTOINCREMENT, atendimento_id TEXT, agente TEXT NOT NULL, modelo TEXT NOT NULL DEFAULT '',
@@ -165,7 +186,7 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
     const trecho = msgs.slice(feito, inicio).map(m => (m.role === 'user' ? 'Pessoa' : 'Nena') + ': ' + textoDe(m.content)).filter(l => !/: $/.test(l)).join('\n').slice(0, 6000);
     try {
       const r = await apiClient.messages.create({ ...(openai ? { esforco: 'minimal' } : { model: MODEL }), max_tokens: 500,
-        system: 'Você atualiza a memória de um atendimento comercial da MA RY para a própria Nena continuar a conversa. Em até 120 palavras, frases curtas separadas por ";": quem é a pessoa, negócio/segmento, necessidade, objetivos, objeções, urgência, orçamento, dados já coletados (nome, contato, e-mail), o que já foi oferecido ou combinado, temperatura do lead e próximo passo. Só fatos ditos; marque suposições com (hipótese). Responda só com o resumo.',
+        system: row.modo === 'recrutamento' ? 'Você atualiza a memória de um atendimento a recrutadores para a própria Nena continuar a conversa. Em até 120 palavras, frases curtas separadas por ";": quem é a pessoa, empresa, vaga, responsabilidades, regime, modelo, local, faixa salarial e benefícios ditos, contato, o que já foi apresentado da Maryanna, perguntas em aberto e próximo passo. Só fatos ditos. Responda só com o resumo.' : 'Você atualiza a memória de um atendimento comercial da MA RY para a própria Nena continuar a conversa. Em até 120 palavras, frases curtas separadas por ";": quem é a pessoa, negócio/segmento, necessidade, objetivos, objeções, urgência, orçamento, dados já coletados (nome, contato, e-mail), o que já foi oferecido ou combinado, temperatura do lead e próximo passo. Só fatos ditos; marque suposições com (hipótese). Responda só com o resumo.',
         messages: [{ role: 'user', content: 'Resumo anterior: ' + (row.resumo || '(nenhum)') + '\n\nNovas mensagens:\n' + trecho }] });
       registrarUso(row.id, 'nena-resumo', r);
       const t = (r.content || []).filter(b => b.type === 'text').map(b => b.text).join(' ').trim().slice(0, 1500);
@@ -173,7 +194,8 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
     } catch { /* sem resumo, a conversa segue com a janela */ }
   }
 
-  function systemFor(assistant) {
+  function systemFor(assistant, modo = '') {
+    if (assistant === 'nena' && modo === 'recrutamento') return read('nena-recrutamento.md') + '\n\n# CURRÍCULO (fatos confirmados)\n' + textoCurriculo();
     const kb = db.prepare(`SELECT titulo, categoria, conteudo FROM conhecimento ${assistant === 'nena' ? 'WHERE publico = 1' : ''} ORDER BY ordem, titulo`).all()
       .map(k => `## ${k.titulo}${k.categoria ? ' (' + k.categoria + ')' : ''}\n${k.conteudo}`).join('\n\n');
     const parts = assistant === 'nena'
@@ -195,8 +217,9 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
       input_schema: { type: 'object', additionalProperties: false, required: ['wink'], properties: { wink: { type: 'string', enum: [...new Set(ws.map(w => w.nome))] } } },
     }];
   }
-  function toolsFor(assistant) {
+  function toolsFor(assistant, modo = '') {
     const agenda = google?.status().conectado;
+    if (assistant === 'nena' && modo === 'recrutamento') return agenda ? [...RECRUTA_TOOLS, ...AGENDA_TOOLS] : RECRUTA_TOOLS;
     if (assistant === 'nena') return [...(agenda ? [...NENA_TOOLS, ...AGENDA_TOOLS] : NENA_TOOLS), TOOL_PAGINA, ...winkTool()];
     if (assistant === 'nany') return [...NANY_TOOLS, ...winkTool()];
     if (assistant === 'nana') return agenda ? [...NANA_TOOLS, ...NANA_AGENDA_TOOLS] : NANA_TOOLS;
@@ -288,7 +311,25 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
     }
     if (row.assistant === 'nena' && block.name === 'ler_pagina_do_site') {
       const t = paginas[String(input.pagina || '')];
-      return t ? { content: semWhatsApp(t).slice(0, 3000) } : { content: 'Página não encontrada.', is_error: true };
+      return t ? { content: semWhatsApp(t).slice(0, 4000) } : { content: 'Página não encontrada.', is_error: true };
+    }
+    if (row.assistant === 'nena' && row.modo === 'recrutamento' && block.name === 'mudar_para_comercial') {
+      row.modo = 'comercial'; db.prepare("UPDATE atendimentos SET modo = 'comercial' WHERE id = ?").run(row.id);
+      return { content: 'Agora é um atendimento comercial da MA RY. Continue a conversa com as regras comerciais.' };
+    }
+    if (row.assistant === 'nena' && row.modo === 'recrutamento' && block.name === 'registrar_oportunidade') {
+      const nome = clip(input.nome, 140), contato = clip(input.contato, 254);
+      if (!nome || !contato) return { content: 'Faltam nome ou contato. Peça à pessoa antes de registrar.', is_error: true };
+      const pref = clip(input.preferencia_horario, 200), empresa = clip(input.empresa, 140), vaga = clip(input.vaga, 140) || 'não informada';
+      const linhas = [['Vaga', vaga], ['Cargo de quem fala', input.cargo_de_quem_fala], ['Responsabilidades', input.responsabilidades], ['Regime', input.regime], ['Modelo', input.modelo], ['Local', input.local], ['Jornada', input.jornada], ['Faixa salarial informada', input.faixa_salarial], ['Benefícios', input.beneficios], ['Preferência de horário (não confirmado)', pref]]
+        .map(([n, v]) => [n, clip(v, 500)]).filter(([, v]) => v).map(([n, v]) => n + ': ' + v).join('\n');
+      const lead = { id: newId(), name: nome, business: empresa, source: 'Nena · recrutamento', contact: contato, nextDate: '', temperature: 'quente', evidence: 'Oportunidade de emprego: ' + vaga, notes: 'OPORTUNIDADE DE EMPREGO (não é venda de serviço)\n' + linhas + '\n\n' + clip(input.resumo, 2000),
+        nextAction: pref ? 'Confirmar horário da entrevista' : 'Responder sobre a vaga', meeting: '', proposal: '', stage: 'Novo', history: [{ at: now(), event: 'Oportunidade de emprego registrada pela Nena (atendimento ' + row.id.slice(0, 8) + ')' }] };
+      db.prepare('INSERT INTO leads (id, data, created_at) VALUES (?, ?, ?)').run(lead.id, JSON.stringify(lead), now());
+      db.prepare('UPDATE atendimentos SET lead_id = ?, unread_admin = 1 WHERE id = ?').run(lead.id, row.id);
+      audit(db, null, 'nena_registrou_oportunidade', lead.id);
+      coord.criarTarefa({ de: 'nena', para: 'nana', tipo: 'oportunidade_emprego', titulo: 'Vaga para a Mary: ' + vaga + (empresa ? ' · ' + empresa : ''), descricao: lead.notes, prioridade: 'alta', atendimentoId: row.id, leadId: lead.id });
+      return { content: 'Oportunidade registrada na Central da Maryanna.' + (pref ? ' O horário ainda NÃO está confirmado: ela confirma depois.' : '') };
     }
     if (row.assistant === 'nena' && block.name === 'registrar_contato') {
       const nome = clip(input.nome, 140), contato = clip(input.contato, 254);
@@ -346,7 +387,7 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
     },
 
     /** Mensagem do visitante (Nena) ou do cliente (Nany). */
-    async send({ assistant, conversationId, text, ip, user, wink, nudge }) {
+    async send({ assistant, conversationId, text, ip, user, wink, nudge, pagina }) {
       if (!AGENTES[assistant]) fail(404, 'Assistente não encontrada.');
       if (assistant !== 'nena' && !user) fail(401, 'Sua sessão terminou. Entre novamente.');
       if (['nana', 'mary'].includes(assistant) && user.role !== 'admin') fail(403, 'Acesso restrito à fundadora.');
@@ -363,6 +404,8 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
           .run(id, assistant, assistant === 'nena' ? null : user.id, assistant === 'nena' ? visitor : null, AGENTES[assistant].nome, now(), now());
         row = db.prepare('SELECT * FROM atendimentos WHERE id = ?').get(id);
       }
+      // Nena: quem fala pelo currículo, ou cita vaga/CLT/recrutador, entra no modo de recrutamento (um por conversa)
+      if (assistant === 'nena' && !row.modo && (pagina === 'curriculo' || ehRecrutamento(message))) { row.modo = 'recrutamento'; db.prepare("UPDATE atendimentos SET modo = 'recrutamento' WHERE id = ?").run(row.id); }
       const internal = assistant === 'nana' || assistant === 'mary';
       const quem = assistant === 'nena' ? 'visitante' : assistant === 'nany' ? 'cliente' : 'fundadora';
       if (chamar) limiteAtencao(row, quem);
@@ -420,11 +463,11 @@ export function createAssistentes({ lixeira, db, viewsDir, promptsDir, client, g
         for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
           // Nena: só as últimas mensagens + a memória resumida; o histórico completo fica guardado no servidor
           const enviadas = ehNena ? recorteJanela(messages, idxAtual) : messages;
-          const system = [{ type: 'text', text: systemFor(assistant), cache_control: { type: 'ephemeral' } },
+          const system = [{ type: 'text', text: systemFor(assistant, row.modo), cache_control: { type: 'ephemeral' } },
             ...(ehNena && row.resumo ? [{ type: 'text', text: '# MEMÓRIA DESTA CONVERSA (resumo do que veio antes)\n' + row.resumo }] : [])];
           response = await apiClient.beta.messages.create(openai
-            ? { max_tokens: ehNena ? (escalar ? 3000 : 700) : 4000, system, tools: toolsFor(assistant), messages: enviadas, ...(ehNena ? { esforco: escalar ? 'low' : 'minimal', escalar, verbosidade: 'low' } : {}) }
-            : { model: MODEL, max_tokens: ehNena ? 700 : 4000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: 'low' }, system, tools: toolsFor(assistant), messages: enviadas });
+            ? { max_tokens: ehNena ? (escalar ? 3000 : 700) : 4000, system, tools: toolsFor(assistant, row.modo), messages: enviadas, ...(ehNena ? { esforco: escalar ? 'low' : 'minimal', escalar, verbosidade: 'low' } : {}) }
+            : { model: MODEL, max_tokens: ehNena ? 700 : 4000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: 'low' }, system, tools: toolsFor(assistant, row.modo), messages: enviadas });
           registrarUso(row.id, assistant, response);
           // resposta vazia não entra vazia no histórico (quebraria as próximas chamadas)
           messages.push({ role: 'assistant', content: response.content?.length ? response.content : [{ type: 'text', text: '…' }] });

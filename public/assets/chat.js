@@ -91,7 +91,7 @@
     t.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; some(); if (b.dataset.t === 'abrir') abrir?.(); });
   }
 
-  function create({ assistant, mount, avatar, name, subtitle, greeting, note, onActions, storageKey, onAbrir }) {
+  function create({ assistant, mount, avatar, name, subtitle, greeting, note, onActions, storageKey, onAbrir, pagina }) {
     const box = document.createElement('section');
     box.className = 'mary-chat msn-estilo mary-chat-' + assistant;
     box.setAttribute('aria-label', 'Conversa com a ' + name);
@@ -168,7 +168,7 @@
     // Modo ensaio (só a administradora liga): a Nena responde com falas prontas, sem IA e sem gravar nada no servidor.
     function postar(corpo) {
       if (assistant === 'nena' && window.MaryNenaEnsaio?.ativo()) return MaryNenaEnsaio.enviar(corpo).then(d => ({ ok: true, json: async () => d }));
-      return fetch('/api/assistente/' + assistant, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+      return fetch('/api/assistente/' + assistant, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(pagina ? { ...corpo, pagina } : corpo) });
     }
     async function poll(fresh = true) {
       if (!conversationId) return;

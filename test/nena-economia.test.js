@@ -59,8 +59,8 @@ test('conversa longa: manda só a janela + memória, escala no "desconto" e regi
   assert.ok(ultimo.messages.some(m => m.role === 'system' && /MEMÓRIA DESTA CONVERSA[\s\S]*Ana/.test(m.content)), 'memória entra no contexto');
   assert.equal(ultimo.model, 'gpt-5-mini');
   await falar('achei caro, tem desconto?');
-  assert.equal(pedidos.at(-1).model, 'gpt-5', 'objeção vai para o modelo superior');
-  assert.equal(pedidos.at(-1).reasoning_effort, 'low');
+  assert.equal(pedidos.at(-1).model, 'gpt-6.1-terra', 'objeção vai para o modelo superior');
+  assert.equal(pedidos.at(-1).reasoning_effort, 'none');
 
   createUser(db, { email: 'mary@teste.com', role: 'admin', password: 'senha-da-mary-123' });
   const login = await fetch(base + '/api/login', { method: 'POST', headers: { Origin: base, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'mary@teste.com', password: 'senha-da-mary-123' }) });

@@ -40,7 +40,7 @@ Script com `saveUpload(...)` (kind `gallery`, `IMAGES`) + `INSERT INTO gallery (
 
 ## IA pela OpenAI (10/12/2026)
 - `src/ia-openai.js` faz a OpenAI responder no formato que o site já usa: prompts, ferramentas e histórico das agentes não mudaram. Com `OPENAI_API_KEY` ela tem preferência; sem ela, vale `ANTHROPIC_API_KEY`.
-- Ligar: `OPENAI_API_KEY` + `ASSISTENTES_LIGADAS=1` (no `.env.dev` e nas variáveis do Railway). Modelo: `OPENAI_MODEL` (padrão `gpt-5-mini`). Testes: `test/ia-openai.test.js`.
+- Ligar: `OPENAI_API_KEY` + `ASSISTENTES_LIGADAS=1` (no `.env.dev` e nas variáveis do Railway). Modelo: `OPENAI_MODEL` (padrão `gpt-6-luna`; conversas complexas `gpt-6.1-terra`; trocados em 28/12/2026 porque a OpenAI desligou `gpt-5-mini` e `gpt-5` em 11/12/2026). Testes: `test/ia-openai.test.js`.
 
 ## O que ainda falta
 - Configurar `ANTHROPIC_API_KEY` quando houver crédito (pela própria Central, não pelo chat).
@@ -257,3 +257,9 @@ Relatório completo (matrizes, inconsistências, agentes, pendências): `documen
 - **Labirinto Viral — causa:** os 4 chatos perseguiam sem parar desde o começo, quase tão rápidos quanto a Mary, saíam de casa em 8 s, não havia meia-volta no meio do corredor e perder as 3 vidas voltava tudo para a fase 1 (o 4º chato ainda nascia dentro da parede). Contagem de curtidas, túnel e troca de fase estavam certos. **Consertos:** os chatos alternam "dispersar" (cada um vai para o seu canto) e "perseguir"; a perseguição entra aos poucos (fase 1 só o Spam, 2 + Hater, 3 + Bot, 4 em diante os 4), eles erram mais o caminho nas primeiras fases, ficam mais lentos no começo (71% da Mary na fase 1, até 89%) e saem de casa com mais intervalo; meia-volta na hora; +1 vida por fase vencida (até 5); ao perder ou no menu, botão **Continuar da fase N** (`mary-labirinto-fase`).
 - **Testes:** `test/aventura.test.js` ganhou "nenhum inimigo patrulha em cima de balão, coração ou bandeira". Novo `test/labirinto.test.js` roda o código real do jogo com uma tela de mentira e um robô: todas as curtidas alcançáveis; comer tudo passa da fase 1 para a 2, 3 e 4 (+1 vida cada); com os chatos soltos o robô passa da fase 1 em ≥7 de 8 partidas (antes do conserto: 4 de 8) e a dificuldade sobe. `npm test`: 227 passando. Build refeito.
 - **Jogado no navegador (site público, visitante):** Caça aos Diamantes da fase 1 à 12 em sequência pelo botão "Próxima fase", no Normal (missão "escolha 3" respondida só pelo teclado); Labirinto da fase 1 à 3 com o arquivo real. Sem erros no console.
+
+## Currículo interativo (28/12/2026)
+- Link: `/curriculo` (sem login, fora do Google). PDF: `/assets/curriculo/curriculo-ma-ry.pdf`.
+- Nena no currículo (ou quando alguém fala em vaga/CLT/recrutador) usa `prompts/nena-recrutamento.md`; a vaga vira lead "Nena · recrutamento" e tarefa na Central.
+- Texto único em `src/curriculo.js` (página, PDF e o que a Nena lê). Mudou o texto? Rode `npm run curriculo` para refazer o PDF.
+- Visual em `public/assets/curriculo.css`; barra e player em `curriculo-barra.css` (copiado de `site.css`). Usa do site: Nena, winks, chamar atenção, sons, Mary Player e jogos.

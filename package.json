@@ -12,7 +12,8 @@
     "criar-admin": "node --disable-warning=ExperimentalWarning scripts/criar-admin.js",
     "foto-museu": "node --disable-warning=ExperimentalWarning scripts/foto-museu.js",
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
-    "build": "node scripts/build.js"
+    "build": "node scripts/build.js",
+    "curriculo": "node scripts/curriculo-pdf.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.12.0",

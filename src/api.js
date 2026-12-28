@@ -352,7 +352,7 @@ export async function handleApi(ctx) {
     else if (id === 'nany') { needUser(); rateLimit('nany|' + user.id, 30, 10 * 60e3); }
     else rateLimit('nena|' + ip, 15, 10 * 60e3);
     const b = await body();
-    return ok(await A.send({ assistant: id, conversationId: String(b.conversationId || ''), text: b.message, ip, user, wink: b.wink, nudge: b.nudge }));
+    return ok(await A.send({ assistant: id, conversationId: String(b.conversationId || ''), text: b.message, ip, user, wink: b.wink, nudge: b.nudge, pagina: b.pagina }));
   }
   if (route === 'atendimentos') {
     needAdmin();

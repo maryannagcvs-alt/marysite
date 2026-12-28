@@ -28,9 +28,10 @@
   // Nena desligada (window.MARY_IA = false, vindo de /config.js): some o chat (o botão do WhatsApp foi removido a pedido da fundadora em 11/12/2026)
   if (window.MARY_IA === false) { wrap.querySelector('#nena-window')?.remove(); wrap.querySelector('.nena-open')?.remove(); document.querySelectorAll('[data-pub-nena]').forEach(b => { b.hidden = true; }); return; }
   const win = wrap.querySelector('#nena-window'), openBtn = wrap.querySelector('.nena-open');
+  const curriculo = location.pathname === '/curriculo'; // no currículo a Nena atende recrutadores, em conversa separada da comercial
   const chat = MaryChat.create({
-    assistant: 'nena', onAbrir: () => open(), mount: wrap.querySelector('.msn-body'), avatar: AVATAR, name: 'Nena', subtitle: 'Online · assistente de IA da MA RY', storageKey: 'mary-nena-conversa',
-    greeting: 'Oiiii! 💗 Eu sou a Nena, assistente virtual da Ma Ry. Tá procurando uma ideia genial, querendo conhecer nossos serviços ou só dando uma voltinha por aqui? Me conta que eu te ajudo! 💌',
+    assistant: 'nena', onAbrir: () => open(), mount: wrap.querySelector('.msn-body'), avatar: AVATAR, name: 'Nena', subtitle: 'Online · assistente de IA da MA RY', storageKey: curriculo ? 'mary-nena-recrutamento' : 'mary-nena-conversa', pagina: curriculo ? 'curriculo' : undefined,
+    greeting: curriculo ? 'Olá! 💗 Eu sou a Nena, assistente profissional da Maryanna. Posso apresentar a experiência e os projetos dela e ajudar a agendar uma entrevista. Qual é a vaga ou a empresa?' : 'Oiiii! 💗 Eu sou a Nena, assistente virtual da Ma Ry. Tá procurando uma ideia genial, querendo conhecer nossos serviços ou só dando uma voltinha por aqui? Me conta que eu te ajudo! 💌',
     note: 'A Nena é uma inteligência artificial e pode errar. A conversa fica guardada por até 180 dias para a Mary acompanhar o atendimento e depois é apagada. Não envie senhas nem dados sensíveis. <a href="/privacidade#ia" target="_blank" rel="noopener">Privacidade</a>',
   });
   async function open() {
@@ -83,6 +84,7 @@
     'social-media': 'Curtiu os conteúdos? Se quiser, te conto como funciona a social media da MA RY.',
   };
   function textoDoContexto() {
+    if (location.pathname === '/curriculo') return 'Olá! Sou a Nena, assistente profissional da Maryanna. Quer conhecer melhor as competências e os projetos dela ou agendar uma entrevista?';
     const m = location.pathname.match(/^\/scrap\/([a-z-]+)/);
     const extra = m && CONTEXTO[m[1]];
     return extra ? 'Olá! Sou Nena, assistente virtual da MA RY. ' + extra : 'Olá! Sou Nena, assistente virtual da MA RY. Precisa de ajuda?';
