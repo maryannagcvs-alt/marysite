@@ -42,6 +42,7 @@ export function createPages(viewsDir) {
     }
 
     const comunidade = /^\/(comunidade|scrap)\/([a-z0-9-]+)$/.exec(p);
+    if (p === '/scrap/sentinela') return redirect(res, '/scrap/movvo'); // o Sentinella virou movvo
     if (comunidade && req.method === 'GET') {
       const file = path.join(comunidade[1], comunidade[2] + '.html');
       if (!fs.existsSync(path.join(viewsDir, file))) return false;

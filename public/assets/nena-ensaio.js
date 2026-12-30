@@ -12,7 +12,7 @@
   const PROJETOS = {
     portexcondo: 'o PortexCondo, nosso ecossistema de gestão condominial',
     portexlite: 'o PortexLite, gestão condominial sob encomenda',
-    sentinela: 'o Sentinella',
+    movvo: 'o movvo, controle de acesso por tag',
     portextv: 'o PortexTV, comunicação visual em telas',
     mollo: 'o projeto Mollo',
     zekoo: 'o projeto Zekoo',
@@ -20,6 +20,7 @@
     gadasi: 'o projeto Gadasi',
     diggoo: 'o projeto Diggoo',
     mille: 'o projeto Mille',
+    commo: 'o projeto Commo',
     'social-media': 'os conteúdos de social media',
   };
   const projetoDaPagina = () => { const m = location.pathname.match(/^\/scrap\/([a-z-]+)/); return m && PROJETOS[m[1]]; };

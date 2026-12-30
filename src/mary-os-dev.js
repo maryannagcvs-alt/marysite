@@ -20,7 +20,7 @@ const DEV_SITUACOES = ['aberto', 'andamento', 'resolvido', 'fechado'];
 const SEVERIDADES = ['baixa', 'media', 'alta', 'critica'];
 const EXPORTACAO = ['entregue', 'recusada', 'nao_solicitada'];
 // portfólio tecnológico citado na especificação (só nome e finalidade; nada de números inventados)
-const PORTFOLIO_INICIAL = [['PortexCondo', 'Gestão condominial'], ['PortexLite', 'Operação e controle condominial'], ['PortexTV', 'Comunicação e sinalização digital'], ['Sentinella', 'Controle de acesso e tags'], ['Zekoo', 'Gestão para o mercado pet'], ['Comanda OS', 'Gestão de estabelecimentos alimentícios']];
+const PORTFOLIO_INICIAL = [['PortexCondo', 'Gestão condominial'], ['PortexLite', 'Operação e controle condominial'], ['PortexTV', 'Comunicação e sinalização digital'], ['movvo', 'Controle de acesso e tags'], ['Zekoo', 'Gestão para o mercado pet'], ['Comanda OS', 'Gestão de estabelecimentos alimentícios']];
 
 const str = (v, max) => String(v ?? '').trim().slice(0, max);
 const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));

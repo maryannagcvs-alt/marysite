@@ -364,7 +364,7 @@ test('desenvolvimento: site só vai ao ar com protótipo e checklist, vencimento
   const c = await entrar('cli@teste.com', 'senha-cliente-123');
   assert.equal((await c.get('/api/os/dev')).status, 403);
   let p = (await m.get('/api/os/dev')).data;
-  assert.deepEqual(p.produtos.map(x => x.nome).sort(), ['Comanda OS', 'PortexCondo', 'PortexLite', 'PortexTV', 'Sentinella', 'Zekoo']);
+  assert.deepEqual(p.produtos.map(x => x.nome).sort(), ['Comanda OS', 'PortexCondo', 'PortexLite', 'PortexTV', 'Zekoo', 'movvo']);
   assert.ok(p.produtos.every(x => x.situacao === 'a_definir' && x.assinantes === 0), 'portfólio sem números inventados');
   // senha não entra
   assert.equal((await m.post('/api/os/site', { nome: 'Loja', notas: 'senha: 1234' })).status, 400);

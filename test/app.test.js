@@ -188,11 +188,13 @@ test('álbuns de projeto: capa, telas e vídeo existem, e o vídeo aceita Range'
   const a = agent();
   const home = (await a.get('/')).data;
   const pasta = new URL('../public/', import.meta.url);
-  for (const id of ['mollo', 'zekoo', 'versso', 'gadasi', 'diggoo', 'mille', 'portexcondo', 'sentinela']) {
+  for (const id of ['mollo', 'zekoo', 'versso', 'gadasi', 'diggoo', 'mille', 'portexcondo', 'movvo', 'commo']) {
     assert.ok(home.includes(`class="community-card" href="/scrap/${id}"`), id + ' na home');
     const r = await a.get('/scrap/' + id); assert.equal(r.status, 200, id);
     for (const m of r.data.matchAll(/(?:src|href|poster)="(\/assets\/projetos\/[^"?]+)/g)) assert.ok(fs.existsSync(new URL('.' + m[1], pasta)), m[1]);
   }
+  const antigo = await a.get('/scrap/sentinela');
+  assert.ok([301, 302, 303].includes(antigo.status), 'endereço antigo leva ao movvo');
   const v = await fetch(base + '/assets/projetos/mille/video.mp4', { headers: { Range: 'bytes=0-99' } });
   assert.equal(v.status, 206); assert.equal(v.headers.get('content-type'), 'video/mp4');
   assert.equal((await v.arrayBuffer()).byteLength, 100);
