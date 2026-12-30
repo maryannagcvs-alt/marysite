@@ -81,6 +81,7 @@ export function serveStatic(req, res, baseDir, urlPath) {
   if (!file.startsWith(baseDir + path.sep)) return false;
   let stat; try { stat = fs.statSync(file); } catch { return false; }
   if (!stat.isFile() || /\.map$/i.test(file)) return false; // source maps nunca são públicos
+  if (/\.mp4$/i.test(file)) { sendFile(req, res, file, { type: 'video/mp4', name: path.basename(file), inline: true }); return true; } // vídeo precisa de Range (sem isso o iPhone não toca)
   const etag = '"' + stat.size.toString(36) + '-' + Math.floor(stat.mtimeMs).toString(36) + '"';
   // cache de 1 ano só para a versão atual (a que o HTML carimba); "?v=1" escrito à mão é revalidado, senão o navegador fica preso numa versão velha
   const versionado = (String(req.url || '').match(/[?&]v=([\w-]+)/) || [])[1] === ASSET_VERSION;

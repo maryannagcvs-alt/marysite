@@ -11,7 +11,7 @@ Atualizado em 22/11/2026. Leia isto antes de mexer no código: resume o que exis
 
 ## Partes do site
 - **Site público (perfil estilo Orkut):** `views/index.html` + `src/pages.js`. Abas perfil/scraps/fotos/comunidades/manifesto, Burn Book, política de privacidade (`/privacidade`, texto em `src/privacidade.js`).
-- **Comunidades** (`views/comunidade/*.html`) e **álbuns de projeto** (`views/scrap/*.html`): HTML fixo; galerias vêm do banco pelo marcador `<!--galeria:projeto1,projeto2-->` (tabela `gallery`, álbum `Trabalhos`, campo `project`). Projetos: `social-media`, `portexcondo`, `portexlite`, `portextv`, `sentinela` (nome exibido "Sentinella"). Páginas dos 4 sistemas já têm logo de capa e texto completo; a comunidade "Eu odeio burocracia" mostra as 4 logos.
+- **Comunidades** (`views/comunidade/*.html`) e **álbuns de projeto** (`views/scrap/*.html`): HTML fixo; galerias vêm do banco pelo marcador `<!--galeria:projeto1,projeto2-->` (tabela `gallery`, álbum `Trabalhos`, campo `project`). Projetos: `social-media`, `portexcondo`, `portexlite`, `portextv`, `sentinela` (nome exibido "Sentinella"). Páginas dos 4 sistemas já têm logo de capa e texto completo; a comunidade "Eu odeio burocracia" mostra as 4 logos. Mollo, Zekoo, Versso, Gadasi, Diggoo e Mille têm página própria com capa, vídeo narrado e telas em `public/assets/projetos/<projeto>/` (arquivos do repositório, não do banco); `projetos.js` amplia as telas e pausa a música quando o vídeo toca. O PortexCondo ganhou o vídeo e o Sentinella, as telas do protótipo movvo.
 - **Barra Iniciar pública** (`public/assets/barra-publica.js/.css`): menu igual ao do XP com Jogos (Campo Minado, Paciência, Batalha Naval, Blocos, Bichinho virtual), Nena Messenger, Personalizar mouse e links. Janelas arrastáveis.
 - **Mary Player** (antes visual Ares; nome e ícone trocados a pedido; a cor escolhida pinta a janela inteira; padrão rosa #FB0790; ícone `/assets/icones/mary-player.svg`; botão do canto com o M) — (`ares.js` + `ares.css`, por cima do `player.js`): abas Biblioteca/Reprodutor/Busca, tabela de músicas (clicar toca), play redondo azul; a playlist do Spotify fica na aba Reprodutor. Ícone `/assets/icones/ares.png`. Cor personalizável (🎨, salva no navegador) e, no site público, botão "A" redondo na cor escolhida no canto direito quando o player está minimizado. 50 músicas importadas (fundadora informou autorização para reproduzir). O script de cada página expõe `window.MaryMusica`.
 - **Nena no site** (`flutuantes.js`): aos ~5 s aviso "Nena acabou de entrar" (som de contato online), ~2,5 s depois "Nena diz: Olá!…" (som de nova mensagem), e aos 15 s de site chama atenção. Os sons são pré-carregados (`MaryWinks.preparar`) para tocar junto com cada ação. Chat estilo MSN rosa com cor personalizável (`chat.js`, `chat.css`).
@@ -44,7 +44,7 @@ Script com `saveUpload(...)` (kind `gallery`, `IMAGES`) + `INSERT INTO gallery (
 
 ## O que ainda falta
 - Configurar `ANTHROPIC_API_KEY` quando houver crédito (pela própria Central, não pelo chat).
-- Telas do PortexLite e do Sentinella (só as logos foram enviadas).
+- Telas do PortexLite (só a logo foi enviada).
 - Lacunas da Nena (seção 3 da análise): reserva única, remarcar/cancelar, descadastramento, confirmação por e-mail, horário de sábado.
 - Treinar Nany, Nana e Mary.
 

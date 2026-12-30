@@ -14,6 +14,12 @@
     portexlite: 'o PortexLite, gestão condominial sob encomenda',
     sentinela: 'o Sentinella',
     portextv: 'o PortexTV, comunicação visual em telas',
+    mollo: 'o projeto Mollo',
+    zekoo: 'o projeto Zekoo',
+    versso: 'o projeto Versso',
+    gadasi: 'o projeto Gadasi',
+    diggoo: 'o projeto Diggoo',
+    mille: 'o projeto Mille',
     'social-media': 'os conteúdos de social media',
   };
   const projetoDaPagina = () => { const m = location.pathname.match(/^\/scrap\/([a-z-]+)/); return m && PROJETOS[m[1]]; };

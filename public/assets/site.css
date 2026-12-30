@@ -271,3 +271,23 @@ body.public-page>.classic-home,body.public-page>.community-page{overflow:visible
 /* acesso de demonstração na entrega de site/sistema */
 .demo-acesso{background:#fff7e0;border:1px dashed #e0b84a;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.6}
 .demo-acesso code{user-select:all;background:#fff;padding:1px 5px;border-radius:3px}
+
+/* Álbuns de projeto: vídeo e telas */
+.prj-nota{margin:.2rem 0 .7rem;color:#8a5a78;font-size:.88rem}
+.prj-video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #dfafd0;background:#000}
+.prj-video.prj-pe{width:auto;max-width:100%;max-height:min(76vh,680px);margin:0 auto;aspect-ratio:9/16}
+.prj-telas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.8rem}
+.prj-telas figure{margin:0;min-width:0}
+.prj-telas a{display:block;border:1px solid #dfafd0;border-radius:8px;overflow:hidden;background:#fff7fc}
+.prj-telas img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top}
+.prj-telas a:hover,.prj-telas a:focus-visible{box-shadow:0 0 0 3px #f9b6da}
+.prj-telas figcaption{padding:.3rem .1rem 0;font-size:.84rem;color:#70194d}
+.prj-zoom{width:min(1400px,96vw);max-width:none;max-height:96vh;padding:0;border:2px solid #b03d9f;border-radius:10px;background:#fff7fc;overflow:hidden}
+.prj-zoom::backdrop{background:#2b0a22cc}
+.prj-zoom-barra{display:flex;align-items:center;gap:.4rem;padding:.35rem .5rem;background:linear-gradient(#fb0790,#b03d9f);color:#fff;font:700 .9rem Tahoma,Verdana,sans-serif}
+.prj-zoom-barra span{flex:1;min-width:0}
+.prj-zoom-barra button{min-width:40px;min-height:40px;padding:0;border:1px solid #fff;border-radius:6px;background:#fff;color:#8e1d5b;font:700 1.1rem Tahoma,sans-serif;cursor:pointer}
+.prj-zoom img{display:block;max-width:100%;max-height:calc(96vh - 60px);width:auto;height:auto;margin:0 auto}
+.prj-zoom-rola{overflow:auto;max-height:calc(96vh - 56px)}
+@media(max-width:700px){.scrap-page .classic-side-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.prj-telas{grid-template-columns:1fr 1fr;gap:.6rem}.prj-zoom img.larga{width:230%;max-width:none;max-height:none}}

@@ -81,6 +81,12 @@
     portexlite: 'Tá olhando o PortexLite? Se quiser, te conto como funciona a gestão condominial sob encomenda.',
     sentinela: 'Tá conhecendo o Sentinella? Se quiser, te conto como ele funciona.',
     portextv: 'Tá conhecendo o PortexTV? Se quiser, te conto como funciona a comunicação nas telas.',
+    mollo: 'Tá conhecendo o projeto Mollo? Se quiser, te conto como ele funciona.',
+    zekoo: 'Tá conhecendo o projeto Zekoo? Se quiser, te conto como ele funciona.',
+    versso: 'Tá conhecendo o projeto Versso? Se quiser, te conto como ele funciona.',
+    gadasi: 'Tá conhecendo o projeto Gadasi? Se quiser, te conto como ele funciona.',
+    diggoo: 'Tá conhecendo o projeto Diggoo? Se quiser, te conto como ele funciona.',
+    mille: 'Tá conhecendo o projeto Mille? Se quiser, te conto como ele funciona.',
     'social-media': 'Curtiu os conteúdos? Se quiser, te conto como funciona a social media da MA RY.',
   };
   function textoDoContexto() {
