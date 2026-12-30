@@ -53,12 +53,24 @@ export const ferramentasParaOpenAI = (tools = []) => tools.filter(t => t?.name &
   function: { name: t.name, description: t.description || '', parameters: t.input_schema }, // sem strict: as regras de validação da OpenAI são outras
 }));
 
+/** 29/12/2026: o GPT-6 às vezes escreve rascunho e versão final na mesma resposta. Fica só o primeiro de dois parágrafos quase iguais.
+ *  Linhas curtas e itens de lista não entram na comparação. */
+export function semRepetir(t) {
+  const vistos = [];
+  return String(t).split('\n').filter(linha => {
+    if (linha.trim().length < 60 || /^\s*([-*•]|\d+[.)])\s/.test(linha)) return true;
+    const p = new Set(linha.toLowerCase().match(/[\p{L}\d]{3,}/gu) || []);
+    if (vistos.some(v => [...p].filter(x => v.has(x)).length / Math.min(p.size, v.size) >= 0.6)) return false;
+    vistos.push(p); return true;
+  }).join('\n').trim();
+}
+
 /** Converte a resposta da OpenAI de volta para { content, stop_reason } no formato Claude. */
 export function deOpenAI(data) {
   const escolha = data?.choices?.[0] || {};
   const msg = escolha.message || {};
   const content = [];
-  if (msg.content) content.push({ type: 'text', text: msg.content });
+  if (msg.content) content.push({ type: 'text', text: semRepetir(msg.content) });
   for (const c of msg.tool_calls || []) {
     let input = {}; try { input = JSON.parse(c.function?.arguments || '{}'); } catch { input = {}; }
     content.push({ type: 'tool_use', id: c.id, name: c.function?.name, input });

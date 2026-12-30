@@ -67,3 +67,15 @@ test('Nena conversa pela OpenAI e usa ferramenta de verdade (transferir para a M
   assert.ok(data.entries.some(e => /Chamei a Mary/.test(e.text || e.texto || JSON.stringify(e))));
   assert.ok(['humano', 'aguardando_mary'].includes(data.status), 'a ferramenta mudou o atendimento de verdade: ' + data.status);
 });
+
+test('resposta escrita duas vezes pelo modelo aparece uma vez só; listas e parágrafos diferentes ficam', async () => {
+  const { semRepetir, deOpenAI } = await import('../src/ia-openai.js');
+  const casos = [
+    ['Oi! Dá pra pensar numa solução sim — para um café, automação ou um agente de IA pode ajudar a responder dúvidas repetidas, organizar pedidos e até apoiar agendamentos, dependendo do fluxo. O que mais lota seu WhatsApp hoje: reservas, cardápio, pedidos ou perguntas frequentes?', 'Oi! Dá pra avaliar uma solução sim: automação ou um agente de IA pode ajudar a responder dúvidas frequentes e organizar pedidos ou reservas. O que mais lota seu WhatsApp hoje: reservas, cardápio, pedidos ou perguntas repetidas?'],
+    ['Oi! Dá pra pensar numa solução, sim — dependendo do que mais lota seu WhatsApp, podemos avaliar automação de atendimento, agendamento ou uma vitrine digital para o café. O que mais toma seu tempo hoje: responder dúvidas repetidas, receber pedidos ou organizar reservas?', 'Oi! Dá pra avaliar uma solução, sim — como automação de atendimento, agendamento ou uma vitrine digital. O melhor caminho depende do que mais chega por lá. O que mais toma seu tempo: responder dúvidas repetidas, receber pedidos ou organizar reservas?'],
+  ];
+  for (const [a, b] of casos) assert.equal(semRepetir(a + '\n' + b), a);
+  assert.equal(deOpenAI({ choices: [{ message: { content: casos[0].join('\n') }, finish_reason: 'stop' }] }).content[0].text, casos[0][0]);
+  const bom = 'A Maryanna trabalha com social media desde 2022 e atende negócios locais em Uberaba.\n\nSobre valores, cada projeto recebe uma proposta personalizada depois de entender a sua necessidade.\n- Pacote de conteúdo mensal com calendário, roteiro e legendas para Instagram\n- Pacote de conteúdo mensal com calendário, roteiro e legendas para TikTok';
+  assert.equal(semRepetir(bom), bom);
+});
