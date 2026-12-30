@@ -312,3 +312,5 @@
 .fm-stickers button:hover,.fm-stickers button:focus-visible{border-color:var(--c-borda,#fb0790);background:#fff5fb}
 .fm-stickers img{width:100%;height:100%;object-fit:contain}
 .mi-inbox-conversa .fale-mary .mary-chat-log{height:min(48vh,400px)}
+/* Fale com a Mary no celular: a conversa acompanha a largura da janela (sem isto, o fim das mensagens ficava cortado) */
+@media (max-width:620px){.msg-chat:has(.fale-mary),.fale-mary .msn-corpo{grid-template-columns:minmax(0,1fr)}.fale-mary,.fale-mary .msn-esq{min-width:0}.fale-mary .msn-ferramentas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.fale-mary.msn-estilo .msn-ferramentas button{box-sizing:border-box;width:100%;min-width:0!important;padding:3px 1px!important;align-content:start}.fale-mary.msn-estilo .msn-ferramentas button small{font-size:min(11px,2.4vw);white-space:normal;text-align:center;line-height:1.1}.fale-mary .msn-entrada-barra{flex-wrap:wrap}.fale-mary .mary-msg{overflow-wrap:anywhere}}
